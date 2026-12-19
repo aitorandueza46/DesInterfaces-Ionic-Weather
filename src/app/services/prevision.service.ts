@@ -12,9 +12,7 @@ import type {
   RespOneCall,
   RespOneCallBase,
   RespOneCallDia,
-  Tiempo} from '../models/tiempo.model';
-import {
-  RespOneCallHora
+  Tiempo,
 } from '../models/tiempo.model';
 import { claveDia, msAKmh, msAKmhOpcional } from '../utils/tiempo.util';
 

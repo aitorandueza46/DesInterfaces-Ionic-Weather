@@ -10,14 +10,7 @@ import { CurrentMetricsComponent } from '../../molecules/current-metrics/current
 
 @Component({
   selector: 'app-current-weather',
-  imports: [
-    DecimalPipe,
-    FechaPipe,
-    TraducirPipe,
-    TemperatureComponent,
-    WeatherIconComponent,
-    CurrentMetricsComponent,
-  ],
+  imports: [DecimalPipe, FechaPipe, TraducirPipe, TemperatureComponent, WeatherIconComponent, CurrentMetricsComponent],
   templateUrl: './current-weather.component.html',
   styleUrl: './current-weather.component.scss',
 })

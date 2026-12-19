@@ -33,7 +33,9 @@
               {{ 'prevision.resto' | traducir }}
             }
           </small>
-          <span class="uv"><small>{{ 'uv' | traducir }}</small> <app-uv-badge [uv]="dia.uv"></app-uv-badge></span>
+          <span class="uv"
+            ><small>{{ 'uv' | traducir }}</small> <app-uv-badge [uv]="dia.uv"></app-uv-badge
+          ></span>
         </div>
         <app-hourly-forecast [tramos]="dia.tramos"></app-hourly-forecast>
       </div>

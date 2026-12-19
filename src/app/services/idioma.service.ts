@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-import type { Idioma} from '../i18n/textos';
+import type { Idioma } from '../i18n/textos';
 import { IDIOMAS, TEXTOS } from '../i18n/textos';
 
 const CLAVE_GUARDADA = 'idioma';
