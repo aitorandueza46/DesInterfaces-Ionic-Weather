@@ -4,6 +4,14 @@ export function msAKmh(metrosPorSegundo: number): number {
   return metrosPorSegundo * 3.6;
 }
 
+// Igual que msAKmh, pero el dato puede no existir (rafagas)
+export function msAKmhOpcional(metrosPorSegundo?: number): number | undefined {
+  if (metrosPorSegundo === undefined) {
+    return undefined;
+  }
+  return msAKmh(metrosPorSegundo);
+}
+
 // Direccion del viento (grados) -> clave de traduccion: dir.N, dir.NE...
 export function claveDireccion(grados: number): string {
   const claves = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
