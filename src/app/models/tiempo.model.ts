@@ -21,6 +21,7 @@ export interface Tiempo {
   probLluvia: number; // 0-100
   precipitacionMm: number;
   icono: string; // codigo de OpenWeather: 01d, 10n...
+  condicion: number; // id de OpenWeather: 800 despejado, 501 lluvia...
   descripcion: string;
   uv?: number;
 }
@@ -56,6 +57,7 @@ export interface RespGeo {
 }
 
 export interface RespCondicion {
+  id: number;
   description: string;
   icon: string;
 }
