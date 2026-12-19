@@ -104,7 +104,7 @@ src/app/
 
 ## Diseño
 
-El diseño previo (Figma / bocetos) irá en `docs/diseno/`.
+El diseño previo está en `docs/diseno/`: las pruebas de estilo están en `opciones/` (`galeria.html` las junta) y la propuesta final en `propuesta/`.
 
 ## Commits
 
