@@ -15,7 +15,12 @@ import { HourlyItemComponent } from '../../molecules/hourly-item/hourly-item.com
     </div>
   `,
   styles: `
-    .fila { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 12px; }
+    .fila {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 0 12px;
+    }
   `,
 })
 export class HourlyForecastComponent {

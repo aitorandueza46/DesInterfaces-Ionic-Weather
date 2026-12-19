@@ -37,8 +37,13 @@ import { WeatherIconComponent } from '../../atoms/weather-icon/weather-icon.comp
       border-radius: 12px;
       background: rgba(var(--ion-color-primary-rgb), 0.08);
     }
-    .hora { font-weight: 600; }
-    .dato { opacity: 0.8; white-space: nowrap; }
+    .hora {
+      font-weight: 600;
+    }
+    .dato {
+      opacity: 0.8;
+      white-space: nowrap;
+    }
   `,
 })
 export class HourlyItemComponent {

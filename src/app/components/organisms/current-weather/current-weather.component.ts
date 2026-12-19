@@ -11,14 +11,7 @@ import { CurrentMetricsComponent } from '../../molecules/current-metrics/current
 // ORGANISMO: tarjeta con el tiempo actual de la ciudad
 @Component({
   selector: 'app-current-weather',
-  imports: [
-    DecimalPipe,
-    FechaPipe,
-    TraducirPipe,
-    TemperatureComponent,
-    WeatherIconComponent,
-    CurrentMetricsComponent,
-  ],
+  imports: [DecimalPipe, FechaPipe, TraducirPipe, TemperatureComponent, WeatherIconComponent, CurrentMetricsComponent],
   templateUrl: './current-weather.component.html',
   styleUrl: './current-weather.component.scss',
 })

@@ -20,9 +20,26 @@ import { IonContent } from '@ionic/angular';
     </ion-content>
   `,
   styles: `
-    :host { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-    main { max-width: 720px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
-    .buscador, .contenido { display: flex; flex-direction: column; gap: 12px; }
+    :host {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .buscador,
+    .contenido {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
   `,
 })
 export class WeatherTemplateComponent {}

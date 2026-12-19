@@ -4,9 +4,9 @@
   <div class="pagina">
     <ion-segment [value]="capaActiva" (ionChange)="cambiarCapa($event.detail.value)" scrollable>
       @for (capa of capas; track capa.id) {
-        <ion-segment-button [value]="capa.id">
-          <ion-label>{{ capa.clave | traducir }}</ion-label>
-        </ion-segment-button>
+      <ion-segment-button [value]="capa.id">
+        <ion-label>{{ capa.clave | traducir }}</ion-label>
+      </ion-segment-button>
       }
     </ion-segment>
 

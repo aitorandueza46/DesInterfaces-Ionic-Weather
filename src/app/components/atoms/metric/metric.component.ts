@@ -16,10 +16,20 @@ import { compassOutline, rainyOutline, speedometerOutline, sunnyOutline, waterOu
   `,
   styles: `
     @use 'mixins' as *;
-    :host { @include fila(10px); }
-    ion-icon { font-size: 24px; color: var(--ion-color-primary); }
-    div { display: flex; flex-direction: column; }
-    small { opacity: 0.7; }
+    :host {
+      @include fila(10px);
+    }
+    ion-icon {
+      font-size: 24px;
+      color: var(--ion-color-primary);
+    }
+    div {
+      display: flex;
+      flex-direction: column;
+    }
+    small {
+      opacity: 0.7;
+    }
   `,
 })
 export class MetricComponent {

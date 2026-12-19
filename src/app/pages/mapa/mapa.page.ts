@@ -1,4 +1,4 @@
-import type { ElementRef} from '@angular/core';
+import type { ElementRef } from '@angular/core';
 import { Component, effect, inject, viewChild } from '@angular/core';
 import { IonContent, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular';
 import * as L from 'leaflet';

@@ -12,16 +12,36 @@ import { iconoDe } from '../../../utils/tiempo.util';
   template: `<ion-icon [name]="icono().nombre" [class]="'icono ' + icono().clase + ' ' + tamano()"></ion-icon>`,
   styles: `
     @use 'colores' as *;
-    .icono { display: block; }
-    .s { font-size: 28px; }
-    .m { font-size: 44px; }
-    .l { font-size: 88px; }
-    .sol { color: $sol; }
-    .nube { color: #8a9bb0; }
-    .lluvia { color: $lluvia; }
-    .nieve { color: $nieve; }
-    .tormenta { color: $tormenta; }
-    .niebla { color: #9aa7b5; }
+    .icono {
+      display: block;
+    }
+    .s {
+      font-size: 28px;
+    }
+    .m {
+      font-size: 44px;
+    }
+    .l {
+      font-size: 88px;
+    }
+    .sol {
+      color: $sol;
+    }
+    .nube {
+      color: #8a9bb0;
+    }
+    .lluvia {
+      color: $lluvia;
+    }
+    .nieve {
+      color: $nieve;
+    }
+    .tormenta {
+      color: $tormenta;
+    }
+    .niebla {
+      color: #9aa7b5;
+    }
   `,
 })
 export class WeatherIconComponent {

@@ -32,9 +32,17 @@ import { TraducirPipe } from '../../../pipes/traducir.pipe';
   `,
   styles: `
     @use 'mixins' as *;
-    form { @include fila(8px); }
-    ion-input { flex: 1; }
-    .error { color: var(--ion-color-danger); margin: 4px 4px 0; font-size: 0.85rem; }
+    form {
+      @include fila(8px);
+    }
+    ion-input {
+      flex: 1;
+    }
+    .error {
+      color: var(--ion-color-danger);
+      margin: 4px 4px 0;
+      font-size: 0.85rem;
+    }
   `,
 })
 export class SearchFormComponent {

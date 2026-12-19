@@ -7,9 +7,19 @@ import { Component, input } from '@angular/core';
   imports: [DecimalPipe],
   template: `<span [class]="tamano()">{{ valor() | number: '1.0-0' }}°</span>`,
   styles: `
-    .s { font-size: 1rem; font-weight: 600; }
-    .m { font-size: 1.4rem; font-weight: 700; }
-    .l { font-size: 4rem; font-weight: 300; line-height: 1; }
+    .s {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .m {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .l {
+      font-size: 4rem;
+      font-weight: 300;
+      line-height: 1;
+    }
   `,
 })
 export class TemperatureComponent {

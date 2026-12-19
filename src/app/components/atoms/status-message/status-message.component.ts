@@ -21,9 +21,21 @@ import { alertCircleOutline, informationCircleOutline } from 'ionicons/icons';
   `,
   styles: `
     @use 'mixins' as *;
-    :host { @include fila(8px); justify-content: center; padding: 16px; text-align: center; opacity: 0.85; }
-    :host(.error) { color: var(--ion-color-danger); opacity: 1; }
-    ion-icon { font-size: 22px; flex-shrink: 0; }
+    :host {
+      @include fila(8px);
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      opacity: 0.85;
+    }
+    :host(.error) {
+      color: var(--ion-color-danger);
+      opacity: 1;
+    }
+    ion-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
   `,
   host: { '[class]': 'tipo()' },
 })

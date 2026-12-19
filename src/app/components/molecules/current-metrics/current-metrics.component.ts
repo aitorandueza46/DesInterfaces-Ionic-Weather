@@ -34,8 +34,17 @@ import { UvBadgeComponent } from '../../atoms/uv-badge/uv-badge.component';
     }
   `,
   styles: `
-    :host { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; }
-    .consejo { grid-column: 1 / -1; margin: 0; text-align: center; font-weight: 600; }
+    :host {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 10px;
+    }
+    .consejo {
+      grid-column: 1 / -1;
+      margin: 0;
+      text-align: center;
+      font-weight: 600;
+    }
   `,
 })
 export class CurrentMetricsComponent {
