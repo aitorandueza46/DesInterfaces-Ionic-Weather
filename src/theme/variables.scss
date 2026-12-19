@@ -1,2 +1,12 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// Tema de Weather is sweet
+// Mas informacion: https://ionicframework.com/docs/theming/
+@use 'colores' as *;
+
+:root {
+  --ion-color-primary: #{$cielo};
+  --ion-color-primary-rgb: 59, 156, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #3489e0;
+  --ion-color-primary-tint: #4fa6ff;
+}
