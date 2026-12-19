@@ -189,6 +189,7 @@ export class PrevisionService {
       probLluvia: Math.round(item.pop * 100),
       precipitacionMm: lluvia + nieve,
       icono: item.weather[0].icon,
+      condicion: item.weather[0].id,
       descripcion: item.weather[0].description,
     };
   }
@@ -207,6 +208,7 @@ export class PrevisionService {
       probLluvia: Math.round(prob * 100),
       precipitacionMm: lluvia + nieve,
       icono: dato.weather[0].icon,
+      condicion: dato.weather[0].id,
       descripcion: dato.weather[0].description,
       uv: dato.uvi,
     };
