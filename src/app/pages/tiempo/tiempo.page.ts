@@ -192,8 +192,14 @@ export class TiempoPage {
         this.lugaresAbierto.set(false);
       }
       await this.cargar(ciudad);
-    } catch {
-      this.errorBusqueda.set('error.ubicacion');
+    } catch (error) {
+      // Si la clave no vale, se dice eso y no que falla la ubicacion
+      const estado = (error as { status?: number }).status;
+      if (estado === 401) {
+        this.errorBusqueda.set('error.clave');
+      } else {
+        this.errorBusqueda.set('error.ubicacion');
+      }
     } finally {
       this.buscando.set(false);
     }
