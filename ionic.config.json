@@ -1,0 +1,7 @@
+{
+  "name": "WeatherIsSweet",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
