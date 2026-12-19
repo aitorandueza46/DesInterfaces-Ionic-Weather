@@ -3,7 +3,8 @@ import { Component, input } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { rainyOutline, speedometerOutline } from 'ionicons/icons';
-import { Tiempo } from '../../../models/tiempo.model';
+
+import type { Tiempo } from '../../../models/tiempo.model';
 import { FechaPipe } from '../../../pipes/fecha.pipe';
 import { TemperatureComponent } from '../../atoms/temperature/temperature.component';
 import { WeatherIconComponent } from '../../atoms/weather-icon/weather-icon.component';

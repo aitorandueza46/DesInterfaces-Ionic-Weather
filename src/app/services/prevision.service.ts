@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+
 import { environment } from '../../environments/environment';
-import {
+import type {
   Ciudad,
   Dia,
   Prevision,
@@ -11,10 +12,12 @@ import {
   RespOneCall,
   RespOneCallBase,
   RespOneCallDia,
-  RespOneCallHora,
-  Tiempo,
+  Tiempo} from '../models/tiempo.model';
+import {
+  RespOneCallHora
 } from '../models/tiempo.model';
 import { claveDia, msAKmh, msAKmhOpcional } from '../utils/tiempo.util';
+
 import { IdiomaService } from './idioma.service';
 
 const DIAS_PREVISION = 5;
@@ -74,7 +77,7 @@ export class PrevisionService {
     );
 
     // One Call 3.0: da la hora a hora de hoy y el indice UV. Si falla seguimos sin ella
-    let oneCall: RespOneCall | null = null;
+    let oneCall: RespOneCall | null;
     try {
       oneCall = await firstValueFrom(
         this.http.get<RespOneCall>(environment.apiUrl + '/data/3.0/onecall', {

@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+
 import { environment } from '../../environments/environment';
-import { Ciudad, RespGeo } from '../models/tiempo.model';
+import type { Ciudad, RespGeo } from '../models/tiempo.model';
 
 // Geocoding API de OpenWeather: nombre de ciudad <-> coordenadas
 @Injectable({

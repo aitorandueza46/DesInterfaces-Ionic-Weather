@@ -1,6 +1,8 @@
-import { Component, ElementRef, effect, inject, viewChild } from '@angular/core';
+import type { ElementRef} from '@angular/core';
+import { Component, effect, inject, viewChild } from '@angular/core';
 import { IonContent, IonLabel, IonSegment, IonSegmentButton } from '@ionic/angular';
 import * as L from 'leaflet';
+
 import { environment } from '../../../environments/environment';
 import { AppHeaderComponent } from '../../components/organisms/app-header/app-header.component';
 import { TraducirPipe } from '../../pipes/traducir.pipe';

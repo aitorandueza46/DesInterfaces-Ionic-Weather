@@ -1,5 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
+
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
 import { nivelUv } from '../../../utils/tiempo.util';
 
