@@ -19,6 +19,7 @@
     background: var(--fondo);
     color: var(--texto);
     font-family: Fredoka, "Segoe UI", sans-serif;
+    overflow-x: hidden;
   }
   h1 {
     margin: 0;
@@ -80,6 +81,7 @@
     position: relative;
     z-index: 3;
     display: flex;
+    align-items: center;
     gap: 8px;
   }
   .barra span {
@@ -89,9 +91,16 @@
     border: 1px solid #ffffff36;
     font-size: 13px;
     font-weight: 500;
+    white-space: nowrap;
   }
   .barra .ciudad {
     flex: 1;
+  }
+  .barra .buscar {
+    display: none;
+    flex: 1;
+    font-weight: 400;
+    color: #ffffffc9;
   }
   .hero {
     position: absolute;
@@ -287,89 +296,7 @@
     font-weight: 400;
   }
 
-  /* Lateral de lugares: solo en ordenador */
-  .lateral {
-    display: none;
-    padding: 16px;
-    border-radius: 24px;
-    background: var(--hoja);
-    color: var(--texto);
-  }
-  .lateral h2 {
-    display: flex;
-    justify-content: space-between;
-    margin: 0 0 12px;
-  }
-  .buscador {
-    margin-bottom: 8px;
-    padding: 11px 14px;
-    border-radius: 14px;
-    background: var(--tarjeta);
-    color: #9fb0ca;
-    font-size: 14px;
-  }
-  .boton {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 12px;
-    padding: 11px;
-    border-radius: 14px;
-    background: var(--acento);
-    color: #111c33;
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .boton.suave {
-    background: var(--tarjeta);
-    color: inherit;
-  }
-  .sub {
-    margin: 14px 2px 6px;
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #9fb0ca;
-  }
-  .lugar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 6px;
-    padding: 8px 10px;
-    border-radius: 15px;
-    background: var(--tarjeta);
-    font-size: 13px;
-  }
-  .lugar.actual {
-    outline: 2px solid var(--acento);
-  }
-  .lugar .punto {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: #8fb8ff;
-    border: 1px solid #ffffff33;
-  }
-  .lugar div {
-    flex: 1;
-  }
-  .lugar b {
-    display: block;
-    font-size: 14px;
-  }
-  .lugar small {
-    color: #9fb0ca;
-  }
-  .lugar .grados {
-    font-size: 18px;
-    font-weight: 600;
-  }
-  .lugar .estrella {
-    color: var(--acento);
-  }
-
-  /* Climas de muestra */
+  /* Climas */
   .climas {
     max-width: 430px;
     margin: 0 auto;
@@ -394,91 +321,141 @@
   .paleta li {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 7px;
+    gap: 7px;
+    padding: 6px;
     border-radius: 13px;
     background: #172238;
   }
   .paleta i {
     flex: none;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
   }
   .paleta b {
     display: block;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 500;
   }
   .paleta small {
     display: block;
     color: #9fb0ca;
-    font-size: 10px;
+    font-size: 9px;
   }
 
   @media (min-width: 1000px) {
-    .portada,
-    .pantalla {
-      max-width: 1480px;
-      margin: 0 auto;
-    }
     .portada {
-      padding: 26px 24px 0;
+      display: none;
     }
     .pantalla {
-      display: grid;
-      grid-template-columns: 290px minmax(0, 1fr) 360px;
-      grid-template-rows: auto 1fr;
-      gap: 18px;
-      align-items: start;
-      padding: 18px 24px 24px;
-    }
-    .lateral {
+      width: 100%;
+      max-width: none;
+      height: 100vh;
+      min-height: 860px;
+      margin: 0;
+      overflow: hidden;
       display: block;
-      grid-column: 1;
-      grid-row: 1 / span 2;
     }
     .escena {
-      grid-column: 2;
-      grid-row: 1;
-      height: 560px;
-      border-radius: 28px;
+      position: absolute;
+      inset: 0;
+      height: auto;
+      padding: 28px 40px;
     }
     .escena .pokemon {
-      right: 10px;
-      top: 130px;
-      width: min(340px, 24vw);
+      top: 120px;
+      right: 12%;
+      width: 470px;
     }
-    .hero {
-      left: 36px;
-      top: 96px;
+    .colina.izq {
+      left: 55%;
+      bottom: -140px;
+      width: 520px;
+      height: 320px;
     }
-    .hero .grados {
-      font-size: 116px;
+    .colina.der {
+      right: -160px;
+      bottom: -120px;
+      width: 720px;
+      height: 420px;
     }
-    .hero .frase {
-      max-width: 170px;
+    .barra {
+      gap: 10px;
+    }
+    .barra span {
+      padding: 10px 18px;
       font-size: 15px;
     }
+    .barra .ciudad {
+      flex: none;
+    }
+    .barra .buscar {
+      display: block;
+    }
+    .hero {
+      left: 48px;
+      top: 128px;
+    }
+    .hero .clima {
+      font-size: 15px;
+      padding: 4px 13px;
+    }
+    .hero .grados {
+      font-size: 186px;
+    }
+    .hero .sensacion {
+      font-size: 24px;
+    }
+    .hero .frase {
+      max-width: 310px;
+      font-size: 17px;
+    }
     .hoja {
-      grid-column: 2;
-      grid-row: 2;
-      margin-top: 0;
-      padding: 16px;
-      border-radius: 26px;
+      position: absolute;
+      left: 48px;
+      bottom: 36px;
+      z-index: 4;
+      width: min(680px, 54vw);
+      margin: 0;
+      padding: 16px 20px;
+      border-radius: 24px;
+      background: #0d1733cc;
+      border: 1px solid #ffffff30;
+      backdrop-filter: blur(12px);
+    }
+    .asa {
+      display: none;
+    }
+    .ficha-pk {
+      margin-bottom: 10px;
+    }
+    .uv {
+      margin: 8px 0 0;
+    }
+    .hoja h2 {
+      margin: 12px 2px 6px;
     }
     .dias {
-      grid-column: 3;
-      grid-row: 1 / span 2;
-      padding: 16px;
-      border-radius: 26px;
+      position: absolute;
+      right: 40px;
+      bottom: 36px;
+      z-index: 4;
+      width: min(400px, 31vw);
+      padding: 16px 20px;
+      border-radius: 24px;
+      background: #0d1733cc;
+      border: 1px solid #ffffff30;
+      backdrop-filter: blur(12px);
+    }
+    .dias h2 {
+      margin-top: 0;
     }
     .climas {
       max-width: 1480px;
-      padding: 8px 24px 46px;
+      padding: 36px 40px 50px;
     }
     .paleta {
-      grid-template-columns: repeat(9, 1fr);
+      grid-template-columns: repeat(6, 1fr);
     }
   }
 </style>
@@ -486,7 +463,7 @@
 <body>
 <header class="portada">
   <h1>Weather is sweet · propuesta final</h1>
-  <p>Maqueta estática del resultado que buscamos: escena del clima con el Pokémon y una hoja clara con los datos. La misma pantalla se adapta al móvil y al ordenador.</p>
+  <p>En el ordenador la escena ocupa toda la pantalla y los datos van en paneles translúcidos encima. Debajo está la paleta de los 30 climas.</p>
 </header>
 
 <div class="pantalla">
@@ -496,7 +473,9 @@
 
     <div class="barra">
       <span class="ciudad">Pamplona</span>
+      <span class="buscar">Buscar ciudad…</span>
       <span>★</span>
+      <span>Lugares</span>
       <span>Ajustes</span>
     </div>
 
@@ -509,37 +488,6 @@
 
     <img class="pokemon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png" alt="Lugia">
   </section>
-
-  <aside class="lateral">
-    <h2>Lugares <small>Weather is sweet</small></h2>
-    <div class="buscador">Buscar ciudad…</div>
-    <div class="boton">Usar mi ubicación actual</div>
-
-    <div class="sub">Guardados</div>
-    <div class="lugar actual">
-      <i class="punto" style="background:#8fb8ff"></i>
-      <div><b>Pamplona</b><small>Lluvia ligera</small></div>
-      <span class="grados">9°</span>
-    </div>
-    <div class="lugar">
-      <i class="punto" style="background:#8a94a6"></i>
-      <div><b>Bilbao</b><small>Nublado</small></div>
-      <span class="grados">14°</span>
-    </div>
-    <div class="lugar">
-      <i class="punto" style="background:#e8f6ff"></i>
-      <div><b>Burgos</b><small>Nieve</small></div>
-      <span class="grados">-3°</span>
-    </div>
-    <div class="lugar">
-      <i class="punto" style="background:#ffd27a"></i>
-      <div><b>Málaga</b><small>Despejado</small></div>
-      <span class="grados">24°</span>
-    </div>
-
-    <div class="boton suave">+ Añadir lugar</div>
-    <div class="boton suave">Ajustes de la app</div>
-  </aside>
 
   <section class="hoja">
     <div class="asa"></div>
@@ -615,18 +563,39 @@
 </div>
 
 <section class="climas">
-  <h2>Nueve climas de muestra</h2>
-  <p>Primera selección de cielos, colores y Pokémon. La lista crecerá hasta los treinta climas de la app.</p>
+  <h2>Los 30 climas</h2>
+  <p>Cada clima tiene su cielo, su carácter y su Pokémon. El de arriba es Lluvia (Lugia); estos son todos.</p>
   <ul class="paleta">
-    <li><i style="background:#1d6fcf"></i><div><b>Sol</b><small>Ninetales</small></div></li>
-    <li><i style="background:#5f86d9"></i><div><b>Nublado</b><small>Altaria</small></div></li>
-    <li><i style="background:#35558f"></i><div><b>Lluvia</b><small>Lugia</small></div></li>
-    <li><i style="background:#3d3a8c"></i><div><b>Tormenta</b><small>Zapdos</small></div></li>
-    <li><i style="background:#9bcbe6"></i><div><b>Nieve</b><small>Articuno</small></div></li>
-    <li><i style="background:#7c8a86"></i><div><b>Niebla</b><small>Misdreavus</small></div></li>
-    <li><i style="background:#d4441c"></i><div><b>Calor</b><small>Magcargo</small></div></li>
-    <li><i style="background:#1fa99c"></i><div><b>Viento</b><small>Rayquaza</small></div></li>
-    <li><i style="background:#1a1f5a"></i><div><b>Noche</b><small>Cresselia</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#1d6fcf,#ffe9a8)"></i><div><b>Despejado</b><small>Ninetales</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#2a78d1,#e2f1ff)"></i><div><b>Pocas nubes</b><small>Swablu</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#4a6f9c,#e4ecf4)"></i><div><b>Nubes dispersas</b><small>Castform</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#4a5568,#c9ced8)"></i><div><b>Nublado</b><small>Altaria</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#3b4350,#a4abb7)"></i><div><b>Cubierto</b><small>Drifblim</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#2f4663,#a7c2de)"></i><div><b>Llovizna</b><small>Marill</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#141f3f,#8db1e6)"></i><div><b>Lluvia</b><small>Lugia</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#0a1630,#3d6aa8)"></i><div><b>Lluvia fuerte</b><small>Kyogre</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#2c4258,#b9d6e8)"></i><div><b>Lluvia helada</b><small>Vanilluxe</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#0d0a22,#5b3f9e)"></i><div><b>Tormenta</b><small>Zapdos</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#2a2230,#d08a5a)"></i><div><b>Tormenta seca</b><small>Raikou</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#05040f,#3a2468)"></i><div><b>Tormenta fuerte</b><small>Thundurus</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#3a6a8c,#f0faff)"></i><div><b>Nieve ligera</b><small>Ninetales de Alola</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#1f4a69,#d6f1ff)"></i><div><b>Nieve</b><small>Articuno</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#4a5f72,#e9f0f5)"></i><div><b>Ventisca</b><small>Abomasnow</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#3b4a5c,#b6c4d0)"></i><div><b>Aguanieve</b><small>Glalie</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#6c7f86,#dfe7e8)"></i><div><b>Neblina</b><small>Drifloon</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#3a4543,#bcc7c3)"></i><div><b>Niebla</b><small>Misdreavus</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#8a5a2b,#f2d6a0)"></i><div><b>Calima</b><small>Hippowdon</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#3a2a22,#c49a7a)"></i><div><b>Humo</b><small>Torkoal</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#07424f,#b8f5e8)"></i><div><b>Viento</b><small>Rayquaza</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#1a1f1a,#7a8a5a)"></i><div><b>Tornado</b><small>Tornadus</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#c4501a,#ffd07a)"></i><div><b>Calor</b><small>Charizard</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#3a0d06,#ffb55a)"></i><div><b>Calor extremo</b><small>Magcargo</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#2a0500,#ff7a1f)"></i><div><b>Ola de calor</b><small>Groudon</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#2d5a85,#d9eefc)"></i><div><b>Helada</b><small>Glaceon</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#0d2640,#a8d4ee)"></i><div><b>Frío extremo</b><small>Regice</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#070b24,#3d3a8c)"></i><div><b>Noche</b><small>Cresselia</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#080a1c,#3b3f66)"></i><div><b>Noche nublada</b><small>Umbreon</small></div></li>
+    <li><i style="background:linear-gradient(160deg,#070d22,#2f4f86)"></i><div><b>Lluvia nocturna</b><small>Suicune</small></div></li>
   </ul>
 </section>
 </body>
