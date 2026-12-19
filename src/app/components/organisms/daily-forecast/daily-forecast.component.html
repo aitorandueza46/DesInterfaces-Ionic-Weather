@@ -1,0 +1,42 @@
+<h3>{{ 'prevision.titulo' | traducir }}</h3>
+
+<ion-accordion-group [value]="'0'">
+  @for (dia of dias(); track dia.fecha.getTime(); let posicion = $index) {
+    <ion-accordion [value]="'' + posicion">
+      <ion-item slot="header">
+        <div class="cabecera">
+          <app-weather-icon [codigo]="dia.icono" tamano="s"></app-weather-icon>
+          <div class="nombre">
+            @if (posicion === 0) {
+              <strong>{{ 'dia.hoy' | traducir }}</strong>
+            } @else {
+              <strong>{{ dia.fecha | fecha: 'dia' }}</strong>
+            }
+            <small>{{ dia.descripcion }}</small>
+          </div>
+          <div class="resumen">
+            <span class="temperaturas">
+              <app-temperature [valor]="dia.max" tamano="s"></app-temperature>
+              <span class="min"><app-temperature [valor]="dia.min" tamano="s"></app-temperature></span>
+            </span>
+            <small><ion-icon name="rainy-outline"></ion-icon> {{ dia.probLluvia }}%</small>
+          </div>
+        </div>
+      </ion-item>
+
+      <div slot="content" class="contenido">
+        <div class="detalle">
+          <small>
+            @if (posicion === 0) {
+              {{ 'prevision.hoy' | traducir }}
+            } @else {
+              {{ 'prevision.resto' | traducir }}
+            }
+          </small>
+          <span class="uv"><small>{{ 'uv' | traducir }}</small> <app-uv-badge [uv]="dia.uv"></app-uv-badge></span>
+        </div>
+        <app-hourly-forecast [tramos]="dia.tramos"></app-hourly-forecast>
+      </div>
+    </ion-accordion>
+  }
+</ion-accordion-group>
