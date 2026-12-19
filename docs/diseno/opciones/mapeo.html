@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet"><style>
+body{margin:0;background:#12151d;color:#fff;font:14px Poppins,sans-serif;padding:28px;width:1200px}
+h1{margin:0 0 6px;font-size:28px}p.s{margin:0 0 22px;opacity:.7}
+.f{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;background:#ffffff0d;border-radius:18px;padding:10px 16px;margin-bottom:10px}
+.f h3{margin:0;font-size:17px}.f small{display:block;opacity:.65;font-weight:400}
+.r{display:flex;gap:6px}.r div{text-align:center;flex:1}.r img{height:120px;filter:drop-shadow(0 6px 6px #0008)}.r span{display:block;font-size:12px;margin-top:2px}</style>
+<h1>¿Qué Pokémon para cada clima?</h1><p class="s">Propuesta inicial. Se puede cambiar, quitar o ampliar.</p><div id="m"></div><script>
+const A=id=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+id+'.png';
+const M=[['🌧️ Lluvia','Agua / eléctrico',[[249,'Lugia'],[382,'Kyogre'],[186,'Politoed'],[351,'Castform'],[134,'Vaporeon']]],
+['🔥 Calor extremo','Fuego',[[219,'Magcargo'],[383,'Groudon'],[6,'Charizard'],[324,'Torkoal'],[631,'Heatmor']]],
+['☀️ Soleado','Sol',[[38,'Ninetales'],[338,'Solrock'],[192,'Sunflora'],[197,'Espeon'],[546,'Cottonee']]],
+['❄️ Nieve','Hielo',[[144,'Articuno'],[460,'Abomasnow'],[362,'Glalie'],[10103,'Ninetales Alola'],[471,'Glaceon']]],
+['⛈️ Tormenta','Eléctrico',[[145,'Zapdos'],[642,'Thundurus'],[243,'Raikou'],[135,'Jolteon'],[26,'Raichu']]],
+['☁️ Nublado','Volador',[[334,'Altaria'],[333,'Swablu'],[426,'Drifblim'],[16,'Pidgey'],[225,'Delibird']]],
+['🌫️ Niebla','Fantasma',[[200,'Misdreavus'],[94,'Gengar'],[425,'Drifloon'],[93,'Haunter'],[353,'Shuppet']]],
+['💨 Viento fuerte','Dragón / volador',[[384,'Rayquaza'],[641,'Tornadus'],[18,'Pidgeot'],[149,'Dragonite'],[250,'Ho-Oh']]],
+['🌙 Noche despejada','Siniestro / psíquico',[[337,'Lunatone'],[197,'Umbreon'],[488,'Cresselia'],[35,'Clefairy'],[163,'Hoothoot']]]];
+document.getElementById('m').innerHTML=M.map(m=>'<div class="f"><h3>'+m[0]+'<small>'+m[1]+'</small></h3><div class="r">'+m[2].map(p=>'<div><img src="'+A(p[0])+'"><span>'+p[1]+'</span></div>').join('')+'</div></div>').join('');
+</script>

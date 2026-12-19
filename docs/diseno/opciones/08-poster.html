@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=390">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:390px;min-height:880px;background:#f3eee3;color:#16130f;font:13px 'DM Sans',sans-serif;position:relative;overflow-x:hidden}
+.blk{height:430px;background:var(--a);position:relative;overflow:hidden;padding:18px}
+.top{display:flex;justify-content:space-between;font-weight:700;letter-spacing:1px;font-size:11px;position:relative;z-index:3}
+.num{position:absolute;left:8px;top:48px;font:400 270px/1 Anton;color:#16130f;letter-spacing:-8px;z-index:1}
+.art{position:absolute;right:-60px;top:70px;width:340px;z-index:2;filter:drop-shadow(10px 18px 0 #16130f33)}
+.de{position:absolute;left:18px;bottom:62px;font:400 34px/1 'DM Serif Display';z-index:3;color:#fff;max-width:200px}
+.ci{position:absolute;left:18px;bottom:20px;font-weight:700;letter-spacing:2px;z-index:3;color:#16130f}
+.cir{position:absolute;right:-90px;bottom:-110px;width:300px;height:300px;border-radius:50%;background:var(--c);z-index:0}
+.g{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:3px solid #16130f}.g div{padding:12px 10px;border-right:1px solid #16130f}.g div:last-child{border:0}.g small{font-size:9px;letter-spacing:1px;text-transform:uppercase;display:block}.g b{font:400 28px Anton;display:block}
+.sec{padding:16px 18px}.sec h4{font:400 12px 'DM Sans';letter-spacing:3px;text-transform:uppercase;border-bottom:3px solid #16130f;padding-bottom:4px;margin-bottom:8px;font-weight:700}
+.hr{display:flex;justify-content:space-between}.hr div{text-align:center;font-weight:700}.hr span{display:block;font-size:20px;margin:2px 0}
+.d{display:grid;grid-template-columns:60px 30px 1fr 90px;align-items:center;padding:8px 0;border-bottom:1px solid #16130f55}
+.d b{font:400 20px Anton;letter-spacing:.5px}.bar{height:8px;background:#16130f14}.bar i{display:block;height:100%;background:var(--a)}
+</style><body><div class="blk"><div class="cir"></div><div class="top"><span>WEATHER IS SWEET®</span><span>ES / EN</span></div>
+<div class="num" id="tm"></div><img class="art" id="art"><div class="de" id="de"></div><div class="ci" id="ci"></div></div>
+<div class="g" id="g"></div>
+<div class="sec"><h4>Hoy, hora a hora</h4><div class="hr" id="hr"></div></div>
+<div class="sec" style="padding-top:0"><h4>Próximos días</h4><div id="dias"></div></div>
+<script src="shared.js"></script><script>
+put('#tm',D.temp+'°');$('#art').src=SPR.art(D.pk.id);put('#de',D.desc+'.');put('#ci','↳ '+D.ciudad.toUpperCase()+' · '+D.pk.n.toUpperCase());
+put('#g',[['Viento',D.viento],['Lluvia',D.prob+'%'],['Humedad',D.hum+'%'],['UV',D.uv]].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join(''));
+put('#hr',D.horas.slice(0,6).map(h=>'<div>'+h[0].slice(0,2)+'h<span>'+h[1]+'</span>'+h[2]+'°</div>').join(''));
+const mn=Math.min(...D.dias.map(d=>d[3]));
+put('#dias',D.dias.map(d=>'<div class="d"><b>'+d[0].toUpperCase()+'</b><span>'+d[1]+'</span><div class="bar"><i style="width:'+(20+(d[2]-mn)*2.2)+'%"></i></div><b style="text-align:right">'+d[3]+'° — '+d[2]+'°</b></div>').join(''));
+</script>

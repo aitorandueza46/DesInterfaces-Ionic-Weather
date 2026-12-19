@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=390">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:390px;min-height:900px;font:13px Lato,sans-serif;color:#222;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--a),#000 55%),var(--d) 75%);padding:22px 0}
+.top{display:flex;justify-content:space-between;padding:0 24px 14px;color:var(--t);font:700 14px Oswald}
+.card{width:340px;margin:0 auto;border-radius:18px;padding:11px;background:linear-gradient(135deg,#f6d86b,#c99a1c 40%,#f9e48a 60%,#b98512);box-shadow:0 18px 40px #000a;transform:rotate(-1.5deg)}
+.in{border-radius:10px;background:linear-gradient(var(--c),#fff 40%,color-mix(in srgb,var(--c),#fff 40%));padding:10px 12px 12px}
+.h{display:flex;align-items:baseline;gap:8px}.h small{font-size:10px;font-weight:700}.h b{font:700 24px Oswald;flex:1}.h span{font:700 20px Oswald;color:#c0140f}.h span small{color:#c0140f}
+.art{height:200px;margin:6px 0;border:4px solid #d9b33c;border-radius:6px;background:radial-gradient(circle,#fff8,var(--a)),conic-gradient(from 90deg,#f0f,#0ff,#ff0,#f0f);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.art:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#fff6 45%,transparent 60%)}
+.art img{height:190px;filter:drop-shadow(0 6px 5px #0007)}
+.mid{text-align:center;font:italic 10px Lato;background:#fff9;padding:2px;margin-bottom:6px}
+.at{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #0002}.at .e{width:30px;font-size:20px}.at b{font:700 15px Oswald;flex:1}.at small{display:block;font:400 10px Lato;color:#555}.at span{font:700 20px Oswald}
+.ft{display:flex;justify-content:space-between;font-size:10px;margin-top:6px;padding-top:4px}
+.fl{font:italic 10px Lato;margin-top:6px;border-top:1px solid #0003;padding-top:5px;color:#444}
+.hh{display:flex;justify-content:space-around;margin:26px 24px 0;padding:10px 6px;border-radius:14px;background:#ffffff14;color:var(--t);text-align:center;font:700 12px Oswald}.hh span{display:block;font-size:20px}
+.mini{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.mini div{width:62px;height:88px;border-radius:7px;background:linear-gradient(160deg,#f6d86b,#b98512);padding:3px;text-align:center;font:700 12px Oswald;box-shadow:0 6px 12px #0008}
+.mini div i{display:block;height:100%;border-radius:4px;background:var(--c);padding-top:6px;font-style:normal}.mini span{display:block;font-size:22px;margin:3px 0}
+</style><body><div class="top"><span id="ci"></span><span>ES · EN</span></div>
+<div class="card"><div class="in">
+<div class="h"><small>BÁSICO</small><b id="nm"></b><span id="hp"></span></div>
+<div class="art"><img id="art"></div>
+<div class="mid" id="mid"></div><div id="at"></div>
+<div class="ft"><span>Mínima <b id="mi"></b></span><span>Máxima <b id="ma"></b></span><span>Sensación <b id="se"></b></span></div>
+<div class="fl" id="fl"></div></div></div>
+<div class="mini" id="mini"></div><div class="hh" id="hh"></div>
+<script src="shared.js"></script><script>
+put('#ci','📍 '+D.ciudad);put('#nm',D.pk.n);put('#hp','<small>PS</small> '+D.temp+'°');$('#art').src=SPR.art(D.pk.id);
+put('#mid','Pokémon '+D.pk.t+' · '+D.desc);
+put('#at',[['💨','Viento','Ráfagas de '+D.rafaga+' km/h, dirección '+D.dir,D.viento],['🌧️','Lluvia',D.mm+' mm esperados',D.prob+'%'],['🧴','Rayos UV','Nivel '+D.nivel,D.uv]].map(a=>'<div class="at"><span class="e">'+a[0]+'</span><b>'+a[1]+'<small>'+a[2]+'</small></b><span>'+a[3]+'</span></div>').join(''));
+put('#mi',D.min+'°');put('#ma',D.max+'°');put('#se',D.sens+'°');put('#fl','«'+D.pk.f+'»');
+put('#hh',D.horas.slice(0,6).map(h=>'<div>'+h[0].slice(0,2)+'h<span>'+h[1]+'</span>'+h[2]+'°</div>').join(''));
+put('#mini',D.dias.slice(1).map((d,i)=>'<div style="transform:rotate('+(i-1.5)*5+'deg)"><i>'+d[0]+'<span>'+d[1]+'</span>'+d[2]+'°</i></div>').join(''));
+</script>

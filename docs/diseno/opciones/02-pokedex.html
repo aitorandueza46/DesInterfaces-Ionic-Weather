@@ -1,0 +1,38 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=390">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:390px;min-height:844px;background:#7d1118;font:13px 'Share Tech Mono',monospace;color:#d8ffe0;padding:14px}
+.shell{background:linear-gradient(#e0262f,#b31520);border-radius:22px 22px 14px 14px;padding:14px;border:3px solid #2a0508;box-shadow:inset 0 3px 0 #ff6a70}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.lente{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bff4ff,#2aa3e8 45%,#0b4f86);border:4px solid #fff;box-shadow:0 0 0 3px #2a0508}
+.l{width:13px;height:13px;border-radius:50%;border:2px solid #2a0508}.r{background:#ff5a5a}.y{background:#ffd84a}.g{background:#58e36d}
+.screen{background:#0a1a10;border:6px solid #2a0508;border-radius:10px 10px 10px 40px;padding:12px;box-shadow:inset 0 0 28px #000}
+.vis{height:210px;border-radius:6px;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 3px 4px),radial-gradient(circle,var(--a),var(--b) 75%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.vis img{height:190px;filter:drop-shadow(0 8px 6px #0008)}
+.no{position:absolute;left:8px;top:6px;font:800 12px Orbitron;color:#fff}.tm{position:absolute;right:10px;bottom:2px;font:800 52px Orbitron;color:#fff;text-shadow:0 0 12px #000}
+.nm{font:800 18px Orbitron;margin:10px 0 2px;color:#fff;letter-spacing:2px}
+.ch{display:inline-block;background:var(--a);color:#000;border-radius:20px;padding:1px 10px;font-size:11px;margin-right:4px}
+.f{margin:8px 0;color:#9fe0b0;line-height:1.4}
+.st{display:grid;grid-template-columns:78px 1fr 62px;gap:6px;align-items:center;margin:5px 0;font-size:12px}
+.bar{height:9px;background:#163020;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--c))}
+.bot{display:flex;justify-content:space-between;margin-top:14px;align-items:center}
+.pad{width:70px;height:70px;position:relative}.pad:before,.pad:after{content:'';position:absolute;background:#222;border-radius:4px}.pad:before{left:24px;top:0;width:22px;height:70px}.pad:after{left:0;top:24px;width:70px;height:22px}
+.dias{display:flex;gap:6px}.dias div{background:#143a1f;border:2px solid #0a1a10;border-radius:8px;padding:5px 7px;text-align:center;color:#d8ffe0;font-size:11px}
+.dias div:first-child{background:var(--a);color:#000}
+.hr{display:flex;gap:6px;margin-top:10px;overflow:hidden}.hr div{flex:1;background:#102a18;border-radius:6px;padding:5px 0;text-align:center;font-size:11px}
+</style><body><div class="shell">
+<div class="head"><div class="lente"></div><i class="l r"></i><i class="l y"></i><i class="l g"></i><b style="margin-left:auto;font:800 13px Orbitron;color:#fff" id="ci"></b></div>
+<div class="screen"><div class="vis"><span class="no" id="no"></span><span class="tm" id="tm"></span><img id="art"></div>
+<div class="nm" id="nm"></div><div id="ch"></div><p class="f" id="f"></p><div id="st"></div>
+<div class="hr" id="hr"></div></div>
+<div class="bot"><div class="pad"></div><div class="dias" id="dias"></div></div></div>
+<script src="shared.js"></script><script>
+put('#ci',D.ciudad.toUpperCase());put('#no','Nº '+String(D.pk.id).padStart(3,'0'));put('#tm',D.temp+'°');$('#art').src=SPR.art(D.pk.id);
+put('#nm',D.pk.n.toUpperCase());put('#ch',D.pk.t.split(' · ').map(t=>'<span class="ch">'+t+'</span>').join(''));
+put('#f','«'+D.pk.f+' '+D.desc+', sensación '+D.sens+'°.»');
+const b=(l,v,p,u)=>'<div class="st"><span>'+l+'</span><div class="bar"><i style="width:'+Math.min(100,p)+'%"></i></div><span>'+u+'</span></div>';
+put('#st',b('VIENTO',0,D.viento*2,D.viento+' km/h')+b('LLUVIA',0,D.prob,D.prob+'%')+b('HUMEDAD',0,D.hum,D.hum+'%')+b('ÍNDICE UV',0,D.uv*9,D.uv+' '+D.nivel));
+put('#hr',D.horas.slice(0,6).map(h=>'<div>'+h[0].slice(0,2)+'h<br>'+h[1]+'<br>'+h[2]+'°</div>').join(''));
+put('#dias',D.dias.slice(0,4).map(d=>'<div>'+d[0]+'<br>'+d[1]+'<br>'+d[2]+'°</div>').join(''));
+</script>

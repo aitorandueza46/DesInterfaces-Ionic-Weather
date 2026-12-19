@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=390">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:390px;min-height:880px;font:600 14px Rajdhani,sans-serif;color:#dff;padding:18px;background:#05060d;
+ background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px),radial-gradient(circle at 50% 22%,color-mix(in srgb,var(--a),#000 70%),transparent 60%);background-size:26px 26px,26px 26px,auto}
+.neon{color:var(--a);text-shadow:0 0 8px var(--a),0 0 22px var(--a)}
+.top{display:flex;justify-content:space-between;font:700 12px Orbitron;letter-spacing:2px}
+.hud{position:relative;margin:16px 0;height:290px;display:flex;align-items:center;justify-content:center}
+.hud:before,.hud:after{content:'';position:absolute;width:30px;height:30px;border:2px solid var(--a);filter:drop-shadow(0 0 5px var(--a))}.hud:before{left:0;top:0;border-right:0;border-bottom:0}.hud:after{right:0;bottom:0;border-left:0;border-top:0}
+.ring{position:absolute;width:260px;height:260px;border-radius:50%;background:conic-gradient(var(--a) 0 70%,#ffffff12 70%);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);filter:drop-shadow(0 0 8px var(--a))}
+.hud img{height:200px;position:relative;filter:drop-shadow(0 0 14px var(--a));animation:p 3s ease-in-out infinite}@keyframes p{50%{filter:drop-shadow(0 0 28px var(--a))}}
+.hud .t{position:absolute;bottom:4px;font:900 54px Orbitron;color:#fff;text-shadow:0 0 14px var(--a)}
+.ci{text-align:center;font:700 13px Orbitron;letter-spacing:4px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.ga{text-align:center;font-size:11px}.ga .o{position:relative;width:72px;height:72px;margin:0 auto 4px}
+.ga .arc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--a) calc(var(--p)*1%),#ffffff14 0);-webkit-mask:radial-gradient(circle,transparent 60%,#000 61%);mask:radial-gradient(circle,transparent 60%,#000 61%);filter:drop-shadow(0 0 4px var(--a))}
+.ga .v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 13px Orbitron;color:#fff}
+.pan{border:1px solid color-mix(in srgb,var(--a),#000 40%);background:#0b0f1ccc;padding:12px;margin-top:12px;box-shadow:inset 0 0 18px color-mix(in srgb,var(--a),#000 85%)}
+.pan h4{font:700 10px Orbitron;letter-spacing:3px;color:var(--a);margin-bottom:8px}
+.bars{display:flex;gap:7px;align-items:flex-end;height:96px}.bars div{flex:1;text-align:center;font-size:11px}.bars i{display:block;background:linear-gradient(var(--a),transparent);border-top:2px solid var(--c);box-shadow:0 -4px 12px var(--a);margin-bottom:3px}
+.dia{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #ffffff22}
+</style><body><div class="top"><span class="neon">WEATHER//SWEET</span><span>ES|EN</span></div>
+<div class="hud"><div class="ring"></div><img id="art"><div class="t" id="tm"></div></div>
+<div class="ci neon" id="ci"></div>
+<div style="text-align:center;margin-top:4px;color:#9ab" id="de"></div>
+<div class="row" id="row"></div>
+<div class="pan"><h4>// PREVISIÓN HORARIA</h4><div class="bars" id="bars"></div></div>
+<div class="pan"><h4>// PRÓXIMOS DÍAS</h4><div id="dias"></div></div>
+<script src="shared.js"></script><script>
+$('#art').src=SPR.art(D.pk.id);put('#tm',D.temp+'°');put('#ci',D.ciudad.toUpperCase());put('#de',D.pk.n+' ▸ '+D.desc+' ▸ sens. '+D.sens+'°');
+const gauge=(l,v,p)=>'<div class="ga"><div class="o"><div class="arc" style="--p:'+Math.min(100,p)+'"></div><div class="v">'+v+'</div></div>'+l+'</div>';
+put('#row',gauge('VIENTO',D.viento,D.viento*2)+gauge('LLUVIA',D.prob+'%',D.prob)+gauge('HUM',D.hum+'%',D.hum)+gauge('UV',D.uv,D.uv*9));
+const mx=Math.max(...D.horas.map(h=>h[2])),mn=Math.min(...D.horas.map(h=>h[2]));
+put('#bars',D.horas.map(h=>'<div>'+h[2]+'°<i style="height:'+(24+(h[2]-mn)/(mx-mn||1)*50)+'px"></i>'+h[0].slice(0,2)+'</div>').join(''));
+put('#dias',D.dias.map(d=>'<div class="dia"><span>'+d[0].toUpperCase()+'</span><span>'+d[1]+'</span><span>'+d[3]+'° / '+d[2]+'°</span></div>').join(''));
+</script>

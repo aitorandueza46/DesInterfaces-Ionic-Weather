@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=390">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;image-rendering:pixelated}
+body{width:390px;height:844px;font:9px/1.8 'Press Start 2P',monospace;color:#222;background:#222;display:flex;flex-direction:column}
+.campo{flex:0 0 470px;position:relative;overflow:hidden;background:linear-gradient(var(--b),var(--a) 55%,var(--c) 56%)}
+.suelo{position:absolute;left:-20px;right:-20px;bottom:0;height:190px;background:linear-gradient(#6aa84f,#3d7a2e);border-top:6px solid #2a5a1e;border-radius:50% 50% 0 0/30px 30px 0 0}
+.pl1{position:absolute;right:20px;top:150px;width:190px;height:44px;background:radial-gradient(#b8d98a,#7fa85a);border-radius:50%;border-bottom:5px solid #4d7a30}
+.pl2{position:absolute;left:-30px;top:360px;width:230px;height:50px;background:radial-gradient(#b8d98a,#7fa85a);border-radius:50%;border-bottom:5px solid #4d7a30}
+.en{position:absolute;right:38px;top:42px;width:160px;animation:b 1s steps(2) infinite}.yo{position:absolute;left:10px;top:222px;width:180px}@keyframes b{50%{transform:translateY(-5px)}}
+.info{position:absolute;background:#f8f8d8;border:4px solid #384848;border-radius:10px 10px 10px 0;padding:8px 10px;box-shadow:3px 3px 0 #0005;font-size:9px}
+.i1{left:12px;top:30px;width:190px}.i2{right:10px;top:330px;width:200px}
+.hp{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:8px}.hp div{flex:1;height:9px;background:#384848;border:2px solid #384848;border-radius:5px;overflow:hidden;background:#555}.hp i{display:block;height:100%;background:linear-gradient(#5be26b,#2fb842)}
+.fx{position:absolute;inset:0;pointer-events:none}
+.txt{flex:0 0 120px;background:#fff;border-top:6px solid #384848;display:flex}
+.msg{flex:1;padding:14px;background:#f8f8f8;border:6px double #384848;margin:4px;line-height:2}
+.mv{flex:1.1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;background:#384848}
+.mv div{background:#f8f8f8;border:3px solid #a0a0a0;padding:6px;font-size:7px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.mv b{font-size:10px;display:block;margin-top:3px}
+.bot{flex:1;background:#2a3a3a;display:flex;align-items:center;justify-content:space-around;padding:0 10px;color:#fff;font-size:8px;text-align:center}
+.bot div{background:#3b5252;border:3px solid #8fb0b0;padding:6px 4px;width:66px;line-height:1.5}.bot span{display:block;font-size:16px}
+</style><body>
+<div class="campo"><div class="suelo"></div><div class="pl1"></div><div class="pl2"></div><canvas class="fx" id="fx" width="390" height="470"></canvas>
+<div class="info i1"><b id="ci"></b> <span id="nv" style="float:right"></span><div class="hp">HUM<div><i id="hum"></i></div></div></div>
+<img class="en" id="en"><img class="yo" id="yo">
+<div class="info i2"><b>TÚ</b><span style="float:right" id="nv2"></span><div class="hp">UV <div><i id="uv" style="background:#f2c500"></i></div></div></div></div>
+<div class="txt"><div class="msg" id="msg"></div></div>
+<div class="mv" style="padding:8px" id="mv"></div>
+<div class="bot" id="bot"></div>
+<script src="shared.js"></script><script>
+put('#ci',D.ciudad.toUpperCase());put('#nv','Nv.'+D.temp);put('#nv2','Nv.'+D.max);$('#hum').style.width=D.hum+'%';$('#uv').style.width=Math.min(100,D.uv*9)+'%';
+$('#en').src=SPR.ani(D.pk.id);$('#yo').src=SPR.back(25);
+put('#msg','¡'+D.pk.n.toUpperCase()+' salvaje!<br>'+D.desc+'. '+D.temp+'°, sensación '+D.sens+'°.');
+put('#mv',[['VIENTO',D.viento+' km/h'],['LLUVIA',D.prob+'%'],['HUMEDAD',D.hum+'%'],['RAYOS UV',D.uv]].map(x=>'<div>'+x[0]+'<b>'+x[1]+'</b></div>').join(''));
+put('#bot',D.dias.slice(0,4).map(d=>'<div>'+d[0].toUpperCase()+'<span>'+d[1]+'</span>'+d[2]+'°</div>').join(''));
+const c=$('#fx').getContext('2d');c.fillStyle='#fff';
+for(let i=0;i<70;i++){const x=Math.random()*390,y=Math.random()*440;
+ if(W==='lluvia'||W==='tormenta'){c.fillStyle='#cfe4ffcc';c.fillRect(x,y,2,12)}
+ else if(W==='nieve'){c.fillStyle='#fff';c.fillRect(x,y,4,4)}
+ else if(W==='calor'){c.fillStyle='#ffd27a55';c.fillRect(x,y,10,3)}}
+</script>

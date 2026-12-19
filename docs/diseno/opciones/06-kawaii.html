@@ -1,0 +1,33 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=390">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:390px;min-height:880px;font:700 14px Nunito,sans-serif;color:var(--b);padding:20px;position:relative;overflow:hidden;background:color-mix(in srgb,var(--c),#fff 55%)}
+.bl{position:absolute;border-radius:50%;background:var(--c);opacity:.7;filter:blur(2px)}
+.in{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}.top h1{font:900 22px Nunito}.chip{background:#fff;border-radius:20px;padding:5px 12px;box-shadow:0 3px 0 var(--c);font-size:12px}
+.hero{margin:14px 0;text-align:center;position:relative}
+.circ{width:250px;height:250px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 70%);border:6px solid #fff;box-shadow:0 8px 0 var(--a),0 20px 30px #0002;display:flex;align-items:center;justify-content:center}
+.circ img{width:200px;animation:s 2.4s ease-in-out infinite}@keyframes s{50%{transform:translateY(-10px) rotate(3deg)}}
+.tm{position:absolute;right:6px;top:10px;background:var(--a);color:#fff;font:900 40px Nunito;border-radius:24px;padding:4px 16px;border:4px solid #fff;transform:rotate(6deg);box-shadow:0 5px 0 color-mix(in srgb,var(--a),#000 25%)}
+.bub{background:#fff;border-radius:22px;padding:12px 16px;margin:10px 0 14px;position:relative;box-shadow:0 4px 0 var(--c)}
+.bub:before{content:'';position:absolute;left:50%;top:-10px;border:10px solid transparent;border-top:0;border-bottom-color:#fff;margin-left:-10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{background:#fff;border-radius:22px;padding:12px;box-shadow:0 4px 0 var(--c)}.m small{opacity:.6;font-size:11px}.m b{display:block;font:900 20px Nunito}.m .e{font-size:26px}
+.hr{display:flex;gap:8px;margin:14px 0;overflow:hidden}.hr div{background:#fff;border-radius:18px;padding:8px 6px;min-width:50px;text-align:center;box-shadow:0 3px 0 var(--c);font-size:12px}.hr span{display:block;font-size:22px}
+.hr div:first-child{background:var(--a);color:#fff}
+.dia{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:9px 14px;margin-bottom:8px;box-shadow:0 3px 0 var(--c)}.dia span:first-child{width:46px;font-weight:900}.dia span:nth-child(2){font-size:22px;flex:1}
+</style><body><i class="bl" style="width:140px;height:140px;left:-40px;top:60px"></i><i class="bl" style="width:90px;height:90px;right:-20px;top:330px"></i><i class="bl" style="width:120px;height:120px;left:200px;bottom:60px"></i>
+<div class="in"><div class="top"><h1>Weather is sweet 🍬</h1><span class="chip">ES · EN</span></div>
+<div class="hero"><div class="circ"><img id="art"></div><div class="tm" id="tm"></div></div>
+<div style="text-align:center;font:900 20px Nunito" id="ci"></div>
+<div class="bub" id="bub"></div>
+<div class="g" id="g"></div><div class="hr" id="hr"></div><div id="dias"></div></div>
+<script src="shared.js"></script><script>
+$('#art').src=SPR.home(D.pk.id);put('#tm',D.temp+'°');put('#ci','📍 '+D.ciudad+' · '+D.desc);
+const tips={lluvia:'¡Llévate el paraguas! ☔',calor:'¡Agua y sombra, por favor! 🥵',nieve:'¡Abrígate bien! 🧣',tormenta:'Mejor quédate en casa hoy ⚡',sol:'¡Ponte crema, hace solazo! 🧴'};
+put('#bub','<b style="color:var(--a)">'+D.pk.n+':</b> '+tips[W]);
+put('#g',[['💨','Viento',D.viento+' km/h'],['☔','Lluvia',D.prob+'%'],['💧','Humedad',D.hum+'%'],['🧴','Índice UV',D.uv+' · '+D.nivel]].map(x=>'<div class="m"><span class="e">'+x[0]+'</span><small> '+x[1]+'</small><b>'+x[2]+'</b></div>').join(''));
+put('#hr',D.horas.slice(0,6).map(h=>'<div>'+h[0].slice(0,2)+'h<span>'+h[1]+'</span>'+h[2]+'°</div>').join(''));
+put('#dias',D.dias.slice(0,4).map(d=>'<div class="dia"><span>'+d[0]+'</span><span>'+d[1]+'</span><span>'+d[3]+'° / '+d[2]+'°</span></div>').join(''));
+</script>

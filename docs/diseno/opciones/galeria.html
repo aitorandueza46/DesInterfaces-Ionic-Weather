@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>
+body{margin:0;background:#14161c;color:#fff;font:600 15px system-ui;padding:24px;width:1260px}
+h1{margin:0 0 18px;font:700 26px system-ui}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+figure{margin:0;text-align:center}img{width:100%;border-radius:16px;box-shadow:0 8px 24px #0008}figcaption{margin-top:8px}</style>
+<h1 id="t"></h1><div class="g" id="g"></div><script>
+const w=new URLSearchParams(location.search).get('w')||'lluvia';
+const N=[['01-pixel-rpg','1 · Aventura pixel (RPG)'],['02-pokedex','2 · Pokédex'],['03-cristal','3 · Cristal y cielo'],['04-batalla','4 · Combate'],['05-carta','5 · Carta coleccionable'],['06-kawaii','6 · Kawaii pastel'],['07-neon','7 · Neón HUD'],['08-poster','8 · Póster editorial'],['09-escena','9 · Escena con paisaje']];
+document.getElementById('t').textContent='Weather is sweet · 9 propuestas · clima: '+w;
+document.getElementById('g').innerHTML=N.map(n=>'<figure><img src="img/'+n[0]+'-'+w+'.png"><figcaption>'+n[1]+'</figcaption></figure>').join('');
+</script>

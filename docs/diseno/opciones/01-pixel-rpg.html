@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=390">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;image-rendering:pixelated}
+body{width:390px;min-height:844px;font:10px/1.7 'Press Start 2P',monospace;color:#222;
+ background:linear-gradient(var(--b) 0 14%,color-mix(in srgb,var(--b),var(--a) 35%) 14% 28%,color-mix(in srgb,var(--b),var(--a) 70%) 28% 42%,var(--a) 42% 56%,color-mix(in srgb,var(--a),var(--c) 50%) 56% 70%,var(--c) 70%);padding:14px}
+.box{background:#f8f8f0;border:4px solid #222;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #5a6a8a;padding:14px;margin-bottom:12px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}.top b{font-size:11px}
+.escena{height:250px;position:relative;margin-bottom:12px}
+.plat{position:absolute;left:50%;bottom:8px;width:230px;height:46px;margin-left:-115px;background:radial-gradient(#3b5a2a 0 55%,#274019 56% 70%,transparent 71%);border-radius:50%}
+.escena img{position:absolute;left:50%;bottom:22px;width:192px;margin-left:-96px;animation:flota 1.2s steps(2) infinite}
+@keyframes flota{50%{transform:translateY(-8px)}}
+.temp{position:absolute;right:6px;top:0;font-size:34px;color:#fff;text-shadow:4px 4px 0 #222}
+.tipo{position:absolute;left:6px;top:6px;background:var(--a);color:#fff;padding:4px 8px;border:3px solid #222;font-size:8px}
+.dlg{min-height:78px}.dlg:after{content:'▼';position:absolute;right:14px;bottom:8px;animation:p 1s steps(2) infinite}@keyframes p{50%{opacity:0}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .box{margin:0;padding:10px}
+.grid small{font-size:8px;color:#5a6a8a;display:block}.grid b{font-size:13px;display:block;margin-top:4px}
+.horas{display:flex;gap:6px;overflow:hidden}.horas div{flex:1;text-align:center;font-size:7px}.horas span{display:block;font-size:16px;margin:4px 0}
+.dia{display:grid;grid-template-columns:1fr 30px 1fr;text-align:left;padding:3px 0;font-size:9px}.dia span:last-child{text-align:right}
+h3{font-size:9px;margin-bottom:8px;color:#5a6a8a}
+</style><body>
+<div class="box top"><b id="ci"></b><span id="lang">ES ▶ EN</span></div>
+<div class="escena"><span class="tipo" id="tipo"></span><span class="temp" id="temp"></span><div class="plat"></div><img id="spr"></div>
+<div class="box dlg" id="dlg"></div>
+<div class="grid" id="grid"></div>
+<div class="box" style="margin-top:12px"><h3>▶ HOY · CADA HORA</h3><div class="horas" id="horas"></div></div>
+<div class="box"><h3>▶ PRÓXIMOS DÍAS</h3><div id="dias"></div></div>
+<script src="shared.js"></script><script>
+put('#ci',D.ciudad.toUpperCase());put('#temp',D.temp+'°');put('#tipo',D.pk.t.split(' ')[0].toUpperCase());
+$('#spr').src=SPR.g3(D.pk.id);
+put('#dlg','¡Un <b>'+D.pk.n.toUpperCase()+'</b> salvaje apareció!<br>'+D.desc+'. Sensación '+D.sens+'°.');
+put('#grid',[['💨 VIENTO',D.viento+' km/h '+D.dir],['☔ LLUVIA',D.prob+'% · '+D.mm+'mm'],['💧 HUMEDAD',D.hum+'%'],['🧴 UV',D.uv+' '+D.nivel.toUpperCase()]].map(x=>'<div class="box"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join(''));
+put('#horas',D.horas.slice(0,6).map(h=>'<div>'+h[0].slice(0,2)+'h<span>'+h[1]+'</span>'+h[2]+'°</div>').join(''));
+put('#dias',D.dias.map((d,i)=>'<div class="dia"><span>'+(i?'':'▶ ')+d[0].toUpperCase()+'</span><span>'+d[1]+'</span><span>'+d[2]+'°/'+d[3]+'°</span></div>').join(''));
+</script>

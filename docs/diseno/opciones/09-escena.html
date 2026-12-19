@@ -1,0 +1,38 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=390">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{width:390px;overflow:clip}body{width:390px;height:844px;font:500 14px Fredoka,sans-serif;color:#1d2433;position:relative;overflow:hidden;background:var(--d)}
+.sky{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(var(--b),var(--a) 70%,var(--c))}
+.hill{position:absolute;border-radius:50%}
+.sol{position:absolute;right:50px;top:90px;width:90px;height:90px;border-radius:50%;background:#fff6c8;box-shadow:0 0 60px 30px #fff6c880;display:none}
+.top{position:absolute;left:20px;right:20px;top:18px;display:flex;justify-content:space-between;color:#fff;font-weight:600;z-index:6}
+.tm{position:absolute;left:22px;top:60px;color:#fff;font:600 96px/1 Fredoka;text-shadow:0 6px 0 #0003;z-index:6}
+.de{position:absolute;left:26px;top:162px;max-width:170px;line-height:1.2;color:#fff;font-size:18px;z-index:6;text-shadow:0 2px 0 #0003}
+.pk{position:absolute;right:-6px;top:120px;width:230px;z-index:5;animation:f 3.5s ease-in-out infinite;filter:drop-shadow(0 22px 14px #0005)}@keyframes f{50%{transform:translateY(-14px)}}
+.fx{position:absolute;inset:0;z-index:4;overflow:hidden}.fx i{position:absolute;display:block}
+.sheet{position:absolute;left:0;right:0;top:470px;bottom:0;min-height:374px;background:#fffdf8;border-radius:30px 30px 0 0;z-index:7;padding:12px 18px;box-shadow:0 -10px 30px #0004}
+.sheet:before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:#d8d3c7;margin:0 auto 12px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.g div{background:color-mix(in srgb,var(--c),#fff 70%);border-radius:16px;padding:8px 2px}.g span{font-size:18px}.g b{display:block;font-size:15px}.g small{font-size:10px;opacity:.7}
+.hr{display:flex;gap:8px;margin:12px 0;overflow:hidden}.hr div{text-align:center;min-width:46px;font-size:12px}.hr span{display:block;font-size:20px}
+.dia{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid #0001}.dia b{width:42px}.dia span:nth-child(2){flex:1;font-size:18px}
+</style><body><div class="sky"></div><div class="sol" id="sol"></div>
+<i class="hill" style="left:-80px;top:430px;width:300px;height:260px;background:color-mix(in srgb,var(--b),#000 30%);z-index:3"></i>
+<i class="hill" style="right:-120px;top:400px;width:380px;height:300px;background:color-mix(in srgb,var(--b),#000 45%);z-index:2"></i>
+<i class="hill" style="left:60px;top:450px;width:400px;height:240px;background:color-mix(in srgb,var(--b),#000 15%);z-index:1"></i>
+<div class="fx" id="fx"></div>
+<div class="top"><span id="ci"></span><span>ES · EN</span></div><div class="tm" id="tm"></div><div class="de" id="de"></div><img class="pk" id="pk">
+<div class="sheet"><div class="g" id="g"></div><div class="hr" id="hr"></div><div id="dias"></div></div>
+<script src="shared.js"></script><script>
+put('#ci','📍 '+D.ciudad);put('#tm',D.temp+'°');put('#de',D.desc+' · '+D.pk.n);$('#pk').src=SPR.art(D.pk.id);
+put('#g',[['💨',D.viento,'km/h'],['☔',D.prob+'%','lluvia'],['💧',D.hum+'%','humedad'],['🧴',D.uv,'UV '+D.nivel]].map(x=>'<div><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join(''));
+put('#hr',D.horas.slice(0,7).map(h=>'<div>'+h[0].slice(0,2)+'h<span>'+h[1]+'</span><b>'+h[2]+'°</b></div>').join(''));
+put('#dias',D.dias.slice(1,4).map(d=>'<div class="dia"><b>'+d[0]+'</b><span>'+d[1]+'</span><span>'+d[3]+'° / '+d[2]+'°</span></div>').join(''));
+let f='';
+for(let i=0;i<90;i++){const x=Math.random()*390,y=Math.random()*520;
+ if(W==='lluvia'||W==='tormenta')f+='<i style="left:'+x+'px;top:'+y+'px;width:2px;height:'+(12+Math.random()*14)+'px;background:#d7e8ffaa;transform:rotate(12deg)"></i>';
+ if(W==='nieve')f+='<i style="left:'+x+'px;top:'+y+'px;width:'+(3+Math.random()*5)+'px;height:'+(3+Math.random()*5)+'px;border-radius:50%;background:#fff"></i>';}
+if(W==='calor'||W==='sol'){$('#sol').style.display='block'}
+if(W==='tormenta')f+='<i style="left:40px;top:0;width:120px;height:300px;background:linear-gradient(#ffe98f55,transparent);clip-path:polygon(50% 0,70% 30%,55% 32%,75% 70%,45% 40%,60% 38%)"></i>';
+put('#fx',f);
+</script>
