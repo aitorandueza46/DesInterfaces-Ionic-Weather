@@ -33,12 +33,11 @@ const CAPAS = [
     :host {
       display: block;
       position: relative;
-      width: 100%;
-      height: 100%;
+      height: var(--alto-mapa, 70vh);
     }
     .mapa {
-      position: absolute;
-      inset: 0;
+      width: 100%;
+      height: 100%;
     }
     .capas {
       position: absolute;
