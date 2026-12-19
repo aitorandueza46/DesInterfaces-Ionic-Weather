@@ -1,0 +1,38 @@
+<app-header></app-header>
+
+<app-weather-template>
+  <app-search-form buscador [deshabilitado]="buscando() || previsiones.cargando()" (buscar)="buscar($event)">
+  </app-search-form>
+  <app-location-button ubicacion [deshabilitado]="buscando() || previsiones.cargando()" (pulsado)="usarMiUbicacion()">
+  </app-location-button>
+
+  <div contenido>
+    @if (errorBusqueda()) {
+      <app-status-message tipo="error" [texto]="textoError(errorBusqueda())"></app-status-message>
+    }
+
+    @if (previsiones.error()) {
+      <app-status-message tipo="error" [texto]="textoError(previsiones.error())"></app-status-message>
+    }
+
+    @if (buscando() || previsiones.cargando()) {
+      <app-status-message tipo="cargando" [texto]="'cargando' | traducir"></app-status-message>
+    }
+
+    @if (candidatas().length > 0) {
+      <app-city-list [ciudades]="candidatas()" (elegida)="elegir($event)"></app-city-list>
+    }
+
+    @if (previsiones.prevision(); as prevision) {
+      @if (prevision.sinOneCall) {
+        <app-status-message tipo="info" [texto]="'aviso.sinonecall' | traducir"></app-status-message>
+      }
+      <app-current-weather [ciudad]="prevision.ciudad" [actual]="prevision.actual"></app-current-weather>
+      <app-daily-forecast [dias]="prevision.dias"></app-daily-forecast>
+    } @else {
+      @if (!buscando() && !previsiones.cargando() && !previsiones.error() && !errorBusqueda()) {
+        <app-status-message tipo="info" [texto]="'inicio.mensaje' | traducir"></app-status-message>
+      }
+    }
+  </div>
+</app-weather-template>
