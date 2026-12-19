@@ -1,0 +1,76 @@
+:host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.colina {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+
+// Movil: escena de 520 px de alto
+.izquierda {
+  left: -90px;
+  bottom: -140px;
+  width: 320px;
+  height: 260px;
+  background: var(--colina-1);
+  z-index: 3;
+}
+.derecha {
+  right: -130px;
+  bottom: -170px;
+  width: 400px;
+  height: 300px;
+  background: var(--colina-2);
+  z-index: 2;
+}
+.centro {
+  left: 70px;
+  bottom: -150px;
+  width: 420px;
+  height: 240px;
+  background: var(--colina-2);
+  opacity: 0.85;
+  z-index: 1;
+}
+
+.pokemon {
+  position: absolute;
+  z-index: 5;
+  right: 6px;
+  top: 135px;
+  width: 190px;
+  height: 190px;
+}
+
+// Ordenador: la escena ocupa toda la pantalla
+@media (min-width: 1000px) {
+  .izquierda {
+    left: -160px;
+    bottom: -250px;
+    width: 620px;
+    height: 420px;
+  }
+  .derecha {
+    right: -200px;
+    bottom: -290px;
+    width: 820px;
+    height: 460px;
+  }
+  .centro {
+    left: 330px;
+    bottom: -300px;
+    width: 900px;
+    height: 380px;
+  }
+  .pokemon {
+    left: 35vw;
+    right: auto;
+    top: 9vh;
+    width: min(46vh, 520px);
+    height: min(46vh, 520px);
+  }
+}

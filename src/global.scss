@@ -35,3 +35,26 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Barra de pestanas oscura: queda bien con todos los climas */
+ion-tab-bar {
+  --background: #0d1226;
+  --border: none;
+  --color: #9aa4c4;
+  --color-selected: #ffffff;
+}
+
+/* Ventanas de lugares y ajustes: en el ordenador, un cuadro centrado y estrecho */
+ion-modal.panel {
+  --width: 440px;
+  --height: min(760px, 92vh);
+  --border-radius: 24px;
+}
+
+@media (max-width: 767px) {
+  ion-modal.panel {
+    --width: 100%;
+    --height: 100%;
+    --border-radius: 0;
+  }
+}

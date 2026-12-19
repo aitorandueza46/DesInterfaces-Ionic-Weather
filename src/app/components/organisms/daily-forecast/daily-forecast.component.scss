@@ -51,3 +51,63 @@ h3 {
 .uv {
   @include fila(6px);
 }
+
+// Las filas del acordeon se ven sobre el fondo de la hoja
+ion-accordion-group,
+ion-item {
+  --background: transparent;
+  --color: inherit;
+  --border-color: rgba(128, 128, 128, 0.25);
+  background: transparent;
+}
+
+ion-accordion {
+  background: transparent;
+}
+
+// Ordenador: 4 tarjetas de cristal con maxima y minima
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.tarjeta-dia {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: 26px;
+  background: rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  strong {
+    font-size: 1.2rem;
+    @include primera-mayuscula;
+  }
+}
+
+.extremos {
+  @include fila(10px);
+}
+
+.solo-pc {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .solo-movil {
+    display: none;
+  }
+  .solo-pc {
+    display: grid;
+  }
+}

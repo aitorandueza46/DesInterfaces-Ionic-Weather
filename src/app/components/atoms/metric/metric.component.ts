@@ -21,7 +21,7 @@ import { compassOutline, rainyOutline, speedometerOutline, sunnyOutline, waterOu
     }
     ion-icon {
       font-size: 24px;
-      color: var(--ion-color-primary);
+      color: var(--acento, var(--ion-color-primary));
     }
     div {
       display: flex;

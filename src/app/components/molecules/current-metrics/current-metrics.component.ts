@@ -42,7 +42,7 @@ import { UvBadgeComponent } from '../../atoms/uv-badge/uv-badge.component';
     .consejo {
       grid-column: 1 / -1;
       margin: 0;
-      text-align: center;
+      text-align: var(--alinear-consejo, center);
       font-weight: 600;
     }
   `,

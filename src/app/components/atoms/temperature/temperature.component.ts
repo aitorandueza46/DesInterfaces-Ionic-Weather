@@ -16,8 +16,8 @@ import { Component, input } from '@angular/core';
       font-weight: 700;
     }
     .l {
-      font-size: 4rem;
-      font-weight: 300;
+      font-size: var(--tam-temp, 4rem);
+      font-weight: var(--peso-temp, 300);
       line-height: 1;
     }
   `,

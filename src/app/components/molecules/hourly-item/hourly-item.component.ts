@@ -35,7 +35,20 @@ import { WeatherIconComponent } from '../../atoms/weather-icon/weather-icon.comp
       min-width: 78px;
       padding: 10px 6px;
       border-radius: 12px;
-      background: rgba(var(--ion-color-primary-rgb), 0.08);
+      background: var(--tile, rgba(var(--ion-color-primary-rgb), 0.08));
+    }
+    :host(.lista) {
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%;
+      min-width: 0;
+      padding: 4px 6px;
+      background: transparent;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 0;
+    }
+    :host(.lista) .hora {
+      width: 48px;
     }
     .hora {
       font-weight: 600;
@@ -45,9 +58,12 @@ import { WeatherIconComponent } from '../../atoms/weather-icon/weather-icon.comp
       white-space: nowrap;
     }
   `,
+  host: { '[class.lista]': 'lista()' },
 })
 export class HourlyItemComponent {
   tiempo = input.required<Tiempo>();
+  // En modo lista cada hora es una fila (ordenador)
+  lista = input(false);
 
   constructor() {
     addIcons({ rainyOutline, speedometerOutline });
