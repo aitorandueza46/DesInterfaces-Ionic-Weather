@@ -1,6 +1,22 @@
-<h3>{{ 'prevision.titulo' | traducir }}</h3>
+<h3 class="solo-movil">{{ 'prevision.titulo' | traducir }}</h3>
 
-<ion-accordion-group [value]="'0'">
+<div class="tarjetas solo-pc">
+  @for (dia of dias().slice(1); track dia.fecha.getTime()) {
+    <article class="tarjeta-dia">
+      <div>
+        <strong>{{ dia.fecha | fecha: 'dia' }}</strong>
+        <small><ion-icon name="rainy-outline"></ion-icon> {{ dia.probLluvia }}%</small>
+        <span class="extremos">
+          <app-temperature [valor]="dia.max" tamano="m"></app-temperature>
+          <span class="min"><app-temperature [valor]="dia.min" tamano="s"></app-temperature></span>
+        </span>
+      </div>
+      <app-weather-icon [codigo]="dia.icono" tamano="m"></app-weather-icon>
+    </article>
+  }
+</div>
+
+<ion-accordion-group class="solo-movil" [value]="'0'">
   @for (dia of dias(); track dia.fecha.getTime(); let posicion = $index) {
     <ion-accordion [value]="'' + posicion">
       <ion-item slot="header">

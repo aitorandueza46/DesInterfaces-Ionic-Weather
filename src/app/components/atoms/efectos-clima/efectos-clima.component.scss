@@ -1,0 +1,228 @@
+:host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+i {
+  position: absolute;
+  display: block;
+}
+
+:host(.quieto) i {
+  animation-play-state: paused;
+}
+
+// ---- lluvia ----
+.gota {
+  width: 2px;
+  background: #d7e8ffaa;
+  transform: rotate(11deg);
+  animation: caer linear infinite;
+}
+
+// ---- nieve ----
+.copo {
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.9;
+  animation: nevar linear infinite;
+}
+
+// ---- nubes y niebla ----
+.nube {
+  width: 260px;
+  height: 80px;
+  border-radius: 50px;
+  background: #fff;
+  filter: blur(6px);
+  box-shadow: 70px -30px 0 10px #fff;
+  animation: cruzar linear infinite;
+}
+
+.nube.oscura {
+  background: #3a4152;
+  box-shadow: 70px -30px 0 10px #3a4152;
+}
+
+.banco {
+  left: -120px;
+  width: 130%;
+  height: 110px;
+  border-radius: 50%;
+  background: #fff;
+  filter: blur(26px);
+  animation: derivar ease-in-out infinite alternate;
+}
+
+// ---- viento, polvo, humo ----
+.racha {
+  height: 3px;
+  border-radius: 2px;
+  background: #ffffffaa;
+  animation: soplar linear infinite;
+}
+
+.velo-polvo {
+  inset: 0;
+  background: linear-gradient(#e7b36f22, #e7b36f66);
+}
+
+.grano {
+  border-radius: 50%;
+  background: #e7b36fcc;
+  animation: soplar linear infinite;
+}
+
+.humo {
+  border-radius: 50%;
+  background: #2b2320;
+  opacity: 0.45;
+  filter: blur(24px);
+  animation: subir linear infinite;
+}
+
+.brasa {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffd27a;
+  box-shadow: 0 0 8px #ff8a3c;
+  animation: subir linear infinite;
+}
+
+// ---- cielo ----
+.estrella {
+  border-radius: 50%;
+  background: #fff;
+  animation: titilar ease-in-out infinite;
+}
+
+.sol {
+  right: 60px;
+  top: 50px;
+  width: var(--tam);
+  height: var(--tam);
+  border-radius: 50%;
+  background: #fff6c8;
+  box-shadow: 0 0 var(--brillo) calc(var(--brillo) * 0.6) #fff6c8aa;
+}
+
+.rayos-sol {
+  right: -140px;
+  top: -150px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffffff33 0 6deg, transparent 6deg 18deg);
+  animation: girar 60s linear infinite;
+}
+
+.luna {
+  right: 90px;
+  top: 80px;
+  width: var(--tam);
+  height: var(--tam);
+  border-radius: 50%;
+  background: #f5f0d6;
+  box-shadow:
+    0 0 50px 20px #cfc8ff66,
+    inset -16px -6px 0 #d9d2ac;
+}
+
+.calor {
+  inset: 0;
+  background: repeating-linear-gradient(0deg, #ff7a2f10 0 6px, #ffd27a10 6px 12px);
+  animation: ondular 3s ease-in-out infinite;
+}
+
+// ---- tormenta ----
+.flash {
+  inset: 0;
+  background: #fff;
+  animation: relampago 5s infinite;
+}
+
+.rayo {
+  left: 62%;
+  top: 0;
+  width: 90px;
+  height: 330px;
+  background: #ffe98f;
+  clip-path: polygon(57% 0, 20% 45%, 50% 45%, 27% 100%, 87% 35%, 53% 35%, 80% 0);
+  filter: drop-shadow(0 0 14px #ffd23f);
+}
+
+.anillo {
+  height: 30px;
+  border-radius: 50%;
+  background: #2a3326cc;
+  animation: balancear ease-in-out infinite;
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(120vh) rotate(11deg);
+  }
+}
+@keyframes nevar {
+  to {
+    transform: translate(40px, 120vh);
+  }
+}
+@keyframes cruzar {
+  to {
+    transform: translateX(calc(100vw + 700px));
+  }
+}
+@keyframes soplar {
+  to {
+    transform: translateX(calc(-100vw - 300px));
+  }
+}
+@keyframes derivar {
+  to {
+    transform: translateX(90px);
+  }
+}
+@keyframes subir {
+  to {
+    transform: translateY(-320px);
+    opacity: 0;
+  }
+}
+@keyframes titilar {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ondular {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes relampago {
+  0%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+  90%,
+  94% {
+    opacity: 0.85;
+  }
+  92% {
+    opacity: 0.2;
+  }
+}
+@keyframes balancear {
+  50% {
+    transform: translateX(14px);
+  }
+}

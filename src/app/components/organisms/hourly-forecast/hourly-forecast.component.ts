@@ -7,9 +7,9 @@ import { HourlyItemComponent } from '../../molecules/hourly-item/hourly-item.com
   selector: 'app-hourly-forecast',
   imports: [HourlyItemComponent],
   template: `
-    <div class="fila">
+    <div class="fila" [class.columna]="lista()">
       @for (tramo of tramos(); track tramo.fecha.getTime()) {
-        <app-hourly-item [tiempo]="tramo"></app-hourly-item>
+        <app-hourly-item [tiempo]="tramo" [lista]="lista()"></app-hourly-item>
       }
     </div>
   `,
@@ -20,8 +20,15 @@ import { HourlyItemComponent } from '../../molecules/hourly-item/hourly-item.com
       overflow-x: auto;
       padding: 8px 0 12px;
     }
+    .columna {
+      flex-direction: column;
+      overflow-x: visible;
+      gap: 0;
+      padding: 0;
+    }
   `,
 })
 export class HourlyForecastComponent {
   tramos = input.required<Tiempo[]>();
+  lista = input(false);
 }
