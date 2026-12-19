@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Weather is sweet</string>
+    <string name="title_activity_main">Weather is sweet</string>
+    <string name="package_name">com.aitor.weatherissweet</string>
+    <string name="custom_url_scheme">com.aitor.weatherissweet</string>
+</resources>
