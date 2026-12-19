@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { IonButton, IonIcon, IonInput } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { search } from 'ionicons/icons';
@@ -10,9 +10,9 @@ import { TraducirPipe } from '../../../pipes/traducir.pipe';
   selector: 'app-search-form',
   imports: [ReactiveFormsModule, IonInput, IonButton, IonIcon, TraducirPipe],
   template: `
-    <form (ngSubmit)="enviar()">
+    <form [formGroup]="formulario" (ngSubmit)="enviar()">
       <ion-input
-        [formControl]="ciudad"
+        formControlName="ciudad"
         [label]="'buscar.etiqueta' | traducir"
         labelPlacement="floating"
         fill="outline"
@@ -41,6 +41,7 @@ export class SearchFormComponent {
   buscar = output<string>();
 
   ciudad = new FormControl('', [Validators.required, Validators.minLength(2)]);
+  formulario = new FormGroup({ ciudad: this.ciudad });
   mostrarError = false;
 
   constructor() {

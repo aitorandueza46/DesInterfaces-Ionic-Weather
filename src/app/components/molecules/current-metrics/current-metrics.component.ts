@@ -14,7 +14,7 @@ import { UvBadgeComponent } from '../../atoms/uv-badge/uv-badge.component';
     <app-metric icono="compass-outline" [etiqueta]="'viento' | traducir">
       {{ tiempo().vientoKmh | number: '1.0-0' }} km/h {{ direccion() | traducir }}
       @if (tiempo().rafagaKmh) {
-        <small> · {{ 'rafagas' | traducir }} {{ tiempo().rafagaKmh | number: '1.0-0' }}</small>
+        <small> · {{ 'rafagas' | traducir }} {{ tiempo().rafagaKmh | number: '1.0-0' }} km/h</small>
       }
     </app-metric>
 

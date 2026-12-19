@@ -15,6 +15,14 @@
   gap: $separacion;
 }
 
+// Solo la primera letra en mayuscula ("algo de nubes" -> "Algo de nubes")
+@mixin primera-mayuscula {
+  display: block;
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
 // Color de fondo y de texto de una etiqueta
 @mixin etiqueta($fondo) {
   background: $fondo;

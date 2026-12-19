@@ -48,7 +48,8 @@ export class MapaPage {
       this.crearMapa();
     }
     // El contenedor estaba oculto: Leaflet tiene que recalcular su tamano
-    this.mapa?.invalidateSize();
+    // (se espera un momento a que termine la animacion de la pestana)
+    setTimeout(() => this.mapa?.invalidateSize(), 300);
   }
 
   cambiarCapa(valor: string | number | undefined): void {
