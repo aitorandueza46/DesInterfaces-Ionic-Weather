@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#101218;color:#fff;font:600 15px system-ui;padding:20px}
+.g{display:grid;gap:18px}figure{margin:0;text-align:center}img{width:100%;border-radius:14px}h1{margin:0 0 14px;font-size:22px}</style>
+<h1 id="t"></h1><div class="g" id="g"></div><script>
+const q=new URLSearchParams(location.search),t=q.get('t');
+const C=['lluvia','calor','nieve','tormenta','sol','nublado','niebla','viento','noche'];
+const L={lluvia:'Lluvia · Calma',calor:'Calor · Intensidad',nieve:'Nieve · Silencio',tormenta:'Tormenta · Tensión',sol:'Sol · Alegría',nublado:'Nublado · Serenidad',niebla:'Niebla · Misterio',viento:'Viento · Libertad',noche:'Noche · Ensueño'};
+document.getElementById('t').textContent=t==='m'?'Cada clima en el móvil':'Cada clima en el ordenador';
+const g=document.getElementById('g');g.style.gridTemplateColumns=t==='m'?'repeat(5,1fr)':'repeat(2,1fr)';document.body.style.width=t==='m'?'1500px':'1500px';
+g.innerHTML=C.map(c=>'<figure><img src="img/clima-'+(t==='m'?'movil':'pc')+'-'+c+'.png"><figcaption>'+L[c]+'</figcaption></figure>').join('');
+</script>
