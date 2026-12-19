@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather is sweet · pruebas de estilo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 36px 20px;
+    background: #121926;
+    color: #edf2fb;
+    font-family: Fredoka, system-ui, sans-serif;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 600;
+  }
+  .intro {
+    margin: 0 0 26px;
+    color: #9fb0ca;
+    line-height: 1.5;
+  }
+  .galeria {
+    display: grid;
+    gap: 14px;
+  }
+  .opcion {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+    border-radius: 16px;
+    background: #1c2738;
+    border: 1px solid #2c3b50;
+    color: inherit;
+    text-decoration: none;
+  }
+  .opcion:hover {
+    border-color: #7fa6dd;
+    background: #223046;
+  }
+  .muestra {
+    height: 88px;
+    border-radius: 10px;
+  }
+  .pixel {
+    background: linear-gradient(#243d5c 0 35%, #8b9fae 35% 52%, #4c7a3d 52%);
+    border: 3px solid #10161d;
+  }
+  .carta {
+    background: #fbf3df;
+    border: 4px double #5e4a32;
+  }
+  .cristal {
+    background: linear-gradient(150deg, #162344, #385a94 55%, #87acdf);
+    border: 1px solid #ffffff44;
+  }
+  .escena {
+    background: linear-gradient(#141f3f 0 55%, #35558f 55% 78%, #17254a 78%);
+  }
+  .opcion b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .opcion span {
+    color: #a9b9d2;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Weather is sweet · pruebas de estilo</h1>
+  <p class="intro">
+    Cuatro maquetas para comparar cómo podría ser la pantalla principal. Todas usan el mismo
+    ejemplo (Pamplona, lluvia, 9° y Lugia) para que la única diferencia sea el estilo.
+    Son bocetos estáticos: no tienen la navegación ni los datos reales de la app.
+  </p>
+  <div class="galeria">
+    <a class="opcion" href="01-pixel.html">
+      <div class="muestra pixel"></div>
+      <div>
+        <b>1 · Aventura pixel</b>
+        <span>Estilo de juego retro: cajas con borde, tipografía de ordenador antiguo y el Pokémon como sprite de píxeles.</span>
+      </div>
+    </a>
+    <a class="opcion" href="02-carta.html">
+      <div class="muestra carta"></div>
+      <div>
+        <b>2 · Carta de criatura</b>
+        <span>Como una ficha coleccionable: papel crema, serifas y los datos en filas, con el número y los tipos del Pokémon.</span>
+      </div>
+    </a>
+    <a class="opcion" href="03-cristal.html">
+      <div class="muestra cristal"></div>
+      <div>
+        <b>3 · Cristal y cielo</b>
+        <span>Paneles translúcidos sobre el cielo, bordes redondeados y mucho aire entre los bloques de datos.</span>
+      </div>
+    </a>
+    <a class="opcion" href="04-escena.html">
+      <div class="muestra escena"></div>
+      <div>
+        <b>4 · Escena con paisaje</b>
+        <span>El cielo y las colinas ocupan la parte de arriba y los datos van en una hoja clara que sube desde abajo.</span>
+      </div>
+    </a>
+  </div>
+</main>
+</body>
+</html>

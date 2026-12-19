@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opción 1 · Aventura pixel</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #16202b;
+    display: flex;
+    justify-content: center;
+    padding: 24px 12px;
+    font-family: "Courier New", Courier, monospace;
+    color: #222;
+  }
+  .movil {
+    width: 390px;
+    min-height: 844px;
+    padding: 14px;
+    background: linear-gradient(#243d5c 0 26%, #4f7191 26% 46%, #8b9fae 46% 56%, #4c7a3d 56%);
+    border: 4px solid #10161d;
+  }
+  .barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    background: #f4f1d7;
+    border: 3px solid #222;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .escena {
+    position: relative;
+    height: 230px;
+    margin-bottom: 12px;
+  }
+  .escena .clima {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 4px 9px;
+    background: #8fb8ff;
+    border: 3px solid #222;
+    font-size: 10px;
+    font-weight: bold;
+  }
+  .escena .temp {
+    position: absolute;
+    top: -8px;
+    right: 0;
+    font-size: 44px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 4px 4px 0 #222;
+  }
+  .escena img {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    width: 124px;
+    margin-left: -62px;
+    image-rendering: pixelated;
+  }
+  .dialogo {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    background: #f4f1d7;
+    border: 3px solid #222;
+    box-shadow: inset 0 0 0 2px #fff;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .metricas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .metricas div {
+    padding: 8px 10px;
+    background: #f4f1d7;
+    border: 3px solid #222;
+  }
+  .metricas small {
+    display: block;
+    font-size: 9px;
+    color: #4d5b70;
+  }
+  .metricas b {
+    font-size: 13px;
+  }
+  .panel {
+    margin-bottom: 12px;
+    padding: 9px 12px 12px;
+    background: #f4f1d7;
+    border: 3px solid #222;
+  }
+  .panel h2 {
+    margin: 0 0 8px;
+    font-size: 10px;
+    color: #4d5b70;
+  }
+  .horas {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    text-align: center;
+    font-size: 10px;
+  }
+  .horas b {
+    display: block;
+    margin: 3px 0;
+    font-size: 14px;
+  }
+  .dia {
+    display: grid;
+    grid-template-columns: 1fr 36px 1fr;
+    padding: 4px 0;
+    border-top: 1px dashed #b9b49b;
+    font-size: 11px;
+  }
+  .dia:first-of-type {
+    border-top: 0;
+  }
+  .dia span:last-child {
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+<div class="movil">
+  <div class="barra"><strong>PAMPLONA</strong><span>ES &gt; EN</span></div>
+
+  <section class="escena">
+    <span class="clima">LLUVIA</span>
+    <div class="temp">9°</div>
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/249.png" alt="Lugia">
+  </section>
+
+  <p class="dialogo">¡Un Lugia salvaje apareció! Sensación de 7°. Un día para quedarse dentro, con la lluvia de fondo.</p>
+
+  <div class="metricas">
+    <div><small>VIENTO</small><b>18 km/h SO</b></div>
+    <div><small>LLUVIA</small><b>80% · 3,2 mm</b></div>
+    <div><small>HUMEDAD</small><b>88%</b></div>
+    <div><small>UV</small><b>1 · Bajo</b></div>
+  </div>
+
+  <section class="panel">
+    <h2>HOY · CADA HORA</h2>
+    <div class="horas">
+      <div>11h<b>9°</b></div>
+      <div>12h<b>10°</b></div>
+      <div>13h<b>10°</b></div>
+      <div>14h<b>11°</b></div>
+      <div>15h<b>11°</b></div>
+      <div>16h<b>10°</b></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>PRÓXIMOS 4 DÍAS</h2>
+    <div class="dia"><span>HOY</span><span>lluvia</span><span>12° / 6°</span></div>
+    <div class="dia"><span>SÁB</span><span>nubes</span><span>11° / 5°</span></div>
+    <div class="dia"><span>DOM</span><span>claros</span><span>13° / 6°</span></div>
+    <div class="dia"><span>LUN</span><span>sol</span><span>14° / 6°</span></div>
+    <div class="dia"><span>MAR</span><span>sol</span><span>15° / 5°</span></div>
+  </section>
+</div>
+</body>
+</html>

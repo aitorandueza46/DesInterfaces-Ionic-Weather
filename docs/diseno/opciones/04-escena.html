@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opción 4 · Escena con paisaje</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 12px;
+    display: flex;
+    justify-content: center;
+    background: #0a1020;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  }
+  .movil {
+    position: relative;
+    width: 390px;
+    min-height: 844px;
+    overflow: hidden;
+    border-radius: 32px;
+    background: linear-gradient(#141f3f 0%, #35558f 48%, #8db1e6 100%);
+    box-shadow: 0 22px 50px #000a;
+    color: #fff;
+  }
+  .lluvia {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(104deg, transparent 0 24px, #e8f1ff33 25px 26px, transparent 27px 46px);
+    pointer-events: none;
+  }
+  .barra {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+  }
+  .barra span {
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: #0007;
+    border: 1px solid #fff3;
+    font-size: 13px;
+  }
+  .escena {
+    position: relative;
+    height: 380px;
+  }
+  .colina {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .colina.a {
+    left: -100px;
+    bottom: -80px;
+    width: 380px;
+    height: 220px;
+    background: #0e1730;
+  }
+  .colina.b {
+    right: -120px;
+    bottom: -100px;
+    width: 420px;
+    height: 260px;
+    background: #17254a;
+  }
+  .hero {
+    position: absolute;
+    z-index: 2;
+    left: 22px;
+    top: 22px;
+    text-shadow: 0 3px 12px #0008;
+  }
+  .hero .grados {
+    font-size: 92px;
+    font-weight: 700;
+    line-height: .9;
+  }
+  .hero p {
+    margin: 8px 0 0;
+    font-size: 18px;
+    max-width: 160px;
+    line-height: 1.2;
+  }
+  .hero small {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    background: #0008;
+    font-size: 12px;
+  }
+  .pokemon {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    top: 110px;
+    width: 210px;
+    filter: drop-shadow(0 22px 16px #0008);
+  }
+  .hoja {
+    position: relative;
+    z-index: 3;
+    margin-top: -34px;
+    padding: 12px 16px 20px;
+    border-radius: 30px 30px 0 0;
+    background: #121b36;
+    color: #e8efff;
+  }
+  .hoja .asa {
+    width: 44px;
+    height: 5px;
+    margin: 0 auto 12px;
+    border-radius: 3px;
+    background: #ffffff44;
+  }
+  .resumen {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: #ffffff12;
+    font-size: 13px;
+  }
+  .resumen b {
+    font-size: 15px;
+  }
+  .metricas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    text-align: center;
+  }
+  .metricas div {
+    padding: 9px 2px;
+    border-radius: 16px;
+    background: #ffffff12;
+  }
+  .metricas small {
+    display: block;
+    font-size: 10px;
+    opacity: .7;
+  }
+  .metricas b {
+    display: block;
+    margin-top: 3px;
+    font-size: 15px;
+  }
+  h2 {
+    margin: 18px 2px 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .horas {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+    text-align: center;
+  }
+  .horas div {
+    padding: 8px 2px;
+    border-radius: 15px;
+    background: #ffffff12;
+    font-size: 12px;
+  }
+  .horas div:first-child {
+    background: #8fb8ff;
+    color: #111c33;
+  }
+  .horas b {
+    display: block;
+    margin: 3px 0;
+    font-size: 16px;
+  }
+  .dia {
+    display: grid;
+    grid-template-columns: 1fr 90px 1fr;
+    padding: 8px 2px;
+    border-bottom: 1px solid #ffffff1f;
+    font-size: 14px;
+  }
+  .dia span:nth-child(2) {
+    opacity: .72;
+  }
+  .dia span:last-child {
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+<div class="movil">
+  <div class="lluvia"></div>
+
+  <div class="barra"><span>Pamplona</span><span>ES · EN · ★</span></div>
+
+  <section class="escena">
+    <div class="colina a"></div>
+    <div class="colina b"></div>
+    <div class="hero">
+      <div class="grados">9°</div>
+      <p>Lluvia ligera</p>
+      <small>Sensación 7° · Calma</small>
+    </div>
+    <img class="pokemon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png" alt="Lugia">
+  </section>
+
+  <section class="hoja">
+    <div class="asa"></div>
+    <div class="resumen"><b>Lugia</b><span>Psíquico · Volador</span></div>
+    <div class="metricas">
+      <div><small>VIENTO</small><b>18 km/h</b></div>
+      <div><small>LLUVIA</small><b>80%</b></div>
+      <div><small>HUMEDAD</small><b>88%</b></div>
+      <div><small>UV</small><b>1 bajo</b></div>
+    </div>
+
+    <h2>Hoy, cada hora</h2>
+    <div class="horas">
+      <div>11h<b>9°</b></div>
+      <div>12h<b>10°</b></div>
+      <div>13h<b>10°</b></div>
+      <div>14h<b>11°</b></div>
+      <div>15h<b>11°</b></div>
+      <div>16h<b>10°</b></div>
+    </div>
+
+    <h2>Próximos 4 días</h2>
+    <div class="dia"><span>Hoy</span><span>lluvia</span><span>12° / 6°</span></div>
+    <div class="dia"><span>Sáb</span><span>nubes</span><span>11° / 5°</span></div>
+    <div class="dia"><span>Dom</span><span>claros</span><span>13° / 6°</span></div>
+    <div class="dia"><span>Lun</span><span>sol</span><span>14° / 6°</span></div>
+    <div class="dia"><span>Mar</span><span>sol</span><span>15° / 5°</span></div>
+  </section>
+</div>
+</body>
+</html>

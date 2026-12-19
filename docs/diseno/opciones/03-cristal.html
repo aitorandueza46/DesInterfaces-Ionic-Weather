@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opción 3 · Cristal y cielo</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 12px;
+    display: flex;
+    justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: #fff;
+    background: linear-gradient(160deg, #142142 0%, #35568e 48%, #86a9dc 100%);
+  }
+  .movil {
+    width: 390px;
+    min-height: 844px;
+    padding: 16px;
+    border-radius: 34px;
+    background:
+      radial-gradient(circle at 20% 18%, rgba(255, 255, 255, .18), transparent 35%),
+      linear-gradient(165deg, #162344 0%, #385a94 52%, #87acdf 100%);
+    box-shadow: 0 24px 60px #0b1225aa, inset 0 0 0 1px #ffffff33;
+    position: relative;
+    overflow: hidden;
+  }
+  .movil:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(105deg, transparent 0 18px, #ffffff1a 19px 20px);
+    pointer-events: none;
+  }
+  .barra {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .barra span,
+  .barra b {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #ffffff1f;
+    border: 1px solid #ffffff33;
+    backdrop-filter: blur(8px);
+    font-size: 13px;
+  }
+  .barra b {
+    font-weight: 600;
+  }
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 150px;
+    align-items: center;
+    min-height: 200px;
+    padding: 12px 10px 10px;
+    border-radius: 26px;
+    background: #ffffff12;
+    border: 1px solid #ffffff29;
+    backdrop-filter: blur(10px);
+  }
+  .hero .grados {
+    font-size: 82px;
+    font-weight: 300;
+    line-height: .9;
+  }
+  .hero p {
+    margin: 10px 0 0;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .hero small {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    opacity: .75;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .hero img {
+    width: 100%;
+    filter: drop-shadow(0 14px 12px #07132c88);
+  }
+  .pokemon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 16px 0 12px;
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: #ffffff1a;
+    border: 1px solid #ffffff2b;
+  }
+  .pokemon b {
+    font-size: 16px;
+  }
+  .pokemon span {
+    font-size: 13px;
+    opacity: .8;
+  }
+  .metricas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+  }
+  .metricas div {
+    padding: 10px 4px;
+    border-radius: 18px;
+    text-align: center;
+    background: #ffffff16;
+    border: 1px solid #ffffff24;
+  }
+  .metricas small {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10px;
+    opacity: .7;
+    text-transform: uppercase;
+  }
+  .metricas b {
+    font-size: 15px;
+    font-weight: 600;
+    display: block;
+  }
+  .metricas span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    opacity: .75;
+  }
+  h2 {
+    position: relative;
+    margin: 20px 2px 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .horas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+    text-align: center;
+  }
+  .horas div {
+    padding: 9px 2px;
+    border-radius: 18px;
+    background: #ffffff14;
+    border: 1px solid #ffffff1f;
+    font-size: 12px;
+  }
+  .horas div:first-child {
+    background: #8fb8ff;
+    color: #10203d;
+  }
+  .horas b {
+    display: block;
+    font-size: 16px;
+    margin: 3px 0;
+  }
+  .dias {
+    position: relative;
+  }
+  .dia {
+    display: grid;
+    grid-template-columns: 78px 1fr 92px;
+    align-items: center;
+    padding: 10px 6px;
+    border-bottom: 1px solid #ffffff22;
+    font-size: 14px;
+  }
+  .dia:last-child {
+    border-bottom: 0;
+  }
+  .dia span:nth-child(2) {
+    opacity: .75;
+  }
+  .dia span:last-child {
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+<div class="movil">
+  <div class="barra"><b>Pamplona</b><span>ES / EN</span><span>★</span></div>
+
+  <section class="hero">
+    <div>
+      <small>Lluvia · Calma</small>
+      <div class="grados">9°</div>
+      <p>Sensación 7°<br>Un día para quedarse dentro.</p>
+    </div>
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png" alt="Lugia">
+  </section>
+
+  <div class="pokemon"><b>Lugia</b><span>Psíquico · Volador</span></div>
+
+  <div class="metricas">
+    <div><small>Viento</small><b>18</b><span>km/h SO</span></div>
+    <div><small>Ráfagas</small><b>34</b><span>km/h</span></div>
+    <div><small>Lluvia</small><b>80%</b><span>3,2 mm</span></div>
+    <div><small>Humedad</small><b>88%</b><span>UV 1 bajo</span></div>
+  </div>
+
+  <h2>Hoy, cada hora</h2>
+  <div class="horas">
+    <div>11h<b>9°</b></div>
+    <div>12h<b>10°</b></div>
+    <div>13h<b>10°</b></div>
+    <div>14h<b>11°</b></div>
+    <div>15h<b>11°</b></div>
+    <div>16h<b>10°</b></div>
+  </div>
+
+  <h2>Próximos 4 días</h2>
+  <div class="dias">
+    <div class="dia"><span>Hoy</span><span>lluvia</span><span>12° / 6°</span></div>
+    <div class="dia"><span>Sáb</span><span>nubes</span><span>11° / 5°</span></div>
+    <div class="dia"><span>Dom</span><span>claros</span><span>13° / 6°</span></div>
+    <div class="dia"><span>Lun</span><span>sol</span><span>14° / 6°</span></div>
+    <div class="dia"><span>Mar</span><span>sol</span><span>15° / 5°</span></div>
+  </div>
+</div>
+</body>
+</html>

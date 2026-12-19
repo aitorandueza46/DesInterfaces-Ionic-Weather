@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opción 2 · Carta de criatura</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 12px;
+    background: #d9cdb8;
+    display: flex;
+    justify-content: center;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #3c3126;
+  }
+  .carta {
+    width: 372px;
+    min-height: 796px;
+    padding: 16px 18px 22px;
+    background: #fbf3df;
+    border: 4px double #5e4a32;
+    box-shadow: 6px 8px 0 #bfae92;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #9c8c74;
+  }
+  header small {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: normal;
+    letter-spacing: 1px;
+  }
+  .ficha {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid #b4a48c;
+    background: #f4ead4;
+  }
+  .ficha .arriba {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-height: 150px;
+  }
+  .ficha .temp {
+    font-size: 58px;
+    line-height: 1;
+  }
+  .ficha .temp small {
+    display: block;
+    margin-top: 6px;
+    font-family: sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .ficha img {
+    width: 132px;
+    height: 132px;
+    object-fit: contain;
+  }
+  .ficha .nombre {
+    margin: 8px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid #b4a48c;
+    font-size: 13px;
+    font-style: italic;
+  }
+  .datos {
+    margin: 14px 0 0;
+  }
+  .datos div {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dotted #b4a48c;
+    font-size: 13px;
+  }
+  .datos dt {
+    color: #7d6b55;
+  }
+  .datos dd {
+    margin: 0;
+  }
+  h2 {
+    margin: 16px 0 6px;
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7d6b55;
+  }
+  .horas {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    text-align: center;
+    font-size: 11px;
+  }
+  .horas span {
+    display: block;
+    padding: 4px 0;
+    border-right: 1px solid #e0d4bd;
+  }
+  .horas span:last-child {
+    border-right: 0;
+  }
+  .horas b {
+    display: block;
+    font-size: 14px;
+    font-weight: normal;
+  }
+  .dias {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+  .dias li {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #e0d4bd;
+  }
+  .dias li span:nth-child(2) {
+    color: #7d6b55;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+<article class="carta">
+  <header>
+    <small>Nº 249</small>
+    <h1>Pamplona</h1>
+    <small>LLUVIA</small>
+  </header>
+
+  <section class="ficha">
+    <div class="arriba">
+      <div class="temp">9°<small>Sensación 7°</small></div>
+      <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png" alt="Lugia">
+    </div>
+    <p class="nombre">Lugia · Psíquico / Volador. Un día para quedarse dentro, con la lluvia de fondo.</p>
+  </section>
+
+  <dl class="datos">
+    <div><dt>Viento</dt><dd>18 km/h SO</dd></div>
+    <div><dt>Ráfagas</dt><dd>34 km/h</dd></div>
+    <div><dt>Lluvia</dt><dd>80% · 3,2 mm</dd></div>
+    <div><dt>Humedad</dt><dd>88%</dd></div>
+    <div><dt>Mínima / máxima</dt><dd>6° / 12°</dd></div>
+    <div><dt>Índice UV</dt><dd>1 · Bajo</dd></div>
+  </dl>
+
+  <h2>Hoy, cada hora</h2>
+  <div class="horas">
+    <span>11h<b>9°</b></span>
+    <span>12h<b>10°</b></span>
+    <span>13h<b>10°</b></span>
+    <span>14h<b>11°</b></span>
+    <span>15h<b>11°</b></span>
+    <span>16h<b>10°</b></span>
+  </div>
+
+  <h2>Próximos 4 días</h2>
+  <ul class="dias">
+    <li><span>Hoy</span><span>lluvia</span><span>12° / 6°</span></li>
+    <li><span>Sábado</span><span>nubes</span><span>11° / 5°</span></li>
+    <li><span>Domingo</span><span>claros</span><span>13° / 6°</span></li>
+    <li><span>Lunes</span><span>sol</span><span>14° / 6°</span></li>
+    <li><span>Martes</span><span>sol</span><span>15° / 5°</span></li>
+  </ul>
+</article>
+</body>
+</html>
