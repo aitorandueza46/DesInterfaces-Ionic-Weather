@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonModal, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { chevronDown, location, settingsSharp, sparkles, star, starOutline } from 'ionicons/icons';
+import { chevronDown, location, map, settingsSharp, sparkles, star, starOutline } from 'ionicons/icons';
 
 import { StatusMessageComponent } from '../../components/atoms/status-message/status-message.component';
 import { TemperatureComponent } from '../../components/atoms/temperature/temperature.component';
@@ -11,6 +11,7 @@ import { PanelLugaresComponent } from '../../components/molecules/panel-lugares/
 import { DailyForecastComponent } from '../../components/organisms/daily-forecast/daily-forecast.component';
 import { EscenaClimaComponent } from '../../components/organisms/escena-clima/escena-clima.component';
 import { HourlyForecastComponent } from '../../components/organisms/hourly-forecast/hourly-forecast.component';
+import { PanelMapaComponent } from '../../components/organisms/panel-mapa/panel-mapa.component';
 import { buscarClima } from '../../data/climas';
 import type { TextosClima } from '../../models/clima.model';
 import type { Ciudad } from '../../models/tiempo.model';
@@ -43,6 +44,7 @@ import { elegirClima } from '../../utils/clima.util';
     DailyForecastComponent,
     PanelLugaresComponent,
     PanelAjustesComponent,
+    PanelMapaComponent,
     StatusMessageComponent,
     FechaPipe,
     TraducirPipe,
@@ -70,6 +72,7 @@ export class TiempoPage {
   buscando = signal(false);
   lugaresAbierto = signal(false);
   ajustesAbierto = signal(false);
+  mapaAbierto = signal(false);
 
   // El clima sale del tiempo actual; sin datos todavia se ve un dia despejado
   clima = computed(() => {
@@ -123,7 +126,7 @@ export class TiempoPage {
   );
 
   constructor() {
-    addIcons({ chevronDown, location, settingsSharp, sparkles, star, starOutline });
+    addIcons({ chevronDown, location, map, settingsSharp, sparkles, star, starOutline });
     void this.abrir();
   }
 

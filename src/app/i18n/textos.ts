@@ -7,7 +7,6 @@ export const IDIOMAS: Idioma[] = ['es', 'en'];
 export const TEXTOS: Record<Idioma, Record<string, string>> = {
   es: {
     'app.titulo': 'Weather is sweet',
-    'tab.tiempo': 'Tiempo',
     cerrar: 'Cerrar',
     'lugares.titulo': 'Lugares',
     'lugares.elegir': 'Elegir lugar',
@@ -36,7 +35,6 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'tipo.grass': 'Planta',
     'tipo.rock': 'Roca',
     'tipo.dark': 'Siniestro',
-    'tab.mapa': 'Mapa',
     'buscar.etiqueta': 'Ciudad',
     'buscar.placeholder': 'Ej. Pamplona',
     'buscar.boton': 'Buscar',
@@ -89,7 +87,6 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
   },
   en: {
     'app.titulo': 'Weather is sweet',
-    'tab.tiempo': 'Weather',
     cerrar: 'Close',
     'lugares.titulo': 'Places',
     'lugares.elegir': 'Choose place',
@@ -118,7 +115,6 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'tipo.grass': 'Grass',
     'tipo.rock': 'Rock',
     'tipo.dark': 'Dark',
-    'tab.mapa': 'Map',
     'buscar.etiqueta': 'City',
     'buscar.placeholder': 'E.g. London',
     'buscar.boton': 'Search',
