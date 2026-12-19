@@ -30,7 +30,7 @@
       <app-current-weather [ciudad]="prevision.ciudad" [actual]="prevision.actual"></app-current-weather>
       <app-daily-forecast [dias]="prevision.dias"></app-daily-forecast>
     } @else {
-      @if (!buscando() && !previsiones.cargando() && !previsiones.error() && !errorBusqueda()) {
+      @if (candidatas().length === 0 && !buscando() && !previsiones.cargando() && !previsiones.error() && !errorBusqueda()) {
         <app-status-message tipo="info" [texto]="'inicio.mensaje' | traducir"></app-status-message>
       }
     }

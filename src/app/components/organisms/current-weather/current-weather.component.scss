@@ -14,7 +14,7 @@ h2 {
 header p {
   margin: 2px 0 0;
   opacity: 0.7;
-  text-transform: capitalize;
+  @include primera-mayuscula;
 }
 
 .principal {
@@ -28,6 +28,6 @@ header p {
 }
 
 .descripcion {
-  text-transform: capitalize;
+  @include primera-mayuscula;
   font-weight: 600;
 }

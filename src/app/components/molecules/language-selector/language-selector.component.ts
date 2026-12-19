@@ -16,7 +16,7 @@ import { IdiomaService } from '../../../services/idioma.service';
     </ion-segment>
   `,
   styles: `
-    ion-segment { min-width: 110px; --background: transparent; }
+    ion-segment { width: 120px; margin-right: 8px; --background: transparent; }
   `,
 })
 export class LanguageSelectorComponent {

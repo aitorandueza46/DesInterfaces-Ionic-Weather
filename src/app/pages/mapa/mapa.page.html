@@ -1,13 +1,15 @@
 <app-header titulo="mapa.titulo"></app-header>
 
 <ion-content [fullscreen]="true" [scrollY]="false">
-  <ion-segment [value]="capaActiva" (ionChange)="cambiarCapa($event.detail.value)" scrollable>
-    @for (capa of capas; track capa.id) {
-      <ion-segment-button [value]="capa.id">
-        <ion-label>{{ capa.clave | traducir }}</ion-label>
-      </ion-segment-button>
-    }
-  </ion-segment>
+  <div class="pagina">
+    <ion-segment [value]="capaActiva" (ionChange)="cambiarCapa($event.detail.value)" scrollable>
+      @for (capa of capas; track capa.id) {
+        <ion-segment-button [value]="capa.id">
+          <ion-label>{{ capa.clave | traducir }}</ion-label>
+        </ion-segment-button>
+      }
+    </ion-segment>
 
-  <div #mapa class="mapa"></div>
+    <div #mapa class="mapa"></div>
+  </div>
 </ion-content>

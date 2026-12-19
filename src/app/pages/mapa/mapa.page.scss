@@ -1,8 +1,15 @@
-ion-content {
-  --overflow: hidden;
+// Selector de capas arriba y el mapa ocupando el resto
+.pagina {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+ion-segment {
+  flex-shrink: 0;
 }
 
 .mapa {
-  position: absolute;
-  inset: 48px 0 0 0;
+  flex: 1;
+  min-height: 0;
 }
