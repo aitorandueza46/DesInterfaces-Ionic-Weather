@@ -102,6 +102,20 @@ src/app/
 - Textos propios (`IdiomaService` + `TraducirPipe`) en vez de una librería: solo hay dos idiomas y así es fácil de leer. Para añadir uno se copia un bloque en `i18n/textos.ts`.
 - Iconos del tiempo con **ionicons** (se pintan sin internet y se les puede cambiar el color).
 
+## Pokémon y climas
+
+El tiempo de OpenWeather se convierte en uno de **30 climas** (`src/app/data/climas.ts`). Cada clima tiene su Pokémon,
+su cielo, sus efectos animados y un sentimiento. La regla que elige el clima está en `src/app/utils/clima.util.ts`
+(usa el `id` de la condición, la temperatura, el viento y si es de noche) y tiene tests.
+
+- **Lugares**: el botón de la ciudad abre el selector (buscar, usar mi ubicación, lugares guardados). La estrella guarda el lugar.
+- **Ajustes** (rueda dentada): idioma, aspecto del Pokémon (arte o pixel), animaciones y abrir con mi ubicación.
+- **Móvil**: paisaje arriba y hoja de datos debajo. **Ordenador**: un solo fondo con la hora y la temperatura en grande,
+  las horas de hoy a la derecha y los 4 días siguientes (máxima y mínima) abajo.
+- Los dibujos salen de [PokeAPI/sprites](https://github.com/PokeAPI/sprites), así que hace falta internet para verlos.
+  Los Pokémon son de Nintendo: uso solo educativo.
+- Capturas de la app en `docs/diseno/app/`.
+
 ## Diseño
 
 El diseño previo (Figma / bocetos) irá en `docs/diseno/`.
