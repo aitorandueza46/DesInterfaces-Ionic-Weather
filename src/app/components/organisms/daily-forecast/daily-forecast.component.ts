@@ -2,7 +2,8 @@ import { Component, input } from '@angular/core';
 import { IonAccordion, IonAccordionGroup, IonIcon, IonItem } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { rainyOutline } from 'ionicons/icons';
-import { Dia } from '../../../models/tiempo.model';
+
+import type { Dia } from '../../../models/tiempo.model';
 import { FechaPipe } from '../../../pipes/fecha.pipe';
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
 import { TemperatureComponent } from '../../atoms/temperature/temperature.component';

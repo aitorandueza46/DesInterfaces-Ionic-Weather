@@ -1,13 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
-import { AppHeaderComponent } from '../../components/organisms/app-header/app-header.component';
-import { CurrentWeatherComponent } from '../../components/organisms/current-weather/current-weather.component';
-import { DailyForecastComponent } from '../../components/organisms/daily-forecast/daily-forecast.component';
+
+import { StatusMessageComponent } from '../../components/atoms/status-message/status-message.component';
 import { CityListComponent } from '../../components/molecules/city-list/city-list.component';
 import { LocationButtonComponent } from '../../components/molecules/location-button/location-button.component';
 import { SearchFormComponent } from '../../components/molecules/search-form/search-form.component';
-import { StatusMessageComponent } from '../../components/atoms/status-message/status-message.component';
+import { AppHeaderComponent } from '../../components/organisms/app-header/app-header.component';
+import { CurrentWeatherComponent } from '../../components/organisms/current-weather/current-weather.component';
+import { DailyForecastComponent } from '../../components/organisms/daily-forecast/daily-forecast.component';
 import { WeatherTemplateComponent } from '../../components/templates/weather-template/weather-template.component';
-import { Ciudad } from '../../models/tiempo.model';
+import type { Ciudad } from '../../models/tiempo.model';
 import { TraducirPipe } from '../../pipes/traducir.pipe';
 import { GeocodingService } from '../../services/geocoding.service';
 import { IdiomaService } from '../../services/idioma.service';

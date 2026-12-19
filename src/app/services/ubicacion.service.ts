@@ -1,6 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { Geolocation } from '@capacitor/geolocation';
-import { Ciudad } from '../models/tiempo.model';
+
+import type { Ciudad } from '../models/tiempo.model';
+
 import { GeocodingService } from './geocoding.service';
 
 // Localizacion actual del dispositivo (navegador o Android con Capacitor)

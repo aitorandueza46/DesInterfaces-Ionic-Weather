@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { IonSegment, IonSegmentButton, IonLabel } from '@ionic/angular';
-import { IDIOMAS, Idioma } from '../../../i18n/textos';
+
+import type { Idioma } from '../../../i18n/textos';
+import { IDIOMAS } from '../../../i18n/textos';
 import { IdiomaService } from '../../../services/idioma.service';
 
 // MOLECULA: selector de idioma (ES / EN)

@@ -2,6 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { IonButton, IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { locate } from 'ionicons/icons';
+
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
 
 // MOLECULA: boton para usar la ubicacion actual

@@ -3,6 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { IonButton, IonIcon, IonInput } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { search } from 'ionicons/icons';
+
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
 
 // MOLECULA: formulario para buscar una ciudad por su nombre

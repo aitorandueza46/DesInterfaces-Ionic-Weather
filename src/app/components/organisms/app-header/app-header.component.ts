@@ -2,6 +2,7 @@ import { Component, input } from '@angular/core';
 import { IonHeader, IonIcon, IonTitle, IonToolbar, IonButtons } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { partlySunny } from 'ionicons/icons';
+
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
 import { LanguageSelectorComponent } from '../../molecules/language-selector/language-selector.component';
 

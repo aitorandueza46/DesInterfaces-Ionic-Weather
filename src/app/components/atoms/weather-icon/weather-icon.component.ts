@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { cloud, cloudy, cloudyNight, moon, partlySunny, rainy, snow, sunny, thunderstorm, water } from 'ionicons/icons';
+
 import { iconoDe } from '../../../utils/tiempo.util';
 
 // ATOMO: icono del estado del cielo (sol, nubes, lluvia, nieve...)

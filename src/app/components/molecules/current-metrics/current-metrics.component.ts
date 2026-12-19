@@ -1,6 +1,7 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
-import { Tiempo } from '../../../models/tiempo.model';
+
+import type { Tiempo } from '../../../models/tiempo.model';
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
 import { claveDireccion, nivelUv } from '../../../utils/tiempo.util';
 import { MetricComponent } from '../../atoms/metric/metric.component';
