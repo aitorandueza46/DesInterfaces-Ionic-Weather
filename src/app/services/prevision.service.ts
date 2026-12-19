@@ -14,7 +14,7 @@ import {
   RespOneCallHora,
   Tiempo,
 } from '../models/tiempo.model';
-import { claveDia, msAKmh } from '../utils/tiempo.util';
+import { claveDia, msAKmh, msAKmhOpcional } from '../utils/tiempo.util';
 import { IdiomaService } from './idioma.service';
 
 const DIAS_PREVISION = 5;
@@ -183,7 +183,7 @@ export class PrevisionService {
       sensacion: item.main.feels_like,
       humedad: item.main.humidity,
       vientoKmh: msAKmh(item.wind.speed),
-      rafagaKmh: item.wind.gust === undefined ? undefined : msAKmh(item.wind.gust),
+      rafagaKmh: msAKmhOpcional(item.wind.gust),
       vientoGrados: item.wind.deg,
       probLluvia: Math.round(item.pop * 100),
       precipitacionMm: lluvia + nieve,
@@ -201,7 +201,7 @@ export class PrevisionService {
       sensacion: dato.feels_like,
       humedad: dato.humidity,
       vientoKmh: msAKmh(dato.wind_speed),
-      rafagaKmh: dato.wind_gust === undefined ? undefined : msAKmh(dato.wind_gust),
+      rafagaKmh: msAKmhOpcional(dato.wind_gust),
       vientoGrados: dato.wind_deg,
       probLluvia: Math.round(prob * 100),
       precipitacionMm: lluvia + nieve,
