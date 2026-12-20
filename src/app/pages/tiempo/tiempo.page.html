@@ -49,6 +49,11 @@
         <div class="fecha">{{ prevision.actual.fecha | fecha: 'dia' }}</div>
         <app-temperature class="grande" [valor]="prevision.actual.temp" tamano="l"></app-temperature>
         <div class="descripcion">{{ prevision.actual.descripcion }}</div>
+        <div class="extremos">
+          <span>{{ 'sensacion' | traducir }} {{ grados(prevision.actual.sensacion) }}</span>
+          <span>{{ 'max' | traducir }} {{ grados(prevision.dias[0].max) }}</span>
+          <span>{{ 'min' | traducir }} {{ grados(prevision.dias[0].min) }}</span>
+        </div>
         } @else {
         <div class="descripcion">{{ 'app.titulo' | traducir }}</div>
         }
@@ -79,15 +84,18 @@
       </div>
 
       <app-current-metrics class="metricas" [tiempo]="prevision.actual"></app-current-metrics>
+      <app-detalles-tiempo
+        class="detalles"
+        [actual]="prevision.actual"
+        [amanecer]="prevision.amanecer"
+        [atardecer]="prevision.atardecer"
+        [aire]="prevision.aire"
+      ></app-detalles-tiempo>
 
       <section class="horas">
-        <h3>{{ 'prevision.hoy' | traducir }}</h3>
-        <app-hourly-forecast class="solo-movil" [tramos]="prevision.dias[0].tramos"></app-hourly-forecast>
-        <app-hourly-forecast
-          class="solo-pc"
-          [lista]="true"
-          [tramos]="prevision.dias[0].tramos.slice(0, 8)"
-        ></app-hourly-forecast>
+        <h3>{{ 'prevision.proximas' | traducir }}</h3>
+        <app-hourly-forecast class="solo-movil" [tramos]="prevision.proximas"></app-hourly-forecast>
+        <app-hourly-forecast class="solo-pc" [lista]="true" [tramos]="prevision.proximas"></app-hourly-forecast>
       </section>
 
       <app-daily-forecast class="dias" [dias]="prevision.dias"></app-daily-forecast>

@@ -1,5 +1,7 @@
 // Funciones sueltas para tratar los datos del tiempo
 
+import type { ClaveContaminante } from '../models/tiempo.model';
+
 export function msAKmh(metrosPorSegundo: number): number {
   return metrosPorSegundo * 3.6;
 }
@@ -80,4 +82,26 @@ export function nivelUv(uv: number): NivelUv {
 // La fecha guardada ya esta en hora local de la ciudad: se lee en UTC
 export function claveDia(fecha: Date): string {
   return fecha.toISOString().slice(0, 10);
+}
+
+// Limites (microgramos por m3) donde cada contaminante pasa al nivel siguiente. Tabla de OpenWeather
+const LIMITES: Record<ClaveContaminante, number[]> = {
+  so2: [20, 80, 250, 350],
+  no2: [40, 70, 150, 200],
+  pm10: [20, 50, 100, 200],
+  pm25: [10, 25, 50, 75],
+  o3: [60, 100, 140, 180],
+  co: [4400, 9400, 12400, 15400],
+};
+
+// Nivel de un contaminante: 1 (bueno) a 5 (muy malo)
+export function nivelContaminante(clave: ClaveContaminante, valor: number): number {
+  const limites = LIMITES[clave];
+  let nivel = 1;
+  for (const limite of limites) {
+    if (valor >= limite) {
+      nivel++;
+    }
+  }
+  return nivel;
 }
