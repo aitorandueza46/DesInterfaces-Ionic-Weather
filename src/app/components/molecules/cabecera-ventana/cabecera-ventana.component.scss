@@ -1,0 +1,4 @@
+// Para que la ventana la vea igual que si el ion-header estuviera suelto
+:host {
+  display: contents;
+}

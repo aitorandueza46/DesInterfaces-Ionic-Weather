@@ -1,0 +1,18 @@
+@if (prevision(); as prevision) {
+  <div class="reloj">{{ prevision.actual.fecha | fecha: 'hora' }}</div>
+  <div class="fecha">{{ prevision.actual.fecha | fecha: 'dia' }}</div>
+  <app-temperature class="grande" [valor]="prevision.actual.temp" tamano="l"></app-temperature>
+  <div class="descripcion">{{ prevision.actual.descripcion }}</div>
+  <div class="extremos">
+    <span>{{ 'sensacion' | traducir }} {{ grados(prevision.actual.sensacion) }}</span>
+    <span>{{ 'max' | traducir }} {{ grados(prevision.dias[0].max) }}</span>
+    <span>{{ 'min' | traducir }} {{ grados(prevision.dias[0].min) }}</span>
+  </div>
+} @else {
+  <div class="descripcion">{{ 'app.titulo' | traducir }}</div>
+}
+<div class="animo">
+  <ion-icon name="sparkles"></ion-icon>
+  <strong>{{ animo() }}</strong>
+  <span class="frase-pc">· {{ frase() }}</span>
+</div>

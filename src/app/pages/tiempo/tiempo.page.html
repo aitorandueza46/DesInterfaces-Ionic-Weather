@@ -1,121 +1,69 @@
-<div class="scroll">
-  <div class="pagina">
-    <!-- Paisaje + barra superior + temperatura -->
-    <section class="escena">
-      <app-escena-clima
-        [clima]="clima()"
-        [aspecto]="ajustes.aspecto()"
-        [animaciones]="ajustes.animaciones()"
-      ></app-escena-clima>
+<app-weather-template>
+  <!-- Paisaje + barra superior + temperatura -->
+  <section escena class="escena">
+    <app-escena-clima
+      [clima]="clima()"
+      [aspecto]="ajustes.aspecto()"
+      [animaciones]="ajustes.animaciones()"
+    ></app-escena-clima>
 
-      <header class="barra">
-        <button class="chip lugar" type="button" (click)="lugaresAbierto.set(true)">
-          <ion-icon name="location"></ion-icon>
-          {{ nombreLugar() }}
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-        @if (ciudadActual()) {
-        <button
-          class="chip redondo"
-          type="button"
-          [attr.aria-label]="'lugares.guardar' | traducir"
-          (click)="guardarLugar()"
-        >
-          <ion-icon [name]="iconoEstrella()"></ion-icon>
-        </button>
-        }
-        <span class="hueco"></span>
-        <button
-          class="chip redondo"
-          type="button"
-          [attr.aria-label]="'mapa.titulo' | traducir"
-          (click)="mapaAbierto.set(true)"
-        >
-          <ion-icon name="map"></ion-icon>
-        </button>
-        <button
-          class="chip redondo"
-          type="button"
-          [attr.aria-label]="'ajustes.titulo' | traducir"
-          (click)="ajustesAbierto.set(true)"
-        >
-          <ion-icon name="settings-sharp"></ion-icon>
-        </button>
-      </header>
+    <app-barra-tiempo
+      class="barra"
+      [lugar]="nombreLugar()"
+      [hayCiudad]="!!ciudadActual()"
+      [iconoEstrella]="iconoEstrella()"
+      (abrirLugares)="lugaresAbierto.set(true)"
+      (guardar)="guardarLugar()"
+      (abrirMapa)="mapaAbierto.set(true)"
+      (abrirAjustes)="ajustesAbierto.set(true)"
+    ></app-barra-tiempo>
 
-      <div class="hero">
-        @if (previsiones.prevision(); as prevision) {
-        <div class="reloj">{{ prevision.actual.fecha | fecha: 'hora' }}</div>
-        <div class="fecha">{{ prevision.actual.fecha | fecha: 'dia' }}</div>
-        <app-temperature class="grande" [valor]="prevision.actual.temp" tamano="l"></app-temperature>
-        <div class="descripcion">{{ prevision.actual.descripcion }}</div>
-        <div class="extremos">
-          <span>{{ 'sensacion' | traducir }} {{ grados(prevision.actual.sensacion) }}</span>
-          <span>{{ 'max' | traducir }} {{ grados(prevision.dias[0].max) }}</span>
-          <span>{{ 'min' | traducir }} {{ grados(prevision.dias[0].min) }}</span>
-        </div>
-        } @else {
-        <div class="descripcion">{{ 'app.titulo' | traducir }}</div>
-        }
-        <div class="animo">
-          <ion-icon name="sparkles"></ion-icon>
-          <strong>{{ texto()[1] }}</strong>
-          <span class="frase-pc">· {{ texto()[2] }}</span>
-        </div>
-      </div>
-    </section>
+    <app-hero-tiempo
+      class="hero"
+      [prevision]="previsiones.prevision()"
+      [animo]="texto()[1]"
+      [frase]="texto()[2]"
+    ></app-hero-tiempo>
+  </section>
 
-    <!-- Datos: hoja inferior en el movil, cristal sobre el paisaje en el ordenador -->
-    <section class="hoja">
-      @if (errorBusqueda()) {
-      <app-status-message tipo="error" [texto]="textoError(errorBusqueda())"></app-status-message>
-      } @if (previsiones.error()) {
-      <app-status-message tipo="error" [texto]="textoError(previsiones.error())"></app-status-message>
-      } @if (buscando() || previsiones.cargando()) {
-      <app-status-message tipo="cargando" [texto]="'cargando' | traducir"></app-status-message>
-      } @if (previsiones.prevision(); as prevision) {
-      <div class="tarjeta-pokemon">
-        <img [src]="dibujo()" [alt]="clima().pokemon.nombre" />
-        <div>
-          <strong>{{ clima().pokemon.nombre }}</strong>
-          <small>{{ tipos() }}</small>
-          <small>{{ texto()[2] }}</small>
-        </div>
-      </div>
+  <!-- Datos: hoja inferior en el movil, cristal sobre el paisaje en el ordenador -->
+  <section datos class="hoja">
+    @if (errorBusqueda()) {
+    <app-status-message tipo="error" [texto]="textoError(errorBusqueda())"></app-status-message>
+    } @if (previsiones.error()) {
+    <app-status-message tipo="error" [texto]="textoError(previsiones.error())"></app-status-message>
+    } @if (buscando() || previsiones.cargando()) {
+    <app-status-message tipo="cargando" [texto]="'cargando' | traducir"></app-status-message>
+    } @if (previsiones.prevision(); as prevision) {
+    <app-tarjeta-pokemon
+      class="tarjeta-pokemon"
+      [nombre]="clima().pokemon.nombre"
+      [dibujo]="dibujo()"
+      [tipos]="tipos()"
+      [frase]="texto()[2]"
+    ></app-tarjeta-pokemon>
 
-      <app-current-metrics class="metricas" [tiempo]="prevision.actual"></app-current-metrics>
-      <app-detalles-tiempo
-        class="detalles"
-        [actual]="prevision.actual"
-        [amanecer]="prevision.amanecer"
-        [atardecer]="prevision.atardecer"
-        [aire]="prevision.aire"
-      ></app-detalles-tiempo>
+    <app-current-metrics class="metricas" [tiempo]="prevision.actual"></app-current-metrics>
+    <app-detalles-tiempo
+      class="detalles"
+      [actual]="prevision.actual"
+      [amanecer]="prevision.amanecer"
+      [atardecer]="prevision.atardecer"
+      [aire]="prevision.aire"
+    ></app-detalles-tiempo>
 
-      <section class="horas">
-        <h3>{{ 'prevision.proximas' | traducir }}</h3>
-        <app-hourly-forecast class="solo-movil" [tramos]="prevision.proximas"></app-hourly-forecast>
-        <app-hourly-forecast class="solo-pc" [lista]="true" [tramos]="prevision.proximas"></app-hourly-forecast>
-      </section>
+    <app-proximas-horas class="horas" [tramos]="prevision.proximas"></app-proximas-horas>
 
-      <app-daily-forecast class="dias" [dias]="prevision.dias"></app-daily-forecast>
-      } @else { @if (!buscando() && !previsiones.cargando() && !previsiones.error() && !errorBusqueda()) {
-      <app-status-message tipo="info" [texto]="'inicio.mensaje' | traducir"></app-status-message>
-      } }
-    </section>
-  </div>
-</div>
+    <app-daily-forecast class="dias" [dias]="prevision.dias"></app-daily-forecast>
+    } @else { @if (!buscando() && !previsiones.cargando() && !previsiones.error() && !errorBusqueda()) {
+    <app-status-message tipo="info" [texto]="'inicio.mensaje' | traducir"></app-status-message>
+    } }
+  </section>
+</app-weather-template>
 
 <ion-modal [isOpen]="lugaresAbierto()" (didDismiss)="lugaresAbierto.set(false)" class="panel">
   <ng-template>
-    <ion-header>
-      <ion-toolbar>
-        <ion-title>{{ 'lugares.titulo' | traducir }}</ion-title>
-        <ion-buttons slot="end">
-          <ion-button (click)="lugaresAbierto.set(false)">{{ 'cerrar' | traducir }}</ion-button>
-        </ion-buttons>
-      </ion-toolbar>
-    </ion-header>
+    <app-cabecera-ventana titulo="lugares.titulo" (cerrar)="lugaresAbierto.set(false)"></app-cabecera-ventana>
     <ion-content>
       <app-panel-lugares
         [guardados]="lugares.guardados()"
@@ -133,14 +81,7 @@
 
 <ion-modal [isOpen]="ajustesAbierto()" (didDismiss)="ajustesAbierto.set(false)" class="panel">
   <ng-template>
-    <ion-header>
-      <ion-toolbar>
-        <ion-title>{{ 'ajustes.titulo' | traducir }}</ion-title>
-        <ion-buttons slot="end">
-          <ion-button (click)="ajustesAbierto.set(false)">{{ 'cerrar' | traducir }}</ion-button>
-        </ion-buttons>
-      </ion-toolbar>
-    </ion-header>
+    <app-cabecera-ventana titulo="ajustes.titulo" (cerrar)="ajustesAbierto.set(false)"></app-cabecera-ventana>
     <ion-content>
       <app-panel-ajustes></app-panel-ajustes>
     </ion-content>
@@ -149,14 +90,7 @@
 
 <ion-modal [isOpen]="mapaAbierto()" (didDismiss)="mapaAbierto.set(false)" class="panel panel-mapa">
   <ng-template>
-    <ion-header>
-      <ion-toolbar>
-        <ion-title>{{ 'mapa.titulo' | traducir }}</ion-title>
-        <ion-buttons slot="end">
-          <ion-button (click)="mapaAbierto.set(false)">{{ 'cerrar' | traducir }}</ion-button>
-        </ion-buttons>
-      </ion-toolbar>
-    </ion-header>
+    <app-cabecera-ventana titulo="mapa.titulo" (cerrar)="mapaAbierto.set(false)"></app-cabecera-ventana>
     <ion-content [scrollY]="false">
       <app-panel-mapa [ciudad]="ciudadActual()"></app-panel-mapa>
     </ion-content>

@@ -1,0 +1,97 @@
+@use 'mixins' as *;
+
+// La posicion sobre el paisaje la pone la pagina
+:host {
+  display: block;
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.2),
+    0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.reloj,
+.fecha,
+.frase-pc {
+  display: none;
+}
+
+.grande {
+  display: block;
+  --tam-temp: 6.2rem;
+  --peso-temp: 600;
+}
+
+.descripcion {
+  @include primera-mayuscula;
+  font-size: 1.3rem;
+  max-width: 190px;
+  line-height: 1.15;
+}
+
+// Sensacion termica, maxima y minima de hoy
+.extremos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  max-width: 200px;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.animo {
+  @include fila(6px);
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.85rem;
+  text-shadow: none;
+}
+
+// Ordenador: reloj y fecha grandes
+@media (min-width: 1000px) {
+  .reloj {
+    display: block;
+    font-size: 5rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .fecha {
+    display: block;
+    @include primera-mayuscula;
+    font-size: 1.2rem;
+    margin: 2px 0 4px;
+  }
+
+  .grande {
+    --tam-temp: 13rem;
+    margin-left: -8px;
+  }
+
+  .descripcion {
+    max-width: none;
+    font-size: 2.1rem;
+    font-weight: 600;
+  }
+
+  .frase-pc {
+    display: inline;
+  }
+
+  .extremos {
+    max-width: none;
+    gap: 2px 18px;
+    margin-top: 6px;
+    font-size: 1rem;
+  }
+
+  .animo {
+    font-size: 0.95rem;
+    margin: 10px 0 0;
+  }
+}

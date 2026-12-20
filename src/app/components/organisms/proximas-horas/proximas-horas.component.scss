@@ -1,0 +1,22 @@
+// El cristal de fondo y el sitio en pantalla los pone la pagina
+:host {
+  display: block;
+}
+
+h3 {
+  margin: 4px 2px;
+}
+
+.solo-pc {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .solo-movil {
+    display: none;
+  }
+
+  .solo-pc {
+    display: block;
+  }
+}

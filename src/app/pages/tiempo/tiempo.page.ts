@@ -1,22 +1,24 @@
+import type { OnInit } from '@angular/core';
 import { Component, computed, inject, signal } from '@angular/core';
-import { IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonModal, IonTitle, IonToolbar } from '@ionic/angular';
-import { addIcons } from 'ionicons';
-import { chevronDown, location, map, settingsSharp, sparkles, star, starOutline } from 'ionicons/icons';
+import { IonContent, IonModal } from '@ionic/angular';
 
 import { StatusMessageComponent } from '../../components/atoms/status-message/status-message.component';
-import { TemperatureComponent } from '../../components/atoms/temperature/temperature.component';
+import { CabeceraVentanaComponent } from '../../components/molecules/cabecera-ventana/cabecera-ventana.component';
 import { CurrentMetricsComponent } from '../../components/molecules/current-metrics/current-metrics.component';
 import { DetallesTiempoComponent } from '../../components/molecules/detalles-tiempo/detalles-tiempo.component';
 import { PanelAjustesComponent } from '../../components/molecules/panel-ajustes/panel-ajustes.component';
 import { PanelLugaresComponent } from '../../components/molecules/panel-lugares/panel-lugares.component';
+import { TarjetaPokemonComponent } from '../../components/molecules/tarjeta-pokemon/tarjeta-pokemon.component';
+import { BarraTiempoComponent } from '../../components/organisms/barra-tiempo/barra-tiempo.component';
 import { DailyForecastComponent } from '../../components/organisms/daily-forecast/daily-forecast.component';
 import { EscenaClimaComponent } from '../../components/organisms/escena-clima/escena-clima.component';
-import { HourlyForecastComponent } from '../../components/organisms/hourly-forecast/hourly-forecast.component';
+import { HeroTiempoComponent } from '../../components/organisms/hero-tiempo/hero-tiempo.component';
 import { PanelMapaComponent } from '../../components/organisms/panel-mapa/panel-mapa.component';
+import { ProximasHorasComponent } from '../../components/organisms/proximas-horas/proximas-horas.component';
+import { WeatherTemplateComponent } from '../../components/templates/weather-template/weather-template.component';
 import { buscarClima } from '../../data/climas';
 import type { TextosClima } from '../../models/clima.model';
 import type { Ciudad } from '../../models/tiempo.model';
-import { FechaPipe } from '../../pipes/fecha.pipe';
 import { TraducirPipe } from '../../pipes/traducir.pipe';
 import { AjustesService } from '../../services/ajustes.service';
 import { GeocodingService } from '../../services/geocoding.service';
@@ -31,24 +33,21 @@ import { elegirClima } from '../../utils/clima.util';
   selector: 'app-tiempo',
   imports: [
     IonModal,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonButtons,
-    IonButton,
     IonContent,
-    IonIcon,
+    WeatherTemplateComponent,
     EscenaClimaComponent,
-    TemperatureComponent,
+    BarraTiempoComponent,
+    HeroTiempoComponent,
+    TarjetaPokemonComponent,
     CurrentMetricsComponent,
     DetallesTiempoComponent,
-    HourlyForecastComponent,
+    ProximasHorasComponent,
     DailyForecastComponent,
+    CabeceraVentanaComponent,
     PanelLugaresComponent,
     PanelAjustesComponent,
     PanelMapaComponent,
     StatusMessageComponent,
-    FechaPipe,
     TraducirPipe,
   ],
   templateUrl: './tiempo.page.html',
@@ -60,14 +59,7 @@ import { elegirClima } from '../../utils/clima.util';
     '[style.--texto]': 'clima().textoHoja',
   },
 })
-export class TiempoPage {
-  private geocoding = inject(GeocodingService);
-  private ubicacion = inject(UbicacionService);
-  private idiomas = inject(IdiomaService);
-  previsiones = inject(PrevisionService);
-  ajustes = inject(AjustesService);
-  lugares = inject(LugaresService);
-
+export class TiempoPage implements OnInit {
   // Ciudades parecidas entre las que elegir (si la busqueda da mas de una)
   candidatas = signal<Ciudad[]>([]);
   errorBusqueda = signal('');
@@ -127,27 +119,31 @@ export class TiempoPage {
       '.png',
   );
 
-  constructor() {
-    addIcons({ chevronDown, location, map, settingsSharp, sparkles, star, starOutline });
-    void this.abrir();
-  }
+  private geocoding = inject(GeocodingService);
+  private ubicacion = inject(UbicacionService);
+  private idiomas = inject(IdiomaService);
+  previsiones = inject(PrevisionService);
+  ajustes = inject(AjustesService);
+  lugares = inject(LugaresService);
 
   // Al abrir: mi ubicacion (si esta en ajustes) o la ultima ciudad vista
-  private async abrir(): Promise<void> {
+  ngOnInit(): void {
     if (this.ajustes.abrirConUbicacion()) {
-      await this.usarMiUbicacion(false);
-      if (this.previsiones.prevision()) {
-        return;
-      }
-    }
-    const ultima = this.lugares.ultima();
-    if (ultima) {
-      await this.cargar(ultima);
+      this.pedirUbicacion(true);
+    } else {
+      this.cargarUltima();
     }
   }
 
-  private async cargar(ciudad: Ciudad): Promise<void> {
-    await this.previsiones.cargar(ciudad);
+  private cargarUltima(): void {
+    const ultima = this.lugares.ultima();
+    if (ultima) {
+      this.cargar(ultima);
+    }
+  }
+
+  private cargar(ciudad: Ciudad): void {
+    this.previsiones.cargar(ciudad);
     this.lugares.recordarUltima(ciudad);
   }
 
@@ -158,58 +154,63 @@ export class TiempoPage {
     }
   }
 
-  async buscar(texto: string): Promise<void> {
+  buscar(texto: string): void {
     this.candidatas.set([]);
     this.errorBusqueda.set('');
     this.buscando.set(true);
-    try {
-      const ciudades = await this.geocoding.buscar(texto);
-      if (ciudades.length === 0) {
-        this.errorBusqueda.set('error.ciudad');
-      } else if (ciudades.length === 1) {
-        await this.elegir(ciudades[0]);
-      } else {
-        this.candidatas.set(ciudades);
-      }
-    } catch (error) {
-      this.errorBusqueda.set(this.previsiones.claveDeError(error));
-    } finally {
-      this.buscando.set(false);
-    }
+    this.geocoding.buscar(texto).subscribe({
+      next: (ciudades) => {
+        this.buscando.set(false);
+        if (ciudades.length === 0) {
+          this.errorBusqueda.set('error.ciudad');
+        } else if (ciudades.length === 1) {
+          this.elegir(ciudades[0]);
+        } else {
+          this.candidatas.set(ciudades);
+        }
+      },
+      error: (error) => {
+        this.buscando.set(false);
+        this.errorBusqueda.set(this.previsiones.claveDeError(error));
+      },
+    });
   }
 
-  async elegir(ciudad: Ciudad): Promise<void> {
+  elegir(ciudad: Ciudad): void {
     this.candidatas.set([]);
     this.lugaresAbierto.set(false);
-    await this.cargar(ciudad);
+    this.cargar(ciudad);
   }
 
-  async usarMiUbicacion(cerrarPanel = true): Promise<void> {
+  usarMiUbicacion(): void {
+    this.pedirUbicacion(false);
+  }
+
+  // alAbrir: se pide al abrir la app, asi que si falla se vuelve a la ultima ciudad
+  private pedirUbicacion(alAbrir: boolean): void {
     this.candidatas.set([]);
     this.errorBusqueda.set('');
     this.buscando.set(true);
-    try {
-      const ciudad = await this.ubicacion.obtener();
-      if (cerrarPanel) {
+    this.ubicacion.obtener().subscribe({
+      next: (ciudad) => {
+        this.buscando.set(false);
         this.lugaresAbierto.set(false);
-      }
-      await this.cargar(ciudad);
-    } catch (error) {
-      // Si la clave no vale, se dice eso y no que falla la ubicacion
-      const estado = (error as { status?: number }).status;
-      if (estado === 401) {
-        this.errorBusqueda.set('error.clave');
-      } else {
-        this.errorBusqueda.set('error.ubicacion');
-      }
-    } finally {
-      this.buscando.set(false);
-    }
-  }
-
-  // 7.4 -> "7°" (y nunca "-0°")
-  grados(valor: number): string {
-    return (Math.round(valor) || 0) + '°';
+        this.cargar(ciudad);
+      },
+      error: (error) => {
+        this.buscando.set(false);
+        // Si la clave no vale, se dice eso y no que falla la ubicacion
+        const estado = (error as { status?: number }).status;
+        if (estado === 401) {
+          this.errorBusqueda.set('error.clave');
+        } else {
+          this.errorBusqueda.set('error.ubicacion');
+        }
+        if (alAbrir) {
+          this.cargarUltima();
+        }
+      },
+    });
   }
 
   textoError(clave: string): string {
