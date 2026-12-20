@@ -1,0 +1,22 @@
+<button class="chip lugar" type="button" (click)="abrirLugares.emit()">
+  <ion-icon name="location"></ion-icon>
+  {{ lugar() }}
+  <ion-icon name="chevron-down"></ion-icon>
+</button>
+@if (hayCiudad()) {
+  <button class="chip redondo" type="button" [attr.aria-label]="'lugares.guardar' | traducir" (click)="guardar.emit()">
+    <ion-icon [name]="iconoEstrella()"></ion-icon>
+  </button>
+}
+<span class="hueco"></span>
+<button class="chip redondo" type="button" [attr.aria-label]="'mapa.titulo' | traducir" (click)="abrirMapa.emit()">
+  <ion-icon name="map"></ion-icon>
+</button>
+<button
+  class="chip redondo"
+  type="button"
+  [attr.aria-label]="'ajustes.titulo' | traducir"
+  (click)="abrirAjustes.emit()"
+>
+  <ion-icon name="settings-sharp"></ion-icon>
+</button>

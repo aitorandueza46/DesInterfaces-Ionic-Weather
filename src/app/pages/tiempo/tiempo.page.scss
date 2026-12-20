@@ -1,21 +1,8 @@
-@use 'mixins' as *;
+// Esta pagina solo coloca los componentes: donde va cada uno en el movil y en el ordenador
 
 :host {
   color: #fff;
   --tile: rgba(255, 255, 255, 0.12);
-}
-
-// Zona con scroll (el movil se desplaza; el ordenador ocupa justo la pantalla)
-.scroll {
-  position: absolute;
-  inset: 0;
-  overflow-y: auto;
-  background: var(--hoja);
-}
-
-.pagina {
-  position: relative;
-  min-height: 100%;
 }
 
 // ---------- paisaje ----------
@@ -32,41 +19,6 @@
   left: 14px;
   right: 14px;
   z-index: 8;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.hueco {
-  flex: 1;
-}
-
-.chip {
-  @include fila(6px);
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 22px;
-  padding: 8px 14px;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-.lugar {
-  max-width: 62%;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.redondo {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  justify-content: center;
-  border-radius: 50%;
-  font-size: 1.1rem;
 }
 
 .hero {
@@ -74,52 +26,6 @@
   left: 22px;
   top: 84px;
   z-index: 6;
-  text-shadow:
-    0 3px 0 rgba(0, 0, 0, 0.2),
-    0 2px 14px rgba(0, 0, 0, 0.35);
-
-  .reloj,
-  .fecha,
-  .frase-pc {
-    display: none;
-  }
-
-  .grande {
-    display: block;
-    --tam-temp: 6.2rem;
-    --peso-temp: 600;
-  }
-
-  .descripcion {
-    @include primera-mayuscula;
-    font-size: 1.3rem;
-    max-width: 190px;
-    line-height: 1.15;
-  }
-
-  // Sensacion termica, maxima y minima de hoy
-  .extremos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 10px;
-    max-width: 200px;
-    margin-top: 4px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    opacity: 0.9;
-  }
-}
-
-.animo {
-  @include fila(6px);
-  display: inline-flex;
-  margin-top: 10px;
-  padding: 4px 12px;
-  border-radius: 20px;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  font-size: 0.85rem;
-  text-shadow: none;
 }
 
 // ---------- hoja de datos (movil) ----------
@@ -138,28 +44,6 @@
   --acento-hoja: var(--acento);
 }
 
-.tarjeta-pokemon {
-  @include fila(10px);
-  padding: 8px 12px;
-  border-radius: 16px;
-  background: rgba(128, 128, 128, 0.14);
-
-  img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-  }
-
-  div {
-    display: flex;
-    flex-direction: column;
-  }
-
-  small {
-    opacity: 0.7;
-  }
-}
-
 .metricas,
 .detalles {
   --tile: rgba(128, 128, 128, 0.14);
@@ -169,26 +53,8 @@
   margin-top: 12px;
 }
 
-.horas h3 {
-  margin: 4px 2px;
-}
-
-.solo-pc {
-  display: none;
-}
-
 // ---------- ordenador: todo sobre un solo fondo ----------
 @media (min-width: 1000px) {
-  .scroll {
-    background: var(--cielo);
-    overflow: hidden;
-  }
-
-  .pagina {
-    height: 100%;
-    min-height: 640px;
-  }
-
   .escena {
     position: absolute;
     inset: 0;
@@ -215,48 +81,6 @@
     left: 48px;
     top: 90px;
     width: 520px;
-
-    .reloj {
-      display: block;
-      font-size: 5rem;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: -2px;
-    }
-
-    .fecha {
-      display: block;
-      @include primera-mayuscula;
-      font-size: 1.2rem;
-      margin: 2px 0 4px;
-    }
-
-    .grande {
-      --tam-temp: 13rem;
-      margin-left: -8px;
-    }
-
-    .descripcion {
-      max-width: none;
-      font-size: 2.1rem;
-      font-weight: 600;
-    }
-
-    .frase-pc {
-      display: inline;
-    }
-
-    .extremos {
-      max-width: none;
-      gap: 2px 18px;
-      margin-top: 6px;
-      font-size: 1rem;
-    }
-  }
-
-  .animo {
-    font-size: 0.95rem;
-    margin: 10px 0 0;
   }
 
   // los hijos de la hoja se colocan sobre el paisaje
@@ -313,14 +137,6 @@
     left: 48px;
     right: 40px;
     bottom: 28px;
-  }
-
-  .solo-movil {
-    display: none;
-  }
-
-  .solo-pc {
-    display: block;
   }
 }
 

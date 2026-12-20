@@ -1,0 +1,8 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ titulo() | traducir }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar.emit()">{{ 'cerrar' | traducir }}</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

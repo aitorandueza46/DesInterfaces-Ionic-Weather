@@ -1,0 +1,29 @@
+// Es solo estructura: no cambia el sitio de nada
+:host {
+  display: contents;
+}
+
+// Zona con scroll (el movil se desplaza; el ordenador ocupa justo la pantalla)
+.scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  background: var(--hoja);
+}
+
+.pagina {
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 1000px) {
+  .scroll {
+    background: var(--cielo);
+    overflow: hidden;
+  }
+
+  .pagina {
+    height: 100%;
+    min-height: 640px;
+  }
+}

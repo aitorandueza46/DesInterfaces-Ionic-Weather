@@ -1,0 +1,38 @@
+@use 'mixins' as *;
+
+// La posicion (arriba del paisaje) la pone la pagina
+:host {
+  @include fila(8px);
+}
+
+.hueco {
+  flex: 1;
+}
+
+.chip {
+  @include fila(6px);
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 22px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.lugar {
+  max-width: 62%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.redondo {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+}
