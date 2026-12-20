@@ -1,0 +1,18 @@
+<small class="hora">
+  {{ tiempo().fecha | fecha: 'hora' }}
+  @if (cambioDia()) {
+    <em>{{ tiempo().fecha | fecha: 'diaCorto' }}</em>
+  }
+</small>
+<app-weather-icon [codigo]="tiempo().icono" tamano="m"></app-weather-icon>
+<app-temperature [valor]="tiempo().temp" tamano="m"></app-temperature>
+<small class="dato">
+  <ion-icon name="rainy-outline"></ion-icon>
+  {{ tiempo().probLluvia }}%
+</small>
+@if (!compacto()) {
+  <small class="dato">
+    <ion-icon name="speedometer-outline"></ion-icon>
+    {{ tiempo().vientoKmh | number: '1.0-0' }} km/h
+  </small>
+}

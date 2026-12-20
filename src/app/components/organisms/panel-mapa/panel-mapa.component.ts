@@ -19,55 +19,8 @@ const CAPAS = [
 @Component({
   selector: 'app-panel-mapa',
   imports: [TraducirPipe],
-  template: `
-    <div #mapa class="mapa"></div>
-    <div class="capas">
-      @for (capa of capas; track capa.id) {
-        <button type="button" [class.activa]="capa.id === capaActiva" (click)="cambiarCapa(capa.id)">
-          {{ capa.clave | traducir }}
-        </button>
-      }
-    </div>
-  `,
-  styles: `
-    :host {
-      display: block;
-      position: relative;
-      height: var(--alto-mapa, 70vh);
-    }
-    .mapa {
-      width: 100%;
-      height: 100%;
-    }
-    .capas {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 16px;
-      z-index: 1000;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px;
-      scrollbar-width: none;
-    }
-    button {
-      flex: 0 0 auto;
-      border: 0;
-      border-radius: 999px;
-      padding: 9px 16px;
-      font: inherit;
-      font-weight: 600;
-      color: #fff;
-      background: rgba(13, 18, 38, 0.82);
-      backdrop-filter: blur(6px);
-      cursor: pointer;
-    }
-    button.activa {
-      background: #fff;
-      color: #0d1226;
-    }
-  `,
+  templateUrl: './panel-mapa.component.html',
+  styleUrl: './panel-mapa.component.scss',
 })
 export class PanelMapaComponent implements AfterViewInit, OnDestroy {
   ciudad = input<Ciudad | null>(null);

@@ -1,0 +1,18 @@
+.fila {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0 12px;
+}
+app-hourly-item {
+  flex: 1 0 78px;
+}
+.columna app-hourly-item {
+  flex: none;
+}
+.columna {
+  flex-direction: column;
+  overflow-x: visible;
+  gap: 0;
+  padding: 0;
+}

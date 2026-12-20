@@ -9,11 +9,7 @@ interface Elemento {
 // Recibe el texto de efectos de un clima: 'rain:70,18,1.4|clouds:3,.6,d'
 @Component({
   selector: 'app-efectos-clima',
-  template: `
-    @for (e of elementos(); track $index) {
-      <i [class]="e.clase" [style]="e.estilo"></i>
-    }
-  `,
+  templateUrl: './efectos-clima.component.html',
   styleUrl: './efectos-clima.component.scss',
   host: { '[class.quieto]': '!activo()' },
 })

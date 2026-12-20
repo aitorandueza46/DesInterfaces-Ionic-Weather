@@ -1,0 +1,11 @@
+<app-efectos-clima [efectos]="clima().efectos" [activo]="animaciones()"></app-efectos-clima>
+<i class="colina izquierda"></i>
+<i class="colina derecha"></i>
+<i class="colina centro"></i>
+<app-pokemon
+  class="pokemon"
+  [id]="clima().pokemon.id"
+  [nombre]="clima().pokemon.nombre"
+  [aspecto]="aspecto()"
+  [animado]="animaciones()"
+></app-pokemon>

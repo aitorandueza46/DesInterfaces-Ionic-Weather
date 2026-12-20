@@ -26,45 +26,8 @@ import { SearchFormComponent } from '../search-form/search-form.component';
     CityListComponent,
     StatusMessageComponent,
   ],
-  template: `
-    <app-search-form [deshabilitado]="ocupado()" (buscar)="buscar.emit($event)"></app-search-form>
-    <app-location-button [deshabilitado]="ocupado()" (pulsado)="ubicacion.emit()"></app-location-button>
-
-    @if (error()) {
-      <app-status-message tipo="error" [texto]="error() | traducir"></app-status-message>
-    }
-    @if (candidatas().length > 0) {
-      <app-city-list [ciudades]="candidatas()" (elegida)="elegida.emit($event)"></app-city-list>
-    }
-
-    <ion-list>
-      <ion-list-header>{{ 'lugares.guardados' | traducir }}</ion-list-header>
-      @for (ciudad of guardados(); track $index) {
-        <ion-item>
-          <ion-label class="sitio" (click)="elegida.emit(ciudad)">
-            <h3>{{ ciudad.nombre }}</h3>
-            <p>{{ ciudad.region }} {{ ciudad.pais }}</p>
-          </ion-label>
-          <ion-button slot="end" fill="clear" (click)="quitar.emit(ciudad)">
-            <ion-icon slot="icon-only" name="star"></ion-icon>
-          </ion-button>
-        </ion-item>
-      } @empty {
-        <app-status-message tipo="info" [texto]="'lugares.vacio' | traducir"></app-status-message>
-      }
-    </ion-list>
-  `,
-  styles: `
-    :host {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 16px;
-    }
-    .sitio {
-      cursor: pointer;
-    }
-  `,
+  templateUrl: './panel-lugares.component.html',
+  styleUrl: './panel-lugares.component.scss',
 })
 export class PanelLugaresComponent {
   guardados = input.required<Ciudad[]>();

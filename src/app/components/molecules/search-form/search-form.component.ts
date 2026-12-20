@@ -10,40 +10,8 @@ import { TraducirPipe } from '../../../pipes/traducir.pipe';
 @Component({
   selector: 'app-search-form',
   imports: [ReactiveFormsModule, IonInput, IonButton, IonIcon, TraducirPipe],
-  template: `
-    <form [formGroup]="formulario" (ngSubmit)="enviar()">
-      <ion-input
-        formControlName="ciudad"
-        [label]="'buscar.etiqueta' | traducir"
-        labelPlacement="floating"
-        fill="outline"
-        [placeholder]="'buscar.placeholder' | traducir"
-        autocomplete="off"
-        enterkeyhint="search"
-      ></ion-input>
-      <ion-button type="submit" [disabled]="deshabilitado()">
-        <ion-icon slot="start" name="search"></ion-icon>
-        {{ 'buscar.boton' | traducir }}
-      </ion-button>
-    </form>
-    @if (mostrarError) {
-      <p class="error">{{ textoError() | traducir }}</p>
-    }
-  `,
-  styles: `
-    @use 'mixins' as *;
-    form {
-      @include fila(8px);
-    }
-    ion-input {
-      flex: 1;
-    }
-    .error {
-      color: var(--ion-color-danger);
-      margin: 4px 4px 0;
-      font-size: 0.85rem;
-    }
-  `,
+  templateUrl: './search-form.component.html',
+  styleUrl: './search-form.component.scss',
 })
 export class SearchFormComponent {
   deshabilitado = input(false);

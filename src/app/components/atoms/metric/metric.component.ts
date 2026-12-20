@@ -14,31 +14,8 @@ import {
 @Component({
   selector: 'app-metric',
   imports: [IonIcon],
-  template: `
-    <ion-icon [name]="icono()" [style.transform]="rotacion()"></ion-icon>
-    <div>
-      <small>{{ etiqueta() }}</small>
-      <strong><ng-content></ng-content></strong>
-    </div>
-  `,
-  styles: `
-    @use 'mixins' as *;
-    :host {
-      @include fila(10px);
-    }
-    ion-icon {
-      font-size: 24px;
-      transition: transform 0.6s ease;
-      color: var(--acento, var(--ion-color-primary));
-    }
-    div {
-      display: flex;
-      flex-direction: column;
-    }
-    small {
-      opacity: 0.7;
-    }
-  `,
+  templateUrl: './metric.component.html',
+  styleUrl: './metric.component.scss',
 })
 export class MetricComponent {
   icono = input.required<string>();

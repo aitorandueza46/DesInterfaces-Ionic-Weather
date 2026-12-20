@@ -9,22 +9,8 @@ import { IdiomaService } from '../../../services/idioma.service';
 @Component({
   selector: 'app-language-selector',
   imports: [IonSegment, IonSegmentButton, IonLabel],
-  template: `
-    <ion-segment [value]="idiomas.idioma()" (ionChange)="cambiar($event.detail.value)">
-      @for (idioma of lista; track idioma) {
-        <ion-segment-button [value]="idioma">
-          <ion-label>{{ idioma.toUpperCase() }}</ion-label>
-        </ion-segment-button>
-      }
-    </ion-segment>
-  `,
-  styles: `
-    ion-segment {
-      width: 120px;
-      margin-right: 8px;
-      --background: transparent;
-    }
-  `,
+  templateUrl: './language-selector.component.html',
+  styleUrl: './language-selector.component.scss',
 })
 export class LanguageSelectorComponent {
   idiomas = inject(IdiomaService);

@@ -24,58 +24,8 @@ const BASE = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/p
     TraducirPipe,
     LanguageSelectorComponent,
   ],
-  template: `
-    <ion-list>
-      <ion-item>
-        <ion-label>{{ 'ajustes.idioma' | traducir }}</ion-label>
-        <app-language-selector></app-language-selector>
-      </ion-item>
-
-      <ion-item>
-        <ion-label>{{ 'ajustes.aspecto' | traducir }}</ion-label>
-        <ion-segment class="corto" [value]="ajustes.aspecto()" (ionChange)="cambiarAspecto($event.detail.value)">
-          <ion-segment-button value="arte">{{ 'ajustes.arte' | traducir }}</ion-segment-button>
-          <ion-segment-button value="pixel">{{ 'ajustes.pixel' | traducir }}</ion-segment-button>
-        </ion-segment>
-      </ion-item>
-
-      <ion-item>
-        <ion-toggle [checked]="ajustes.animaciones()" (ionChange)="ajustes.cambiarAnimaciones($event.detail.checked)">
-          {{ 'ajustes.animaciones' | traducir }}
-        </ion-toggle>
-      </ion-item>
-
-      <ion-item>
-        <ion-toggle
-          [checked]="ajustes.abrirConUbicacion()"
-          (ionChange)="ajustes.cambiarAbrirConUbicacion($event.detail.checked)"
-        >
-          {{ 'ajustes.ubicacion' | traducir }}
-        </ion-toggle>
-      </ion-item>
-
-      <ion-list-header>{{ 'ajustes.climas' | traducir }} ({{ climas.length }})</ion-list-header>
-      @for (clima of climas; track clima.clave) {
-        <ion-item>
-          <img slot="start" [src]="dibujo(clima.pokemon.id)" [alt]="clima.pokemon.nombre" />
-          <ion-label>
-            <h3>{{ nombreDe(clima.clave) }}</h3>
-            <p>{{ clima.pokemon.nombre }}</p>
-          </ion-label>
-        </ion-item>
-      }
-    </ion-list>
-  `,
-  styles: `
-    img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-    }
-    .corto {
-      width: 160px;
-    }
-  `,
+  templateUrl: './panel-ajustes.component.html',
+  styleUrl: './panel-ajustes.component.scss',
 })
 export class PanelAjustesComponent {
   ajustes = inject(AjustesService);

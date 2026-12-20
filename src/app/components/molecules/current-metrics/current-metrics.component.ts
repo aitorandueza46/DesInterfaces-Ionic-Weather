@@ -11,43 +11,8 @@ import { UvBadgeComponent } from '../../atoms/uv-badge/uv-badge.component';
 @Component({
   selector: 'app-current-metrics',
   imports: [DecimalPipe, TraducirPipe, MetricComponent, UvBadgeComponent],
-  template: `
-    <app-metric icono="navigate-outline" [giro]="giroViento()" [etiqueta]="'viento' | traducir">
-      {{ tiempo().vientoKmh | number: '1.0-0' }} km/h {{ direccion() | traducir }}
-      @if (tiempo().rafagaKmh) {
-        <small> · {{ 'rafagas' | traducir }} {{ tiempo().rafagaKmh | number: '1.0-0' }} km/h</small>
-      }
-    </app-metric>
-
-    <app-metric icono="rainy-outline" [etiqueta]="'prob.lluvia' | traducir">
-      {{ tiempo().probLluvia }}% · {{ tiempo().precipitacionMm | number: '1.0-1' }} mm
-    </app-metric>
-
-    <app-metric icono="water-outline" [etiqueta]="'humedad' | traducir">{{ tiempo().humedad }}%</app-metric>
-
-    @if (tiempo().uv !== undefined) {
-      <app-metric icono="sunny-outline" [etiqueta]="'uv' | traducir">
-        <app-uv-badge [uv]="tiempo().uv"></app-uv-badge>
-      </app-metric>
-    }
-
-    @if (consejo()) {
-      <p class="consejo">{{ consejo() | traducir }}</p>
-    }
-  `,
-  styles: `
-    :host {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px 10px;
-    }
-    .consejo {
-      grid-column: 1 / -1;
-      margin: 0;
-      text-align: var(--alinear-consejo, center);
-      font-weight: 600;
-    }
-  `,
+  templateUrl: './current-metrics.component.html',
+  styleUrl: './current-metrics.component.scss',
 })
 export class CurrentMetricsComponent {
   tiempo = input.required<Tiempo>();

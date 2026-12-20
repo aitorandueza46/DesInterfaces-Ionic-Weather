@@ -1,0 +1,10 @@
+@if (tipo() === 'cargando') {
+  <ion-spinner name="dots"></ion-spinner>
+}
+@if (tipo() === 'error') {
+  <ion-icon name="alert-circle-outline"></ion-icon>
+}
+@if (tipo() === 'info') {
+  <ion-icon name="information-circle-outline"></ion-icon>
+}
+<span>{{ texto() }}</span>

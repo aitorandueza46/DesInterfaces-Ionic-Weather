@@ -1,0 +1,5 @@
+@if (uv() === undefined) {
+  <span class="sin-dato">—</span>
+} @else {
+  <span [class]="'badge ' + nivel()"> {{ uv() | number: '1.0-0' }} · {{ 'uv.' + nivel() | traducir }} </span>
+}

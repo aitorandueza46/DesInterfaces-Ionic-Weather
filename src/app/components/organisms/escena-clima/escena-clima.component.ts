@@ -9,19 +9,7 @@ import { PokemonComponent } from '../../atoms/pokemon/pokemon.component';
 @Component({
   selector: 'app-escena-clima',
   imports: [EfectosClimaComponent, PokemonComponent],
-  template: `
-    <app-efectos-clima [efectos]="clima().efectos" [activo]="animaciones()"></app-efectos-clima>
-    <i class="colina izquierda"></i>
-    <i class="colina derecha"></i>
-    <i class="colina centro"></i>
-    <app-pokemon
-      class="pokemon"
-      [id]="clima().pokemon.id"
-      [nombre]="clima().pokemon.nombre"
-      [aspecto]="aspecto()"
-      [animado]="animaciones()"
-    ></app-pokemon>
-  `,
+  templateUrl: './escena-clima.component.html',
   styleUrl: './escena-clima.component.scss',
   host: {
     '[style.background]': '"linear-gradient(" + clima().cielo.join(",") + ")"',

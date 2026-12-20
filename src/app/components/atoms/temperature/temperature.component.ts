@@ -5,22 +5,8 @@ import { Component, input } from '@angular/core';
 @Component({
   selector: 'app-temperature',
   imports: [DecimalPipe],
-  template: `<span [class]="tamano()">{{ valor() | number: '1.0-0' }}°</span>`,
-  styles: `
-    .s {
-      font-size: 1rem;
-      font-weight: 600;
-    }
-    .m {
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-    .l {
-      font-size: var(--tam-temp, 4rem);
-      font-weight: var(--peso-temp, 300);
-      line-height: 1;
-    }
-  `,
+  templateUrl: './temperature.component.html',
+  styleUrl: './temperature.component.scss',
 })
 export class TemperatureComponent {
   valor = input.required<number>();

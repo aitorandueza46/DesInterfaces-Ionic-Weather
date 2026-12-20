@@ -1,0 +1,22 @@
+<app-metric icono="navigate-outline" [giro]="giroViento()" [etiqueta]="'viento' | traducir">
+  {{ tiempo().vientoKmh | number: '1.0-0' }} km/h {{ direccion() | traducir }}
+  @if (tiempo().rafagaKmh) {
+    <small> · {{ 'rafagas' | traducir }} {{ tiempo().rafagaKmh | number: '1.0-0' }} km/h</small>
+  }
+</app-metric>
+
+<app-metric icono="rainy-outline" [etiqueta]="'prob.lluvia' | traducir">
+  {{ tiempo().probLluvia }}% · {{ tiempo().precipitacionMm | number: '1.0-1' }} mm
+</app-metric>
+
+<app-metric icono="water-outline" [etiqueta]="'humedad' | traducir">{{ tiempo().humedad }}%</app-metric>
+
+@if (tiempo().uv !== undefined) {
+  <app-metric icono="sunny-outline" [etiqueta]="'uv' | traducir">
+    <app-uv-badge [uv]="tiempo().uv"></app-uv-badge>
+  </app-metric>
+}
+
+@if (consejo()) {
+  <p class="consejo">{{ consejo() | traducir }}</p>
+}

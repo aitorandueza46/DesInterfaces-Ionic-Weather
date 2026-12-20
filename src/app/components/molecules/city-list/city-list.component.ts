@@ -10,20 +10,7 @@ import { TraducirPipe } from '../../../pipes/traducir.pipe';
 @Component({
   selector: 'app-city-list',
   imports: [IonList, IonListHeader, IonItem, IonLabel, IonIcon, TraducirPipe],
-  template: `
-    <ion-list>
-      <ion-list-header>{{ 'resultados.titulo' | traducir }}</ion-list-header>
-      @for (ciudad of ciudades(); track $index) {
-        <ion-item button (click)="elegida.emit(ciudad)">
-          <ion-icon slot="start" name="location-outline"></ion-icon>
-          <ion-label>
-            <h3>{{ ciudad.nombre }}</h3>
-            <p>{{ ciudad.region }} {{ ciudad.pais }}</p>
-          </ion-label>
-        </ion-item>
-      }
-    </ion-list>
-  `,
+  templateUrl: './city-list.component.html',
 })
 export class CityListComponent {
   ciudades = input.required<Ciudad[]>();

@@ -9,12 +9,7 @@ import { TraducirPipe } from '../../../pipes/traducir.pipe';
 @Component({
   selector: 'app-location-button',
   imports: [IonButton, IonIcon, TraducirPipe],
-  template: `
-    <ion-button fill="outline" expand="block" [disabled]="deshabilitado()" (click)="pulsado.emit()">
-      <ion-icon slot="start" name="locate"></ion-icon>
-      {{ 'ubicacion.boton' | traducir }}
-    </ion-button>
-  `,
+  templateUrl: './location-button.component.html',
 })
 export class LocationButtonComponent {
   deshabilitado = input(false);
