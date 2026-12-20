@@ -140,6 +140,7 @@ El diseño previo está en [`docs/diseno/`](docs/diseno):
 - `decisiones.md`: notas de por qué elegimos esa dirección.
 - `propuesta/`: la propuesta elegida, en móvil y ordenador.
 - `app/`: capturas de la aplicación terminada.
+- [Figma](https://www.figma.com/design/n3vK8aV8jjGvmMPEPcfHMS): variables de color, tipografía, los 30 climas, componentes por Atomic Design y las pantallas de móvil y escritorio.
 
 ## Commits
 
