@@ -184,6 +184,15 @@
     top: 24px;
   }
 
+  // En pantallas grandes, cada bloque crece junto con la pantalla
+  .barra,
+  .hero,
+  .metricas,
+  .horas,
+  .dias {
+    zoom: var(--escala, 1);
+  }
+
   .hero {
     left: 48px;
     top: 90px;
@@ -238,7 +247,7 @@
     position: absolute;
     z-index: 7;
     left: 48px;
-    bottom: 175px;
+    top: 520px;
     width: 520px;
     grid-template-columns: 1fr 1fr;
     gap: 10px 24px;
@@ -276,5 +285,17 @@
 
   .solo-pc {
     display: block;
+  }
+}
+
+@media (min-width: 1700px) and (min-height: 900px) {
+  :host {
+    --escala: 1.25;
+  }
+}
+
+@media (min-width: 2300px) and (min-height: 1200px) {
+  :host {
+    --escala: 1.6;
   }
 }
