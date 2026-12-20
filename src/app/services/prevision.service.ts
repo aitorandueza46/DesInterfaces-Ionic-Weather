@@ -1,17 +1,22 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
+import type { Observable } from 'rxjs';
 import { firstValueFrom } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 import type {
+  Aire,
   Ciudad,
   Dia,
   Prevision,
+  RespActual,
+  RespAire,
   RespForecast,
   RespForecastItem,
   RespOneCall,
   RespOneCallBase,
   RespOneCallDia,
+  RespUv,
   Tiempo,
 } from '../models/tiempo.model';
 import { claveDia, msAKmh, msAKmhOpcional } from '../utils/tiempo.util';
@@ -19,6 +24,20 @@ import { claveDia, msAKmh, msAKmhOpcional } from '../utils/tiempo.util';
 import { IdiomaService } from './idioma.service';
 
 const DIAS_PREVISION = 5;
+
+// Indice UV de la API gratuita: el de ahora y uno por dia
+interface DatosUv {
+  actual: number | undefined;
+  dias: RespUv[];
+}
+
+// Lo que se pide ademas de la prevision de 3 horas
+interface Extras {
+  oneCall: RespOneCall | null;
+  actual: RespActual | null;
+  aire: RespAire | null;
+  uv: DatosUv;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -60,6 +79,9 @@ export class PrevisionService {
     return 'error.red';
   }
 
+  // Si One Call 3.0 falla (sin suscripcion), no se vuelve a pedir mientras la app siga abierta
+  private oneCallDisponible = true;
+
   private async obtener(ciudad: Ciudad): Promise<Prevision> {
     const params = {
       lat: ciudad.lat,
@@ -68,43 +90,79 @@ export class PrevisionService {
       lang: this.idiomas.idioma(),
       appid: environment.apiKey,
     };
+    const sinIdioma = { lat: ciudad.lat, lon: ciudad.lon, appid: environment.apiKey };
+    const base = environment.apiUrl + '/data/2.5/';
 
-    // Forecast 5 dias / 3 horas (gratis): obligatoria
-    const forecast = await firstValueFrom(
-      this.http.get<RespForecast>(environment.apiUrl + '/data/2.5/forecast', { params }),
-    );
-
-    // One Call 3.0: da la hora a hora de hoy y el indice UV. Si falla seguimos sin ella
-    let oneCall: RespOneCall | null;
-    try {
-      oneCall = await firstValueFrom(
+    // Forecast 5 dias / 3 horas (gratis): es la unica obligatoria
+    const forecastPeticion = firstValueFrom(this.http.get<RespForecast>(base + 'forecast', { params }));
+    // El resto suma datos: si alguna falla, la app sigue sin ella
+    const actualPeticion = this.opcional(this.http.get<RespActual>(base + 'weather', { params }));
+    const airePeticion = this.opcional(this.http.get<RespAire>(base + 'air_pollution', { params: sinIdioma }));
+    let oneCallPeticion: Promise<RespOneCall | null> = Promise.resolve(null);
+    if (this.oneCallDisponible) {
+      oneCallPeticion = this.opcional(
         this.http.get<RespOneCall>(environment.apiUrl + '/data/3.0/onecall', {
           params: { ...params, exclude: 'minutely,alerts' },
         }),
       );
-    } catch {
-      oneCall = null;
     }
 
-    return this.montar(ciudad, forecast, oneCall);
+    const [forecast, actual, aire, oneCall] = await Promise.all([
+      forecastPeticion,
+      actualPeticion,
+      airePeticion,
+      oneCallPeticion,
+    ]);
+
+    // Sin One Call, el indice UV sale de la API gratuita (hoy y los dias siguientes)
+    const uv: DatosUv = { actual: undefined, dias: [] };
+    if (!oneCall) {
+      this.oneCallDisponible = false;
+      const [uvActual, uvDias] = await Promise.all([
+        this.opcional(this.http.get<RespUv>(base + 'uvi', { params: sinIdioma })),
+        this.opcional(this.http.get<RespUv[]>(base + 'uvi/forecast', { params: { ...sinIdioma, cnt: 5 } })),
+      ]);
+      uv.actual = uvActual?.value;
+      uv.dias = uvDias ?? [];
+    }
+
+    return this.montar(ciudad, forecast, { oneCall, actual, aire, uv });
   }
 
-  // Junta las dos respuestas en nuestro modelo
-  private montar(ciudad: Ciudad, forecast: RespForecast, oneCall: RespOneCall | null): Prevision {
+  // Una peticion que, si falla, devuelve null en vez de un error
+  private async opcional<T>(peticion: Observable<T>): Promise<T | null> {
+    try {
+      return await firstValueFrom(peticion);
+    } catch {
+      return null;
+    }
+  }
+
+  // Junta todas las respuestas en nuestro modelo
+  private montar(ciudad: Ciudad, forecast: RespForecast, extra: Extras): Prevision {
+    const { oneCall, actual: respActual, aire, uv } = extra;
     let desfase = forecast.city.timezone;
     if (oneCall) {
       desfase = oneCall.timezone_offset;
+    } else if (respActual) {
+      desfase = respActual.timezone;
     }
 
     const tramos3h = forecast.list.map((item) => this.deForecast(item, desfase));
 
-    // Hoy, hora a hora (si hay One Call) y el actual
+    // El tiempo de ahora y las horas de hoy
     let actual = tramos3h[0];
     let horasHoy = tramos3h;
     if (oneCall) {
-      const probActual = oneCall.hourly[0].pop;
-      actual = this.deOneCall(oneCall.current, probActual, desfase);
+      actual = this.deOneCall(oneCall.current, oneCall.hourly[0].pop, desfase);
       horasHoy = oneCall.hourly.map((hora) => this.deOneCall(hora, hora.pop, desfase));
+    } else if (respActual) {
+      actual = { ...this.deActual(respActual, desfase), probLluvia: tramos3h[0].probLluvia, uv: uv.actual };
+    }
+    // Presion, visibilidad y nubes solo vienen en el tiempo actual
+    if (oneCall && respActual) {
+      const datos = this.deActual(respActual, desfase);
+      actual = { ...actual, presion: datos.presion, visibilidadKm: datos.visibilidadKm, nubes: datos.nubes };
     }
 
     // Claves de los 5 dias (hoy + 4), en hora local de la ciudad
@@ -136,12 +194,84 @@ export class PrevisionService {
       dias.push(this.crearDia(claves[i], tramos, resumenApi));
     }
 
+    // UV de cada dia con la API gratuita (hoy: el de ahora)
+    if (!oneCall) {
+      for (const dia of dias) {
+        const dato = uv.dias.find((u) => claveDia(new Date((u.date + desfase) * 1000)) === claveDia(dia.fecha));
+        dia.uv = dato?.value;
+      }
+      if (dias.length > 0) {
+        dias[0].uv = uv.actual;
+      }
+    }
+
+    // Las proximas 8 horas o tramos, seguidos aunque cambie el dia
+    let proximas = tramos3h.slice(0, 8);
+    if (oneCall) {
+      proximas = horasHoy.slice(0, 8);
+    }
+
     const ciudadFinal = { ...ciudad };
     if (!ciudadFinal.pais) {
       ciudadFinal.pais = forecast.city.country;
     }
 
-    return { ciudad: ciudadFinal, actual, dias, sinOneCall: oneCall === null };
+    return {
+      ciudad: ciudadFinal,
+      actual,
+      dias,
+      proximas,
+      amanecer: this.hora(respActual?.sys.sunrise ?? forecast.city.sunrise, desfase),
+      atardecer: this.hora(respActual?.sys.sunset ?? forecast.city.sunset, desfase),
+      aire: this.deAire(aire),
+      sinOneCall: oneCall === null,
+    };
+  }
+
+  // Segundos de Unix -> fecha en hora local de la ciudad (o nada si no hay dato)
+  private hora(segundos: number | undefined, desfase: number): Date | undefined {
+    if (segundos === undefined) {
+      return undefined;
+    }
+    return new Date((segundos + desfase) * 1000);
+  }
+
+  private deAire(resp: RespAire | null): Aire | undefined {
+    const dato = resp?.list[0];
+    if (!dato) {
+      return undefined;
+    }
+    const c = dato.components;
+    return {
+      indice: dato.main.aqi,
+      componentes: { pm25: c.pm2_5, pm10: c.pm10, o3: c.o3, no2: c.no2, so2: c.so2, co: c.co },
+    };
+  }
+
+  private deActual(resp: RespActual, desfase: number): Tiempo {
+    const lluvia = resp.rain?.['1h'] ?? 0;
+    const nieve = resp.snow?.['1h'] ?? 0;
+    let visibilidadKm: number | undefined;
+    if (resp.visibility !== undefined) {
+      visibilidadKm = resp.visibility / 1000;
+    }
+    return {
+      fecha: new Date((resp.dt + desfase) * 1000),
+      temp: resp.main.temp,
+      sensacion: resp.main.feels_like,
+      humedad: resp.main.humidity,
+      vientoKmh: msAKmh(resp.wind.speed),
+      rafagaKmh: msAKmhOpcional(resp.wind.gust),
+      vientoGrados: resp.wind.deg ?? 0,
+      probLluvia: 0,
+      precipitacionMm: lluvia + nieve,
+      icono: resp.weather[0].icon,
+      condicion: resp.weather[0].id,
+      descripcion: resp.weather[0].description,
+      presion: resp.main.pressure,
+      visibilidadKm,
+      nubes: resp.clouds?.all,
+    };
   }
 
   private crearDia(clave: string, tramos: Tiempo[], resumenApi?: RespOneCallDia): Dia {
@@ -191,7 +321,17 @@ export class PrevisionService {
       icono: item.weather[0].icon,
       condicion: item.weather[0].id,
       descripcion: item.weather[0].description,
+      presion: item.main.pressure,
+      visibilidadKm: this.km(item.visibility),
+      nubes: item.clouds?.all,
     };
+  }
+
+  private km(metros?: number): number | undefined {
+    if (metros === undefined) {
+      return undefined;
+    }
+    return metros / 1000;
   }
 
   private deOneCall(dato: RespOneCallBase, prob: number, desfase: number): Tiempo {

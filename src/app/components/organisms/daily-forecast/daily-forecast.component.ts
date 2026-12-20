@@ -1,7 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { IonAccordion, IonAccordionGroup, IonIcon, IonItem } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { rainyOutline } from 'ionicons/icons';
+import { chevronUp, rainyOutline } from 'ionicons/icons';
 
 import type { Dia } from '../../../models/tiempo.model';
 import { FechaPipe } from '../../../pipes/fecha.pipe';
@@ -32,7 +32,26 @@ import { HourlyForecastComponent } from '../hourly-forecast/hourly-forecast.comp
 export class DailyForecastComponent {
   dias = input.required<Dia[]>();
 
+  // Ordenador: el dia cuyas horas estan desplegadas (null = ninguno)
+  abierto = signal<number | null>(null);
+
+  diaAbierto = computed(() => {
+    const posicion = this.abierto();
+    if (posicion === null) {
+      return null;
+    }
+    return this.dias()[posicion] ?? null;
+  });
+
   constructor() {
-    addIcons({ rainyOutline });
+    addIcons({ chevronUp, rainyOutline });
+  }
+
+  alternar(posicion: number): void {
+    if (this.abierto() === posicion) {
+      this.abierto.set(null);
+    } else {
+      this.abierto.set(posicion);
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { claveDireccion, iconoDe, msAKmh, nivelUv } from './tiempo.util';
+import { claveDireccion, iconoDe, msAKmh, nivelContaminante, nivelUv } from './tiempo.util';
 
 describe('tiempo.util', () => {
   it('pasa de m/s a km/h', () => {
@@ -24,5 +24,12 @@ describe('tiempo.util', () => {
     expect(nivelUv(7)).toBe('alto');
     expect(nivelUv(9)).toBe('muy-alto');
     expect(nivelUv(12)).toBe('extremo');
+  });
+
+  it('clasifica los contaminantes del aire de 1 a 5', () => {
+    expect(nivelContaminante('pm25', 0.5)).toBe(1);
+    expect(nivelContaminante('pm25', 10)).toBe(2);
+    expect(nivelContaminante('o3', 120)).toBe(3);
+    expect(nivelContaminante('no2', 500)).toBe(5);
   });
 });

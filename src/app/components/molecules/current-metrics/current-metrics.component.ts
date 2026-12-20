@@ -12,7 +12,7 @@ import { UvBadgeComponent } from '../../atoms/uv-badge/uv-badge.component';
   selector: 'app-current-metrics',
   imports: [DecimalPipe, TraducirPipe, MetricComponent, UvBadgeComponent],
   template: `
-    <app-metric icono="compass-outline" [etiqueta]="'viento' | traducir">
+    <app-metric icono="navigate-outline" [giro]="giroViento()" [etiqueta]="'viento' | traducir">
       {{ tiempo().vientoKmh | number: '1.0-0' }} km/h {{ direccion() | traducir }}
       @if (tiempo().rafagaKmh) {
         <small> · {{ 'rafagas' | traducir }} {{ tiempo().rafagaKmh | number: '1.0-0' }} km/h</small>
@@ -53,6 +53,9 @@ export class CurrentMetricsComponent {
   tiempo = input.required<Tiempo>();
 
   direccion = computed(() => claveDireccion(this.tiempo().vientoGrados));
+
+  // La flecha apunta hacia donde va el viento (el dato es de donde viene; el icono mira a 45 grados)
+  giroViento = computed(() => this.tiempo().vientoGrados + 135);
 
   // Solo hay consejo cuando conocemos el indice UV
   consejo = computed(() => {

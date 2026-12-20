@@ -6,6 +6,7 @@ import { chevronDown, location, map, settingsSharp, sparkles, star, starOutline 
 import { StatusMessageComponent } from '../../components/atoms/status-message/status-message.component';
 import { TemperatureComponent } from '../../components/atoms/temperature/temperature.component';
 import { CurrentMetricsComponent } from '../../components/molecules/current-metrics/current-metrics.component';
+import { DetallesTiempoComponent } from '../../components/molecules/detalles-tiempo/detalles-tiempo.component';
 import { PanelAjustesComponent } from '../../components/molecules/panel-ajustes/panel-ajustes.component';
 import { PanelLugaresComponent } from '../../components/molecules/panel-lugares/panel-lugares.component';
 import { DailyForecastComponent } from '../../components/organisms/daily-forecast/daily-forecast.component';
@@ -40,6 +41,7 @@ import { elegirClima } from '../../utils/clima.util';
     EscenaClimaComponent,
     TemperatureComponent,
     CurrentMetricsComponent,
+    DetallesTiempoComponent,
     HourlyForecastComponent,
     DailyForecastComponent,
     PanelLugaresComponent,
@@ -203,6 +205,11 @@ export class TiempoPage {
     } finally {
       this.buscando.set(false);
     }
+  }
+
+  // 7.4 -> "7°" (y nunca "-0°")
+  grados(valor: number): string {
+    return (Math.round(valor) || 0) + '°';
   }
 
   textoError(clave: string): string {

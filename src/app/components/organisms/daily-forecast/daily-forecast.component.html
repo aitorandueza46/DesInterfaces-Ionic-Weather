@@ -1,8 +1,19 @@
 <h3 class="solo-movil">{{ 'prevision.titulo' | traducir }}</h3>
 
 <div class="tarjetas solo-pc">
-  @for (dia of dias().slice(1); track dia.fecha.getTime()) {
-    <article class="tarjeta-dia">
+  @for (dia of dias().slice(1); track dia.fecha.getTime(); let posicion = $index) {
+    <article
+      class="tarjeta-dia"
+      role="button"
+      tabindex="0"
+      [class.abierta]="abierto() === posicion + 1"
+      [attr.aria-expanded]="abierto() === posicion + 1"
+      [attr.aria-label]="'dia.abrir' | traducir"
+      (click)="alternar(posicion + 1)"
+      (keydown.enter)="alternar(posicion + 1)"
+      (keydown.space)="alternar(posicion + 1); $event.preventDefault()"
+    >
+      <ion-icon class="flecha" name="chevron-up"></ion-icon>
       <div>
         <strong>{{ dia.fecha | fecha: 'dia' }}</strong>
         <small><ion-icon name="rainy-outline"></ion-icon> {{ dia.probLluvia }}%</small>
@@ -13,6 +24,20 @@
       </div>
       <app-weather-icon [codigo]="dia.icono" tamano="m"></app-weather-icon>
     </article>
+  }
+
+  @if (diaAbierto(); as dia) {
+    <section class="panel-dia">
+      <header>
+        <strong>{{ dia.fecha | fecha: 'dia' }}</strong>
+        <small class="descripcion">{{ dia.descripcion }}</small>
+        <span class="extra">
+          <small>{{ 'uv' | traducir }}</small>
+          <app-uv-badge [uv]="dia.uv"></app-uv-badge>
+        </span>
+      </header>
+      <app-hourly-forecast [tramos]="dia.tramos" [compacto]="true"></app-hourly-forecast>
+    </section>
   }
 </div>
 
