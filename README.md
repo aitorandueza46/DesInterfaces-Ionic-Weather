@@ -1,32 +1,37 @@
 # Weather is sweet
 
-App del tiempo hecha con Ionic y Angular. Tiene versión web y versión Android (esta con Capacitor).
-Los datos vienen de la API de [OpenWeather](https://openweathermap.org/api).
+App del tiempo hecha con Ionic y Angular, con versión web y versión Android (Capacitor).
+Los datos salen de la API de [OpenWeather](https://openweathermap.org/api) y cada tiempo se
+convierte en uno de los 30 climas de la app, cada uno con su Pokémon.
 
 ## Funcionalidades
 
-- Buscar el tiempo por nombre de ciudad con la Geocoding API (ciudad -> coordenadas). Si OpenWeather devuelve varias ciudades con el mismo nombre, se muestran en una lista para elegir.
+- Buscar el tiempo por nombre de ciudad con la Geocoding API (ciudad -> coordenadas). Si hay varias ciudades con el mismo nombre, salen en una lista para elegir una.
 - Tiempo de mi ubicación actual con Capacitor Geolocation; funciona en el navegador y en Android.
-- Hoy: tiempo actual y predicción hora a hora.
-- Próximos 4 días (5 contando hoy): la predicción va cada 3 horas y cada día es un acordeón que se abre para ver sus tramos.
-- Datos de cada momento: temperatura, sensación, viento (velocidad, dirección y ráfagas), probabilidad y cantidad de lluvia, humedad, icono del cielo (sol, nubes, lluvia, nieve, tormenta...) e índice UV con consejo de crema solar.
-- Dos idiomas, español e inglés, y se recuerda cuál se eligió. Lo hicimos como extra.
-- Mapa del tiempo con capas (nubes, lluvia, temperatura, viento y presión) sobre Leaflet. También fue un extra.
+- Hoy: tiempo actual y las próximas horas.
+- Próximos 4 días (5 con hoy): la predicción va cada 3 horas. En el móvil cada día es un acordeón; en el ordenador, al pinchar un día se abren sus tramos.
+- Datos de cada momento: temperatura, sensación, máxima y mínima, viento (velocidad, dirección y ráfagas), probabilidad y cantidad de lluvia, humedad, icono del cielo e índice UV con consejo de crema.
+- Desplegables con más datos: presión, visibilidad, nubosidad, amanecer y atardecer, y calidad del aire (el índice y seis contaminantes).
+- Lugares guardados y ajustes (idioma, aspecto del Pokémon, animaciones, arrancar con mi ubicación).
+- Español e inglés, recordando la elección. Es un extra.
+- Mapa del tiempo con capas de nubes, lluvia, temperatura, viento y presión sobre Leaflet. También es un extra.
 
 ## Cómo se ejecuta
 
-Requisitos: Node 20 o superior. Para Android, Android Studio (con el SDK) y Java 21.
+Requisitos: Node 22 o superior. Para Android, Android Studio (con el SDK) y Java 21.
 
 ```bash
 npm install
 ```
 
-1. Sacar una API key gratis en <https://home.openweathermap.org/api_keys>.
+1. Sacar una API key gratis en <https://home.openweathermap.org/api_keys> (tarda un poco en activarse).
 2. Pegarla en `src/environments/environment.ts` (y en `environment.prod.ts`):
 
    ```ts
    apiKey: 'TU_API_KEY',
    ```
+
+   Ojo: la clave no se sube al repositorio; en lo que se commitea tiene que quedar el texto de ejemplo.
 
 3. Arrancar la versión web:
 
@@ -34,9 +39,9 @@ npm install
    ionic serve        # o: npm start
    ```
 
-La API One Call 3.0 hay que contratarla aparte (tiene 1.000 llamadas gratis al día, pero pide tarjeta):
-<https://openweathermap.org/api/one-call-3>. Si no está activa, la app tira de la predicción de
-5 días / 3 horas y avisa de que no hay índice UV.
+One Call 3.0 hay que contratarla aparte (da 1.000 llamadas gratis al día, pero pide tarjeta):
+<https://openweathermap.org/api/one-call-3>. La app no la necesita: si no está activa sigue
+funcionando con las APIs gratuitas y no lo vuelve a intentar mientras esté abierta.
 
 ### Android
 
@@ -48,73 +53,93 @@ npx cap open android      # abre Android Studio y desde ahí se lanza
 
 El APK también se puede generar por consola: `cd android && ./gradlew assembleDebug`.
 
-### Tests
+### Tests y calidad
 
 ```bash
-npm test
+npm test               # pruebas unitarias (utilidades) y e2e
+npm run lint           # ESLint + Prettier
 ```
 
 ## APIs de OpenWeather usadas
 
+Todo se pide con el `HttpClient` de Angular desde un servicio y devuelve un `Observable`.
+
 | API | Para qué | Servicio |
 |---|---|---|
 | [Geocoding](https://openweathermap.org/api/geocoding-api) `/geo/1.0/direct` y `/reverse` | Ciudad -> coordenadas y coordenadas -> nombre | `GeocodingService` |
-| [One Call 3.0](https://openweathermap.org/api/one-call-3) `/data/3.0/onecall` | Tiempo actual, hora a hora de hoy, resumen diario e índice UV | `PrevisionService` |
-| [5 day / 3 hour forecast](https://openweathermap.org/api/forecast5) `/data/2.5/forecast` | Tramos de 3 horas de los días siguientes | `PrevisionService` |
-| [Weather maps](https://openweathermap.org/api/weathermaps) `tile.openweathermap.org` | Capas del mapa | `MapaPage` |
+| [5 day / 3 hour forecast](https://openweathermap.org/api/forecast5) `/data/2.5/forecast` | Tramos de 3 horas de hoy y de los días siguientes (la única obligatoria) | `PrevisionService` |
+| [Current weather](https://openweathermap.org/api/current) `/data/2.5/weather` | Tiempo de ahora, presión, visibilidad, nubes, amanecer y atardecer | `PrevisionService` |
+| [Air pollution](https://openweathermap.org/api/air-pollution) `/data/2.5/air_pollution` | Calidad del aire | `PrevisionService` |
+| [UV Index](https://openweathermap.org/api/uvi) `/data/2.5/uvi` y `/uvi/forecast` | Índice UV de hoy y de los días siguientes | `PrevisionService` |
+| [One Call 3.0](https://openweathermap.org/api/one-call-3) `/data/3.0/onecall` | Opcional: hora a hora y resumen diario (si hay suscripción) | `PrevisionService` |
+| [Weather maps](https://openweathermap.org/api/weathermaps) `tile.openweathermap.org` | Capas del mapa | `PanelMapaComponent` |
 
-One Call 3.0 solo da horas sueltas durante 48 h y no tiene tramos de 3 horas, así que lo mezclamos con
-la API de 5 días / 3 horas: hoy sale de One Call (cada hora) y el resto de días del forecast (cada 3 horas).
+`PrevisionService.obtener` lanza todas las peticiones a la vez con `forkJoin`. Las opcionales pasan por
+`opcional()`, que con `catchError` devuelve `null` si fallan, así que la app sigue sin ese dato en vez de romperse.
 
 ## Arquitectura: Atomic Design
 
 ```
 src/app/
 ├── components/
-│   ├── atoms/        weather-icon · temperature · uv-badge · metric · status-message
-│   ├── molecules/    search-form · location-button · language-selector · city-list
-│   │                 hourly-item · current-metrics
-│   ├── organisms/    app-header · current-weather · hourly-forecast · daily-forecast
+│   ├── atoms/        weather-icon · temperature · uv-badge · metric · status-message · pokemon · efectos-clima
+│   ├── molecules/    search-form · location-button · language-selector · city-list · hourly-item
+│   │                 current-metrics · detalles-tiempo · tarjeta-pokemon · cabecera-ventana
+│   │                 panel-lugares · panel-ajustes
+│   ├── organisms/    barra-tiempo · hero-tiempo · escena-clima · proximas-horas · hourly-forecast
+│   │                 daily-forecast · panel-mapa
 │   └── templates/    weather-template (estructura de la pantalla, sin datos)
-├── pages/            tabs · tiempo · mapa
-├── services/         geocoding · ubicacion · prevision · idioma
+├── pages/            tiempo (la única pantalla; lugares, ajustes y mapa son ventanas)
+├── services/         geocoding · ubicacion · prevision · idioma · ajustes · lugares
 ├── pipes/            traducir · fecha
+├── data/             los 30 climas
 ├── i18n/             textos en cada idioma
 ├── models/           interfaces de TypeScript
-└── utils/            funciones puras (conversiones, iconos, nivel UV)
+└── utils/            funciones puras (conversiones, iconos, nivel UV, qué clima toca)
 ```
+
+Cada componente tiene sus tres ficheros (`.ts`, `.html` y `.scss`).
 
 | Nivel | Qué es | Ejemplo |
 |---|---|---|
 | Átomo | Pieza mínima, sin lógica de negocio | `app-temperature`, `app-weather-icon` |
 | Molécula | Varios átomos con una función | `app-hourly-item` (hora + icono + temperatura + lluvia + viento) |
-| Organismo | Sección completa de la pantalla | `app-daily-forecast` |
-| Plantilla | Reparto de huecos de la pantalla | `app-weather-template` |
-| Página | Plantilla con datos reales | `TiempoPage`, `MapaPage` |
+| Organismo | Sección completa de la pantalla | `app-daily-forecast`, `app-hero-tiempo` |
+| Plantilla | Reparto de huecos de la pantalla (con `ng-content`) | `app-weather-template` |
+| Página | Plantilla con datos reales | `TiempoPage` |
+
+### Recursos de Angular que usamos
+
+Los componentes reciben datos con `input()` y avisan con `output()`; los de abajo no saben de dónde salen los datos, solo la página y los servicios. La plantilla coloca el paisaje y los datos con `ng-content`, y en el HTML usamos `@if` y `@for`.
+
+Los servicios piden datos con `HttpClient` y devuelven `Observable`, que consumimos con `subscribe({ next, error })`. La petición en curso se guarda en una `Subscription` y se cancela con `unsubscribe()` si se elige otra ciudad. El estado (ciudad, previsión, ajustes) está en signals y lo que se calcula a partir de él (el clima, los textos) en `computed`. El buscador es un Reactive Form con `FormGroup`, `FormControl` y `Validators`, y la página entra por routing con carga perezosa (`loadComponent`).
+
+La página carga la ciudad en `ngOnInit`, y el mapa crea Leaflet en `ngAfterViewInit` y lo destruye en `ngOnDestroy`. Hay pipes propios (`traducir` y `fecha`) y usamos `DecimalPipe` de Angular. Los estilos están en SCSS con variables (`_colores.scss`) y mixins (`_mixins.scss`) compartidos. Las respuestas de la API están tipadas con interfaces en `models/tiempo.model.ts`.
 
 ### Decisiones
 
-- Componentes standalone y signals (`signal`, `input()`, `output()`, `computed`) en vez de módulos.
-- Los componentes de abajo (átomos y moléculas) solo reciben datos con `input()` y avisan con `output()`; los servicios y el estado viven en las páginas.
-- `PrevisionService` guarda la ciudad y la previsión en signals para compartirlas entre la pestaña de tiempo y la del mapa (el mapa se centra en la ciudad elegida).
 - Las fechas se guardan ya en hora local de la ciudad (aplicando el desfase que da la API) y se enseñan con el `FechaPipe`.
-- Estilos en SCSS: variables (`_colores.scss`) y mixins (`_mixins.scss`) compartidos.
 - Los textos son propios (`IdiomaService` + `TraducirPipe`) en vez de una librería. Solo hay dos idiomas y así se lee mejor; para añadir uno se copia un bloque en `i18n/textos.ts`.
-- Iconos del tiempo con ionicons (se pintan sin internet y se les puede cambiar el color).
+- Iconos con ionicons (se pintan sin internet y se les puede cambiar el color).
+- El mapa es una ventana (`ion-modal`) sobre el tiempo, no otra pantalla.
+- Los lugares guardados, la última ciudad y los ajustes se quedan en el dispositivo (`localStorage`).
 
 ## Pokémon y climas
 
-Cada tiempo de OpenWeather se traduce a uno de los 30 climas de `src/app/data/climas.ts`. Cada clima tiene su Pokémon, su cielo, sus efectos animados y un sentimiento. La regla para elegir clima está en `src/app/utils/clima.util.ts` (mira el id de la condición, la temperatura, el viento y si es de noche) y tiene tests.
+Cada tiempo de OpenWeather se traduce a uno de los 30 climas (`src/app/data/climas.ts`). Cada clima tiene su Pokémon, su cielo, sus efectos animados y un sentimiento. La regla que elige el clima está en `src/app/utils/clima.util.ts` (mira el id de la condición, la temperatura, el viento y si es de noche) y tiene tests.
 
-- El botón de la ciudad abre el selector de lugares: buscar, usar mi ubicación o tirar de los guardados. La estrella guarda el sitio.
-- La rueda dentada abre los ajustes: idioma, aspecto del Pokémon (arte o pixel), animaciones y arrancar con mi ubicación.
-- En móvil se ve el paisaje arriba y la hoja de datos abajo. En ordenador hay un solo fondo con la hora y la temperatura en grande, las horas de hoy a la derecha y los 4 días siguientes con su máxima y mínima abajo.
+- En móvil el paisaje va arriba y la hoja de datos debajo.
+- En ordenador hay un solo fondo con la hora y la temperatura en grande, las próximas horas a la derecha y los días siguientes abajo. En pantallas grandes todo escala con la pantalla.
 - Los dibujos salen de [PokeAPI/sprites](https://github.com/PokeAPI/sprites), así que hace falta internet para verlos. Los Pokémon son de Nintendo; esto es solo un uso educativo.
-- En `docs/diseno/app/` hay capturas de la app.
 
 ## Diseño
 
-El diseño previo está en `docs/diseno/`: las pruebas de estilo están en `opciones/` (`galeria.html` las junta) y la propuesta final en `propuesta/`.
+El diseño previo está en [`docs/diseno/`](docs/diseno):
+
+- `opciones/`: las 4 pruebas de estilo que probamos (`galeria.html` las junta).
+- `decisiones.md`: notas de por qué elegimos esa dirección.
+- `propuesta/`: la propuesta elegida, en móvil y ordenador.
+- `app/`: capturas de la aplicación terminada.
 
 ## Commits
 
@@ -124,6 +149,7 @@ Formato [Conventional Commits](https://www.conventionalcommits.org/): `tipo: des
 |---|---|
 | `feat` | Funcionalidad nueva |
 | `fix` | Arreglo de un fallo |
+| `refactor` | Cambio de código que no cambia lo que se ve |
 | `test` | Pruebas |
 | `docs` | Documentación |
 | `chore` | Configuración y dependencias |
