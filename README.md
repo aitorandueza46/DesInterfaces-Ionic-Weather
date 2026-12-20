@@ -149,6 +149,7 @@ El diseño previo está en [`docs/diseno/`](docs/diseno):
 - `opciones/`: los 9 estilos que se probaron (`galeria.html` los junta).
 - `propuesta/`: la propuesta elegida, en móvil y ordenador.
 - `app/`: capturas de la aplicación terminada.
+- [Figma](https://www.figma.com/design/n3vK8aV8jjGvmMPEPcfHMS): variables de color, tipografía, los 30 climas, componentes por Atomic Design y las pantallas de móvil y escritorio.
 
 ## Commits
 
