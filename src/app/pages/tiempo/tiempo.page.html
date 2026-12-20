@@ -68,9 +68,7 @@
       <app-status-message tipo="error" [texto]="textoError(previsiones.error())"></app-status-message>
       } @if (buscando() || previsiones.cargando()) {
       <app-status-message tipo="cargando" [texto]="'cargando' | traducir"></app-status-message>
-      } @if (previsiones.prevision(); as prevision) { @if (prevision.sinOneCall) {
-      <app-status-message tipo="info" [texto]="'aviso.sinonecall' | traducir"></app-status-message>
-      }
+      } @if (previsiones.prevision(); as prevision) {
       <div class="tarjeta-pokemon">
         <img [src]="dibujo()" [alt]="clima().pokemon.nombre" />
         <div>

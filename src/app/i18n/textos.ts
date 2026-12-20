@@ -64,8 +64,6 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'prevision.resto': 'Cada 3 horas',
     'dia.hoy': 'Hoy',
     'dia.sin.datos': 'Sin más datos por hoy',
-    'aviso.sinonecall':
-      'One Call 3.0 no responde (¿falta activar la suscripción?). Se muestran los datos básicos, sin índice UV.',
     'error.ciudad': 'No he encontrado esa ciudad',
     'error.clave': 'La API key de OpenWeather no es válida o aún no está activa',
     'error.red': 'No hay conexión con OpenWeather',
@@ -144,8 +142,6 @@ export const TEXTOS: Record<Idioma, Record<string, string>> = {
     'prevision.resto': 'Every 3 hours',
     'dia.hoy': 'Today',
     'dia.sin.datos': 'No more data for today',
-    'aviso.sinonecall':
-      'One Call 3.0 is not responding (is the subscription active?). Showing basic data, without UV index.',
     'error.ciudad': 'I could not find that city',
     'error.clave': 'The OpenWeather API key is not valid or not active yet',
     'error.red': 'Cannot connect to OpenWeather',
