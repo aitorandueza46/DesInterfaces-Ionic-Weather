@@ -1,5 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Geolocation } from '@capacitor/geolocation';
+import type { Observable } from 'rxjs';
+import { from, switchMap } from 'rxjs';
 
 import type { Ciudad } from '../models/tiempo.model';
 
@@ -12,11 +14,13 @@ import { GeocodingService } from './geocoding.service';
 export class UbicacionService {
   private geocoding = inject(GeocodingService);
 
-  async obtener(): Promise<Ciudad> {
-    const posicion = await Geolocation.getCurrentPosition({
+  obtener(): Observable<Ciudad> {
+    const posicion = Geolocation.getCurrentPosition({
       enableHighAccuracy: false,
       timeout: 15000,
     });
-    return this.geocoding.nombreDe(posicion.coords.latitude, posicion.coords.longitude);
+    return from(posicion).pipe(
+      switchMap((datos) => this.geocoding.nombreDe(datos.coords.latitude, datos.coords.longitude)),
+    );
   }
 }
