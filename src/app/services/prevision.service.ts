@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
-import type { Observable } from 'rxjs';
-import { firstValueFrom } from 'rxjs';
+import type { Observable, Subscription } from 'rxjs';
+import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 import type {
@@ -25,6 +25,8 @@ import { IdiomaService } from './idioma.service';
 
 const DIAS_PREVISION = 5;
 
+type Parametros = Record<string, string | number>;
+
 // Indice UV de la API gratuita: el de ahora y uno por dia
 interface DatosUv {
   actual: number | undefined;
@@ -43,6 +45,9 @@ interface Extras {
   providedIn: 'root',
 })
 export class PrevisionService {
+  // Peticion en curso (para poder descartarla si se elige otra ciudad)
+  private peticion?: Subscription;
+
   private http = inject(HttpClient);
   private idiomas = inject(IdiomaService);
 
@@ -53,18 +58,23 @@ export class PrevisionService {
   error = signal('');
 
   // Carga el tiempo de una ciudad y deja el resultado en las signals
-  async cargar(ciudad: Ciudad): Promise<void> {
+  cargar(ciudad: Ciudad): void {
+    // Si hay una peticion anterior sin terminar, se descarta
+    this.peticion?.unsubscribe();
     this.cargando.set(true);
     this.error.set('');
     this.ciudad.set(ciudad);
-    try {
-      this.prevision.set(await this.obtener(ciudad));
-    } catch (error) {
-      this.prevision.set(null);
-      this.error.set(this.claveDeError(error));
-    } finally {
-      this.cargando.set(false);
-    }
+    this.peticion = this.obtener(ciudad).subscribe({
+      next: (prevision) => {
+        this.prevision.set(prevision);
+        this.cargando.set(false);
+      },
+      error: (error) => {
+        this.prevision.set(null);
+        this.error.set(this.claveDeError(error));
+        this.cargando.set(false);
+      },
+    });
   }
 
   // Clave de traduccion del mensaje de error
@@ -82,7 +92,7 @@ export class PrevisionService {
   // Si One Call 3.0 falla (sin suscripcion), no se vuelve a pedir mientras la app siga abierta
   private oneCallDisponible = true;
 
-  private async obtener(ciudad: Ciudad): Promise<Prevision> {
+  private obtener(ciudad: Ciudad): Observable<Prevision> {
     const params = {
       lat: ciudad.lat,
       lon: ciudad.lon,
@@ -90,52 +100,54 @@ export class PrevisionService {
       lang: this.idiomas.idioma(),
       appid: environment.apiKey,
     };
-    const sinIdioma = { lat: ciudad.lat, lon: ciudad.lon, appid: environment.apiKey };
+    const sinIdioma: Parametros = { lat: ciudad.lat, lon: ciudad.lon, appid: environment.apiKey };
     const base = environment.apiUrl + '/data/2.5/';
 
     // Forecast 5 dias / 3 horas (gratis): es la unica obligatoria
-    const forecastPeticion = firstValueFrom(this.http.get<RespForecast>(base + 'forecast', { params }));
+    const forecast$ = this.http.get<RespForecast>(base + 'forecast', { params });
     // El resto suma datos: si alguna falla, la app sigue sin ella
-    const actualPeticion = this.opcional(this.http.get<RespActual>(base + 'weather', { params }));
-    const airePeticion = this.opcional(this.http.get<RespAire>(base + 'air_pollution', { params: sinIdioma }));
-    let oneCallPeticion: Promise<RespOneCall | null> = Promise.resolve(null);
+    const actual$ = this.opcional(this.http.get<RespActual>(base + 'weather', { params }));
+    const aire$ = this.opcional(this.http.get<RespAire>(base + 'air_pollution', { params: sinIdioma }));
+    let oneCall$: Observable<RespOneCall | null> = of(null);
     if (this.oneCallDisponible) {
-      oneCallPeticion = this.opcional(
+      oneCall$ = this.opcional(
         this.http.get<RespOneCall>(environment.apiUrl + '/data/3.0/onecall', {
           params: { ...params, exclude: 'minutely,alerts' },
         }),
       );
     }
 
-    const [forecast, actual, aire, oneCall] = await Promise.all([
-      forecastPeticion,
-      actualPeticion,
-      airePeticion,
-      oneCallPeticion,
-    ]);
+    // Todas a la vez; cuando llegan se junta el resultado
+    return forkJoin({ forecast: forecast$, actual: actual$, aire: aire$, oneCall: oneCall$ }).pipe(
+      switchMap((resp) =>
+        this.pedirUv(resp.oneCall, sinIdioma, base).pipe(
+          map((uv) =>
+            this.montar(ciudad, resp.forecast, { oneCall: resp.oneCall, actual: resp.actual, aire: resp.aire, uv }),
+          ),
+        ),
+      ),
+    );
+  }
 
-    // Sin One Call, el indice UV sale de la API gratuita (hoy y los dias siguientes)
-    const uv: DatosUv = { actual: undefined, dias: [] };
-    if (!oneCall) {
-      this.oneCallDisponible = false;
-      const [uvActual, uvDias] = await Promise.all([
-        this.opcional(this.http.get<RespUv>(base + 'uvi', { params: sinIdioma })),
-        this.opcional(this.http.get<RespUv[]>(base + 'uvi/forecast', { params: { ...sinIdioma, cnt: 5 } })),
-      ]);
-      uv.actual = uvActual?.value;
-      uv.dias = uvDias ?? [];
+  // Sin One Call, el indice UV sale de la API gratuita (hoy y los dias siguientes)
+  private pedirUv(oneCall: RespOneCall | null, sinIdioma: Parametros, base: string): Observable<DatosUv> {
+    if (oneCall) {
+      return of({ actual: undefined, dias: [] });
     }
-
-    return this.montar(ciudad, forecast, { oneCall, actual, aire, uv });
+    this.oneCallDisponible = false;
+    return forkJoin({
+      actual: this.opcional(this.http.get<RespUv>(base + 'uvi', { params: sinIdioma })),
+      dias: this.opcional(
+        this.http.get<RespUv[]>(base + 'uvi/forecast', {
+          params: { ...sinIdioma, cnt: 5 },
+        }),
+      ),
+    }).pipe(map((uv) => ({ actual: uv.actual?.value, dias: uv.dias ?? [] })));
   }
 
   // Una peticion que, si falla, devuelve null en vez de un error
-  private async opcional<T>(peticion: Observable<T>): Promise<T | null> {
-    try {
-      return await firstValueFrom(peticion);
-    } catch {
-      return null;
-    }
+  private opcional<T>(peticion: Observable<T>): Observable<T | null> {
+    return peticion.pipe(catchError(() => of(null)));
   }
 
   // Junta todas las respuestas en nuestro modelo

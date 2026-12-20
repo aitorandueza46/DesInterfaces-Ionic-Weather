@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import type { Observable } from 'rxjs';
+import { map } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 import type { Ciudad, RespGeo } from '../models/tiempo.model';
@@ -13,26 +14,28 @@ export class GeocodingService {
   private http = inject(HttpClient);
 
   // "Pamplona" -> hasta 5 ciudades con sus coordenadas
-  async buscar(texto: string): Promise<Ciudad[]> {
-    const respuesta = await firstValueFrom(
-      this.http.get<RespGeo[]>(environment.apiUrl + '/geo/1.0/direct', {
+  buscar(texto: string): Observable<Ciudad[]> {
+    return this.http
+      .get<RespGeo[]>(environment.apiUrl + '/geo/1.0/direct', {
         params: { q: texto, limit: 5, appid: environment.apiKey },
-      }),
-    );
-    return respuesta.map((lugar) => this.aCiudad(lugar));
+      })
+      .pipe(map((lugares) => lugares.map((lugar) => this.aCiudad(lugar))));
   }
 
   // Coordenadas -> nombre del sitio (para "mi ubicacion")
-  async nombreDe(lat: number, lon: number): Promise<Ciudad> {
-    const respuesta = await firstValueFrom(
-      this.http.get<RespGeo[]>(environment.apiUrl + '/geo/1.0/reverse', {
+  nombreDe(lat: number, lon: number): Observable<Ciudad> {
+    return this.http
+      .get<RespGeo[]>(environment.apiUrl + '/geo/1.0/reverse', {
         params: { lat, lon, limit: 1, appid: environment.apiKey },
-      }),
-    );
-    if (respuesta.length === 0) {
+      })
+      .pipe(map((lugares) => this.ciudadDeCoordenadas(lugares, lat, lon)));
+  }
+
+  private ciudadDeCoordenadas(lugares: RespGeo[], lat: number, lon: number): Ciudad {
+    if (lugares.length === 0) {
       return { nombre: lat.toFixed(2) + ', ' + lon.toFixed(2), pais: '', lat, lon };
     }
-    const ciudad = this.aCiudad(respuesta[0]);
+    const ciudad = this.aCiudad(lugares[0]);
     // Se conservan las coordenadas exactas del usuario
     ciudad.lat = lat;
     ciudad.lon = lon;
