@@ -1,0 +1,8 @@
+<div #mapa class="mapa"></div>
+<div class="capas">
+  @for (capa of capas; track capa.id) {
+    <button type="button" [class.activa]="capa.id === capaActiva" (click)="cambiarCapa(capa.id)">
+      {{ capa.clave | traducir }}
+    </button>
+  }
+</div>

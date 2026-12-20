@@ -1,0 +1,10 @@
+<div class="fila" [class.columna]="lista()">
+  @for (tramo of tramos(); track tramo.fecha.getTime(); let posicion = $index) {
+    <app-hourly-item
+      [tiempo]="tramo"
+      [lista]="lista()"
+      [cambioDia]="cambiaDia(posicion)"
+      [compacto]="compacto()"
+    ></app-hourly-item>
+  }
+</div>
