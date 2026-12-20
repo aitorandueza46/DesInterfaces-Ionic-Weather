@@ -25,9 +25,11 @@ import { UvBadgeComponent } from '../../atoms/uv-badge/uv-badge.component';
 
     <app-metric icono="water-outline" [etiqueta]="'humedad' | traducir">{{ tiempo().humedad }}%</app-metric>
 
-    <app-metric icono="sunny-outline" [etiqueta]="'uv' | traducir">
-      <app-uv-badge [uv]="tiempo().uv"></app-uv-badge>
-    </app-metric>
+    @if (tiempo().uv !== undefined) {
+      <app-metric icono="sunny-outline" [etiqueta]="'uv' | traducir">
+        <app-uv-badge [uv]="tiempo().uv"></app-uv-badge>
+      </app-metric>
+    }
 
     @if (consejo()) {
       <p class="consejo">{{ consejo() | traducir }}</p>
