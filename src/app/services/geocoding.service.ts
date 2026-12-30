@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
+import { Geolocation } from '@capacitor/geolocation';
 import type { Observable } from 'rxjs';
-import { map } from 'rxjs';
+import { from, map, switchMap } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 import type { Ciudad, RespGeo } from '../models/tiempo.model';
@@ -22,8 +23,14 @@ export class GeocodingService {
       .pipe(map((lugares) => lugares.map((lugar) => this.aCiudad(lugar))));
   }
 
-  // Coordenadas -> nombre del sitio (para "mi ubicacion")
-  nombreDe(lat: number, lon: number): Observable<Ciudad> {
+  // Donde esta el dispositivo (navegador o Android con Capacitor) y como se llama ese sitio
+  miUbicacion(): Observable<Ciudad> {
+    const posicion = Geolocation.getCurrentPosition({ enableHighAccuracy: false, timeout: 15000 });
+    return from(posicion).pipe(switchMap((datos) => this.nombreDe(datos.coords.latitude, datos.coords.longitude)));
+  }
+
+  // Coordenadas -> nombre del sitio
+  private nombreDe(lat: number, lon: number): Observable<Ciudad> {
     return this.http
       .get<RespGeo[]>(environment.apiUrl + '/geo/1.0/reverse', {
         params: { lat, lon, limit: 1, appid: environment.apiKey },

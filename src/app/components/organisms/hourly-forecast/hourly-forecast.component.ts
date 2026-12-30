@@ -1,7 +1,6 @@
 import { Component, input } from '@angular/core';
 
 import type { Tiempo } from '../../../models/tiempo.model';
-import { claveDia } from '../../../utils/tiempo.util';
 import { HourlyItemComponent } from '../../molecules/hourly-item/hourly-item.component';
 
 @Component({
@@ -21,6 +20,6 @@ export class HourlyForecastComponent {
       return false;
     }
     const lista = this.tramos();
-    return claveDia(lista[posicion].fecha) !== claveDia(lista[posicion - 1].fecha);
+    return lista[posicion].fecha.getUTCDate() !== lista[posicion - 1].fecha.getUTCDate();
   }
 }

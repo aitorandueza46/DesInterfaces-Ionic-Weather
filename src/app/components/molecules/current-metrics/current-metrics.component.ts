@@ -3,9 +3,10 @@ import { Component, computed, input } from '@angular/core';
 
 import type { Tiempo } from '../../../models/tiempo.model';
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
-import { claveDireccion, nivelUv } from '../../../utils/tiempo.util';
 import { MetricComponent } from '../../atoms/metric/metric.component';
-import { UvBadgeComponent } from '../../atoms/uv-badge/uv-badge.component';
+import { UvBadgeComponent, nivelUv } from '../../atoms/uv-badge/uv-badge.component';
+
+const PUNTOS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 
 @Component({
   selector: 'app-current-metrics',
@@ -16,7 +17,7 @@ import { UvBadgeComponent } from '../../atoms/uv-badge/uv-badge.component';
 export class CurrentMetricsComponent {
   tiempo = input.required<Tiempo>();
 
-  direccion = computed(() => claveDireccion(this.tiempo().vientoGrados));
+  direccion = computed(() => 'dir.' + PUNTOS[Math.round(this.tiempo().vientoGrados / 45) % 8]);
 
   // La flecha apunta hacia donde va el viento (el dato es de donde viene; el icono mira a 45 grados)
   giroViento = computed(() => this.tiempo().vientoGrados + 135);

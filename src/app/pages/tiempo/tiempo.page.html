@@ -12,9 +12,9 @@
       [lugar]="nombreLugar()"
       [hayCiudad]="!!ciudadActual()"
       [iconoEstrella]="iconoEstrella()"
-      (abrirLugares)="lugaresAbierto.set(true)"
+      (abrirLugares)="irA('buscar')"
       (guardar)="guardarLugar()"
-      (abrirMapa)="mapaAbierto.set(true)"
+      (abrirMapa)="irA('mapa')"
       (abrirAjustes)="ajustesAbierto.set(true)"
     ></app-barra-tiempo>
 
@@ -28,20 +28,21 @@
 
   <!-- Datos: hoja inferior en el movil, cristal sobre el paisaje en el ordenador -->
   <section datos class="hoja">
-    @if (errorBusqueda()) {
-    <app-status-message tipo="error" [texto]="textoError(errorBusqueda())"></app-status-message>
+    @if (previsiones.errorBusqueda()) {
+    <app-status-message tipo="error" [texto]="textoError(previsiones.errorBusqueda())"></app-status-message>
     } @if (previsiones.error()) {
     <app-status-message tipo="error" [texto]="textoError(previsiones.error())"></app-status-message>
-    } @if (buscando() || previsiones.cargando()) {
+    } @if (previsiones.buscando() || previsiones.cargando()) {
     <app-status-message tipo="cargando" [texto]="'cargando' | traducir"></app-status-message>
     } @if (previsiones.prevision(); as prevision) {
-    <app-tarjeta-pokemon
-      class="tarjeta-pokemon"
-      [nombre]="clima().pokemon.nombre"
-      [dibujo]="dibujo()"
-      [tipos]="tipos()"
-      [frase]="texto()[2]"
-    ></app-tarjeta-pokemon>
+    <div class="tarjeta-pokemon">
+      <img [src]="dibujo()" [alt]="clima().pokemon.nombre" />
+      <div>
+        <strong>{{ clima().pokemon.nombre }}</strong>
+        <small>{{ tipos() }}</small>
+        <small>{{ texto()[2] }}</small>
+      </div>
+    </div>
 
     <app-current-metrics class="metricas" [tiempo]="prevision.actual"></app-current-metrics>
     <app-detalles-tiempo
@@ -52,32 +53,16 @@
       [aire]="prevision.aire"
     ></app-detalles-tiempo>
 
-    <app-proximas-horas class="horas" [tramos]="prevision.proximas"></app-proximas-horas>
+    <div class="horas">
+      <h3>{{ 'prevision.proximas' | traducir }}</h3>
+      <app-hourly-forecast class="solo-movil" [tramos]="prevision.proximas"></app-hourly-forecast>
+      <app-hourly-forecast class="solo-pc" [lista]="true" [tramos]="prevision.proximas"></app-hourly-forecast>
+    </div>
 
     <app-daily-forecast class="dias" [dias]="prevision.dias"></app-daily-forecast>
-    } @else { @if (!buscando() && !previsiones.cargando() && !previsiones.error() && !errorBusqueda()) {
-    <app-status-message tipo="info" [texto]="'inicio.mensaje' | traducir"></app-status-message>
-    } }
+    }
   </section>
 </app-weather-template>
-
-<ion-modal [isOpen]="lugaresAbierto()" (didDismiss)="lugaresAbierto.set(false)" class="panel">
-  <ng-template>
-    <app-cabecera-ventana titulo="lugares.titulo" (cerrar)="lugaresAbierto.set(false)"></app-cabecera-ventana>
-    <ion-content>
-      <app-panel-lugares
-        [guardados]="lugares.guardados()"
-        [candidatas]="candidatas()"
-        [error]="errorBusqueda()"
-        [ocupado]="buscando() || previsiones.cargando()"
-        (buscar)="buscar($event)"
-        (ubicacion)="usarMiUbicacion()"
-        (elegida)="elegir($event)"
-        (quitar)="lugares.alternar($event)"
-      ></app-panel-lugares>
-    </ion-content>
-  </ng-template>
-</ion-modal>
 
 <ion-modal [isOpen]="ajustesAbierto()" (didDismiss)="ajustesAbierto.set(false)" class="panel">
   <ng-template>
@@ -88,11 +73,5 @@
   </ng-template>
 </ion-modal>
 
-<ion-modal [isOpen]="mapaAbierto()" (didDismiss)="mapaAbierto.set(false)" class="panel panel-mapa">
-  <ng-template>
-    <app-cabecera-ventana titulo="mapa.titulo" (cerrar)="mapaAbierto.set(false)"></app-cabecera-ventana>
-    <ion-content [scrollY]="false">
-      <app-panel-mapa [ciudad]="ciudadActual()"></app-panel-mapa>
-    </ion-content>
-  </ng-template>
-</ion-modal>
+<!-- Aqui se abren las rutas hijas: /tiempo/buscar y /tiempo/mapa -->
+<router-outlet></router-outlet>

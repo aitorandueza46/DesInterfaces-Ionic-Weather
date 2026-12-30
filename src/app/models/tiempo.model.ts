@@ -27,7 +27,6 @@ export interface Tiempo {
   presion?: number; // hPa
   visibilidadKm?: number;
   nubes?: number; // % de cielo cubierto
-  puntoRocio?: number;
 }
 
 export interface Dia {
@@ -59,8 +58,6 @@ export interface Prevision {
   amanecer?: Date;
   atardecer?: Date;
   aire?: Aire;
-  // true si One Call 3.0 no ha respondido (sin indice UV ni datos por hora)
-  sinOneCall: boolean;
 }
 
 // ---- Respuestas de la API (solo los campos que usamos) ----

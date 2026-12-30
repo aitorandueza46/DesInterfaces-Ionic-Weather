@@ -2,7 +2,22 @@ import { DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
-import { nivelUv } from '../../../utils/tiempo.util';
+
+export function nivelUv(uv: number): string {
+  if (uv < 3) {
+    return 'bajo';
+  }
+  if (uv < 6) {
+    return 'moderado';
+  }
+  if (uv < 8) {
+    return 'alto';
+  }
+  if (uv < 11) {
+    return 'muy-alto';
+  }
+  return 'extremo';
+}
 
 @Component({
   selector: 'app-uv-badge',

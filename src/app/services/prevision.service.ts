@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import type { Observable, Subscription } from 'rxjs';
-import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
+import { catchError, forkJoin, map, of, switchMap, tap } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 import type {
@@ -19,11 +19,27 @@ import type {
   RespUv,
   Tiempo,
 } from '../models/tiempo.model';
-import { claveDia, msAKmh, msAKmhOpcional } from '../utils/tiempo.util';
 
+import { AjustesService } from './ajustes.service';
+import { GeocodingService } from './geocoding.service';
 import { IdiomaService } from './idioma.service';
 
 const DIAS_PREVISION = 5;
+
+// La fecha guardada ya esta en hora local de la ciudad: el dia se lee en UTC
+function claveDia(fecha: Date): string {
+  return fecha.toISOString().slice(0, 10);
+}
+
+// La API da el viento en metros por segundo
+function msAKmh(metrosPorSegundo: number): number {
+  return metrosPorSegundo * 3.6;
+}
+
+// Igual, pero el dato puede no existir (rafagas)
+function msAKmhOpcional(metrosPorSegundo?: number): number | undefined {
+  return metrosPorSegundo === undefined ? undefined : msAKmh(metrosPorSegundo);
+}
 
 type Parametros = Record<string, string | number>;
 
@@ -50,12 +66,16 @@ export class PrevisionService {
 
   private http = inject(HttpClient);
   private idiomas = inject(IdiomaService);
+  private geocoding = inject(GeocodingService);
+  private ajustes = inject(AjustesService);
 
-  // Estado compartido entre pantallas (el mapa se centra en la ciudad elegida)
-  ciudad = signal<Ciudad | null>(null);
+  // Estado compartido entre las pantallas
   prevision = signal<Prevision | null>(null);
   cargando = signal(false);
   error = signal('');
+  // La busqueda de una ciudad (por nombre o por ubicacion) y su error
+  buscando = signal(false);
+  errorBusqueda = signal('');
 
   // Carga el tiempo de una ciudad y deja el resultado en las signals
   cargar(ciudad: Ciudad): void {
@@ -63,7 +83,7 @@ export class PrevisionService {
     this.peticion?.unsubscribe();
     this.cargando.set(true);
     this.error.set('');
-    this.ciudad.set(ciudad);
+    this.ajustes.recordarUltima(ciudad);
     this.peticion = this.obtener(ciudad).subscribe({
       next: (prevision) => {
         this.prevision.set(prevision);
@@ -75,6 +95,26 @@ export class PrevisionService {
         this.cargando.set(false);
       },
     });
+  }
+
+  // Carga el tiempo de donde esta el dispositivo
+  miUbicacion(): Observable<Ciudad> {
+    this.errorBusqueda.set('');
+    this.buscando.set(true);
+    return this.geocoding.miUbicacion().pipe(
+      tap({
+        next: (ciudad) => {
+          this.buscando.set(false);
+          this.cargar(ciudad);
+        },
+        error: (error) => {
+          this.buscando.set(false);
+          // Si la clave no vale, se dice eso y no que falla la ubicacion
+          const estado = (error as { status?: number }).status;
+          this.errorBusqueda.set(estado === 401 ? 'error.clave' : 'error.ubicacion');
+        },
+      }),
+    );
   }
 
   // Clave de traduccion del mensaje de error
@@ -236,7 +276,6 @@ export class PrevisionService {
       amanecer: this.hora(respActual?.sys.sunrise ?? forecast.city.sunrise, desfase),
       atardecer: this.hora(respActual?.sys.sunset ?? forecast.city.sunset, desfase),
       aire: this.deAire(aire),
-      sinOneCall: oneCall === null,
     };
   }
 

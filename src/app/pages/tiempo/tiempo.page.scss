@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 // Esta pagina solo coloca los componentes: donde va cada uno en el movil y en el ordenador
 
 :host {
@@ -53,6 +55,36 @@
   margin-top: 12px;
 }
 
+.tarjeta-pokemon {
+  @include fila(10px);
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(128, 128, 128, 0.14);
+
+  img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  small {
+    opacity: 0.7;
+  }
+}
+
+.horas h3 {
+  margin: 4px 2px;
+}
+
+.solo-pc {
+  display: none;
+}
+
 // ---------- ordenador: todo sobre un solo fondo ----------
 @media (min-width: 1000px) {
   .escena {
@@ -88,8 +120,13 @@
     display: contents;
   }
 
-  .tarjeta-pokemon {
+  .tarjeta-pokemon,
+  .solo-movil {
     display: none;
+  }
+
+  .solo-pc {
+    display: block;
   }
 
   .metricas {

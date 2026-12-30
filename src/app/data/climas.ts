@@ -1,4 +1,43 @@
-import type { Clima, PokemonClima, TextosClima, TipoPokemon } from '../models/clima.model';
+// Un "clima" es el ambiente que se ve en pantalla: cielo, efectos y su Pokemon.
+// No es lo mismo que el tiempo de OpenWeather: hay 30 climas y cada tiempo se convierte en uno.
+
+export type TipoPokemon =
+  | 'fire'
+  | 'flying'
+  | 'normal'
+  | 'ghost'
+  | 'water'
+  | 'fairy'
+  | 'psychic'
+  | 'ice'
+  | 'electric'
+  | 'dragon'
+  | 'ground'
+  | 'grass'
+  | 'rock'
+  | 'dark';
+
+export interface PokemonClima {
+  id: number; // numero de la Pokedex
+  nombre: string;
+  tipos: TipoPokemon[];
+}
+
+// [nombre del clima, sentimiento, frase]
+export type TextosClima = [string, string, string];
+
+export interface Clima {
+  clave: string;
+  pokemon: PokemonClima;
+  // Efectos animados del fondo, separados por "|". Ejemplo: 'rain:70,18,1.4|clouds:3,.6,d'
+  efectos: string;
+  cielo: [string, string, string]; // degradado de arriba a abajo
+  colinas: [string, string];
+  acento: string;
+  fondoHoja: string; // fondo de la hoja de datos (movil)
+  textoHoja: string;
+  textos: { es: TextosClima; en: TextosClima };
+}
 
 // Los 30 climas de la app, cada uno con su Pokemon, su cielo, sus efectos y el sentimiento que transmite.
 // Formato de "efectos": nombre:parametros separados por coma, y varios separados por "|".
@@ -387,4 +426,111 @@ export const CLIMAS: Clima[] = [
 
 export function buscarClima(clave: string): Clima {
   return CLIMAS.find((c) => c.clave === clave) ?? CLIMAS[0];
+}
+
+// Direccion del dibujo oficial de un Pokemon (imagenes del repositorio de PokeAPI)
+export const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
+
+export function dibujoDe(id: number): string {
+  return SPRITES + 'other/official-artwork/' + id + '.png';
+}
+
+// Codigos de OpenWeather que tienen un clima propio
+const POR_CODIGO: Record<number, string> = {
+  212: 'tormenta-fuerte',
+  221: 'tormenta-fuerte',
+  502: 'lluvia-fuerte',
+  503: 'lluvia-fuerte',
+  504: 'lluvia-fuerte',
+  511: 'lluvia-helada',
+  522: 'lluvia-fuerte',
+  531: 'lluvia-fuerte',
+  600: 'nieve-ligera',
+  602: 'ventisca',
+  611: 'aguanieve',
+  612: 'aguanieve',
+  613: 'aguanieve',
+  614: 'aguanieve',
+  615: 'aguanieve',
+  616: 'aguanieve',
+  620: 'nieve-ligera',
+  622: 'ventisca',
+  711: 'humo',
+  731: 'calima',
+  741: 'niebla',
+  751: 'calima',
+  761: 'calima',
+  762: 'humo',
+  771: 'viento',
+  781: 'tornado',
+  801: 'pocas-nubes',
+  802: 'dispersas',
+  803: 'nublado',
+};
+
+export interface DatosClima {
+  condicion: number; // id de OpenWeather (800, 501...)
+  temp: number;
+  vientoKmh: number;
+  precipitacionMm: number;
+  esNoche: boolean;
+}
+
+// Cielo despejado: aqui mandan la temperatura y el viento
+function deDespejado(datos: DatosClima): string {
+  if (datos.esNoche) {
+    return 'noche';
+  }
+  if (datos.temp >= 43) {
+    return 'ola-de-calor';
+  }
+  if (datos.temp >= 38) {
+    return 'calor-extremo';
+  }
+  if (datos.temp >= 32) {
+    return 'calor';
+  }
+  if (datos.temp <= -10) {
+    return 'frio-extremo';
+  }
+  if (datos.temp <= 1) {
+    return 'helada';
+  }
+  if (datos.vientoKmh >= 45) {
+    return 'viento';
+  }
+  return 'despejado';
+}
+
+// Convierte el tiempo de OpenWeather en uno de los 30 climas
+export function elegirClima(datos: DatosClima): string {
+  const grupo = Math.floor(datos.condicion / 100);
+  const propio = POR_CODIGO[datos.condicion];
+
+  if (grupo === 2) {
+    const sinAgua = datos.precipitacionMm === 0 && (datos.condicion === 210 || datos.condicion === 211);
+    return propio ?? (sinAgua ? 'tormenta-seca' : 'tormenta');
+  }
+  if (grupo === 3 || grupo === 5) {
+    if (datos.esNoche) {
+      return 'noche-lluviosa';
+    }
+    return propio ?? (grupo === 3 ? 'llovizna' : 'lluvia');
+  }
+  if (grupo === 6) {
+    return propio ?? 'nieve';
+  }
+  if (grupo === 7) {
+    return propio ?? 'neblina';
+  }
+  if (datos.condicion === 800) {
+    return deDespejado(datos);
+  }
+  if (datos.esNoche) {
+    return datos.condicion > 801 ? 'noche-nublada' : 'noche';
+  }
+  if (datos.vientoKmh >= 45) {
+    return 'viento';
+  }
+  return propio ?? 'cubierto';
 }

@@ -1,13 +1,13 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
-import type { Clima } from '../../../models/clima.model';
+import { SPRITES, dibujoDe } from '../../../data/climas';
+import type { Clima } from '../../../data/climas';
 import type { AspectoPokemon } from '../../../services/ajustes.service';
 import { EfectosClimaComponent } from '../../atoms/efectos-clima/efectos-clima.component';
-import { PokemonComponent } from '../../atoms/pokemon/pokemon.component';
 
 @Component({
   selector: 'app-escena-clima',
-  imports: [EfectosClimaComponent, PokemonComponent],
+  imports: [EfectosClimaComponent],
   templateUrl: './escena-clima.component.html',
   styleUrl: './escena-clima.component.scss',
   host: {
@@ -20,4 +20,13 @@ export class EscenaClimaComponent {
   clima = input.required<Clima>();
   aspecto = input<AspectoPokemon>('arte');
   animaciones = input(true);
+
+  // "arte" = dibujo oficial; "pixel" = sprite animado de la 5a generacion (solo hasta el 649)
+  dibujo = computed(() => {
+    const id = this.clima().pokemon.id;
+    if (this.aspecto() === 'pixel' && id < 650) {
+      return SPRITES + 'versions/generation-v/black-white/animated/' + id + '.gif';
+    }
+    return dibujoDe(id);
+  });
 }

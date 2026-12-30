@@ -1,10 +1,14 @@
-import type { AfterViewInit, ElementRef, OnDestroy } from '@angular/core';
-import { Component, effect, input, viewChild } from '@angular/core';
+import type { ElementRef, OnDestroy } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { IonContent, IonModal } from '@ionic/angular';
 import * as L from 'leaflet';
 
-import { environment } from '../../../../environments/environment';
-import type { Ciudad } from '../../../models/tiempo.model';
-import { TraducirPipe } from '../../../pipes/traducir.pipe';
+import { environment } from '../../../environments/environment';
+import { CabeceraVentanaComponent } from '../../components/molecules/cabecera-ventana/cabecera-ventana.component';
+import type { Ciudad } from '../../models/tiempo.model';
+import { TraducirPipe } from '../../pipes/traducir.pipe';
+import { PrevisionService } from '../../services/prevision.service';
 
 // Capas del mapa de OpenWeather
 const CAPAS = [
@@ -15,16 +19,20 @@ const CAPAS = [
   { id: 'pressure_new', clave: 'mapa.capa.presion' },
 ];
 
+// El mapa del tiempo con capas. Se ve como una ventana sobre la pantalla del tiempo
 @Component({
-  selector: 'app-panel-mapa',
-  imports: [TraducirPipe],
-  templateUrl: './panel-mapa.component.html',
-  styleUrl: './panel-mapa.component.scss',
+  selector: 'app-mapa',
+  imports: [IonModal, IonContent, CabeceraVentanaComponent, TraducirPipe],
+  templateUrl: './mapa.page.html',
+  styleUrl: './mapa.page.scss',
 })
-export class PanelMapaComponent implements AfterViewInit, OnDestroy {
-  ciudad = input<Ciudad | null>(null);
+export class MapaPage implements OnDestroy {
+  abierto = signal(true);
 
-  private contenedor = viewChild.required<ElementRef<HTMLDivElement>>('mapa');
+  private previsiones = inject(PrevisionService);
+  private router = inject(Router);
+  private ciudad = computed(() => this.previsiones.prevision()?.ciudad ?? null);
+  private contenedor = viewChild<ElementRef<HTMLDivElement>>('mapa');
 
   capas = CAPAS;
   capaActiva = CAPAS[0].id;
@@ -34,6 +42,13 @@ export class PanelMapaComponent implements AfterViewInit, OnDestroy {
   private marca?: L.CircleMarker;
 
   constructor() {
+    // El hueco del mapa aparece cuando la ventana ya ha pintado su contenido
+    effect(() => {
+      const hueco = this.contenedor();
+      if (hueco && !this.mapa) {
+        this.crearMapa(hueco.nativeElement);
+      }
+    });
     // Si cambia la ciudad con el mapa abierto, se centra en ella
     effect(() => {
       const ciudad = this.ciudad();
@@ -43,15 +58,20 @@ export class PanelMapaComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  ngAfterViewInit(): void {
-    const ciudad = this.ciudad();
+  // Al cerrarse la ventana se vuelve a la pantalla del tiempo
+  volver(): void {
+    this.router.navigateByUrl('/tiempo');
+  }
+
+  private crearMapa(hueco: HTMLDivElement): void {
+    const ciudad = untracked(() => this.ciudad());
     let centro: L.LatLngExpression = [42.8, -1.64];
     let zoom = 5;
     if (ciudad) {
       centro = [ciudad.lat, ciudad.lon];
       zoom = 7;
     }
-    this.mapa = L.map(this.contenedor().nativeElement, { zoomControl: false }).setView(centro, zoom);
+    this.mapa = L.map(hueco, { zoomControl: false }).setView(centro, zoom);
     L.control.zoom({ position: 'topright' }).addTo(this.mapa);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '© OpenStreetMap',

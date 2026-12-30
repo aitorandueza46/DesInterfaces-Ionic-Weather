@@ -1,14 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import {
-  compassOutline,
-  navigateOutline,
-  rainyOutline,
-  speedometerOutline,
-  sunnyOutline,
-  waterOutline,
-} from 'ionicons/icons';
+import { navigateOutline, rainyOutline, sunnyOutline, waterOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-metric',
@@ -31,6 +24,6 @@ export class MetricComponent {
   });
 
   constructor() {
-    addIcons({ compassOutline, navigateOutline, rainyOutline, speedometerOutline, sunnyOutline, waterOutline });
+    addIcons({ navigateOutline, rainyOutline, sunnyOutline, waterOutline });
   }
 }

@@ -7,7 +7,6 @@ import { chevronDown, moonOutline, sunnyOutline } from 'ionicons/icons';
 import type { Aire, ClaveContaminante, Tiempo } from '../../../models/tiempo.model';
 import { FechaPipe } from '../../../pipes/fecha.pipe';
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
-import { nivelContaminante } from '../../../utils/tiempo.util';
 
 type Panel = 'detalles' | 'aire' | '';
 
@@ -19,6 +18,16 @@ const CONTAMINANTES: { clave: ClaveContaminante; nombre: string }[] = [
   { clave: 'so2', nombre: 'SO₂' },
   { clave: 'co', nombre: 'CO' },
 ];
+
+// Limites (microgramos por m3) donde cada contaminante pasa al nivel siguiente. Tabla de OpenWeather
+const LIMITES: Record<ClaveContaminante, number[]> = {
+  so2: [20, 80, 250, 350],
+  no2: [40, 70, 150, 200],
+  pm10: [20, 50, 100, 200],
+  pm25: [10, 25, 50, 75],
+  o3: [60, 100, 140, 180],
+  co: [4400, 9400, 12400, 15400],
+};
 
 @Component({
   selector: 'app-detalles-tiempo',
@@ -78,7 +87,8 @@ export class DetallesTiempoComponent {
     return CONTAMINANTES.map((c) => ({
       nombre: c.nombre,
       valor: aire.componentes[c.clave],
-      nivel: nivelContaminante(c.clave, aire.componentes[c.clave]),
+      // De 1 (bueno) a 5 (muy malo)
+      nivel: 1 + LIMITES[c.clave].filter((limite) => aire.componentes[c.clave] >= limite).length,
     }));
   });
 
