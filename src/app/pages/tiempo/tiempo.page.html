@@ -1,29 +1,11 @@
 <app-weather-template>
   <!-- Paisaje + barra superior + temperatura -->
   <section escena class="escena">
-    <app-escena-clima
-      [clima]="clima()"
-      [aspecto]="ajustes.aspecto()"
-      [animaciones]="ajustes.animaciones()"
-    ></app-escena-clima>
+    <app-escena-clima></app-escena-clima>
 
-    <app-barra-tiempo
-      class="barra"
-      [lugar]="nombreLugar()"
-      [hayCiudad]="!!ciudadActual()"
-      [iconoEstrella]="iconoEstrella()"
-      (abrirLugares)="irA('buscar')"
-      (guardar)="guardarLugar()"
-      (abrirMapa)="irA('mapa')"
-      (abrirAjustes)="ajustesAbierto.set(true)"
-    ></app-barra-tiempo>
+    <app-barra-tiempo class="barra"></app-barra-tiempo>
 
-    <app-hero-tiempo
-      class="hero"
-      [prevision]="previsiones.prevision()"
-      [animo]="texto()[1]"
-      [frase]="texto()[2]"
-    ></app-hero-tiempo>
+    <app-hero-tiempo class="hero"></app-hero-tiempo>
   </section>
 
   <!-- Datos: hoja inferior en el movil, cristal sobre el paisaje en el ordenador -->
@@ -40,18 +22,12 @@
       <div>
         <strong>{{ clima().pokemon.nombre }}</strong>
         <small>{{ tipos() }}</small>
-        <small>{{ texto()[2] }}</small>
+        <small>{{ previsiones.textos()[2] }}</small>
       </div>
     </div>
 
-    <app-current-metrics class="metricas" [tiempo]="prevision.actual"></app-current-metrics>
-    <app-detalles-tiempo
-      class="detalles"
-      [actual]="prevision.actual"
-      [amanecer]="prevision.amanecer"
-      [atardecer]="prevision.atardecer"
-      [aire]="prevision.aire"
-    ></app-detalles-tiempo>
+    <app-current-metrics class="metricas"></app-current-metrics>
+    <app-detalles-tiempo class="detalles"></app-detalles-tiempo>
 
     <div class="horas">
       <h3>{{ 'prevision.proximas' | traducir }}</h3>
@@ -59,14 +35,14 @@
       <app-hourly-forecast class="solo-pc" [lista]="true" [tramos]="prevision.proximas"></app-hourly-forecast>
     </div>
 
-    <app-daily-forecast class="dias" [dias]="prevision.dias"></app-daily-forecast>
+    <app-daily-forecast class="dias"></app-daily-forecast>
     }
   </section>
 </app-weather-template>
 
-<ion-modal [isOpen]="ajustesAbierto()" (didDismiss)="ajustesAbierto.set(false)" class="panel">
+<ion-modal [isOpen]="ajustes.ventanaAbierta()" (didDismiss)="ajustes.ventanaAbierta.set(false)" class="panel">
   <ng-template>
-    <app-cabecera-ventana titulo="ajustes.titulo" (cerrar)="ajustesAbierto.set(false)"></app-cabecera-ventana>
+    <app-cabecera-ventana titulo="ajustes.titulo" (cerrar)="ajustes.ventanaAbierta.set(false)"></app-cabecera-ventana>
     <ion-content>
       <app-panel-ajustes></app-panel-ajustes>
     </ion-content>

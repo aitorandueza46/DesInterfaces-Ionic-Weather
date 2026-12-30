@@ -1,5 +1,5 @@
 import type { ElementRef, OnDestroy } from '@angular/core';
-import { Component, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { Component, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonContent, IonModal } from '@ionic/angular';
 import * as L from 'leaflet';
@@ -31,7 +31,7 @@ export class MapaPage implements OnDestroy {
 
   private previsiones = inject(PrevisionService);
   private router = inject(Router);
-  private ciudad = computed(() => this.previsiones.prevision()?.ciudad ?? null);
+  private ciudad = this.previsiones.ciudad;
   private contenedor = viewChild<ElementRef<HTMLDivElement>>('mapa');
 
   capas = CAPAS;

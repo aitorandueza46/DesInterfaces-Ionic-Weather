@@ -1,8 +1,8 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 
-import type { Tiempo } from '../../../models/tiempo.model';
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
+import { PrevisionService } from '../../../services/prevision.service';
 import { MetricComponent } from '../../atoms/metric/metric.component';
 import { UvBadgeComponent, nivelUv } from '../../atoms/uv-badge/uv-badge.component';
 
@@ -15,7 +15,9 @@ const PUNTOS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   styleUrl: './current-metrics.component.scss',
 })
 export class CurrentMetricsComponent {
-  tiempo = input.required<Tiempo>();
+  private previsiones = inject(PrevisionService);
+  // La pagina solo pinta esta seccion cuando ya hay prevision
+  tiempo = computed(() => this.previsiones.prevision()!.actual);
 
   direccion = computed(() => 'dir.' + PUNTOS[Math.round(this.tiempo().vientoGrados / 45) % 8]);
 

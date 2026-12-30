@@ -1,8 +1,8 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 
 import { SPRITES, dibujoDe } from '../../../data/climas';
-import type { Clima } from '../../../data/climas';
-import type { AspectoPokemon } from '../../../services/ajustes.service';
+import { AjustesService } from '../../../services/ajustes.service';
+import { PrevisionService } from '../../../services/prevision.service';
 import { EfectosClimaComponent } from '../../atoms/efectos-clima/efectos-clima.component';
 
 @Component({
@@ -17,9 +17,10 @@ import { EfectosClimaComponent } from '../../atoms/efectos-clima/efectos-clima.c
   },
 })
 export class EscenaClimaComponent {
-  clima = input.required<Clima>();
-  aspecto = input<AspectoPokemon>('arte');
-  animaciones = input(true);
+  private ajustes = inject(AjustesService);
+  clima = inject(PrevisionService).clima;
+  aspecto = this.ajustes.aspecto;
+  animaciones = this.ajustes.animaciones;
 
   // "arte" = dibujo oficial; "pixel" = sprite animado de la 5a generacion (solo hasta el 649)
   dibujo = computed(() => {

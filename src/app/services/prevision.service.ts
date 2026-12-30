@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import type { Observable, Subscription } from 'rxjs';
 import { catchError, forkJoin, map, of, switchMap, tap } from 'rxjs';
 
 import { environment } from '../../environments/environment';
+import { buscarClima, elegirClima } from '../data/climas';
 import type {
   Aire,
   Ciudad,
@@ -76,6 +77,30 @@ export class PrevisionService {
   // La busqueda de una ciudad (por nombre o por ubicacion) y su error
   buscando = signal(false);
   errorBusqueda = signal('');
+
+  // Lo que se deduce de la prevision. Se recalcula solo al cambiar de ciudad
+  ciudad = computed(() => this.prevision()?.ciudad ?? null);
+
+  // El clima sale del tiempo actual; sin datos todavia se ve un dia despejado
+  clima = computed(() => {
+    const prevision = this.prevision();
+    if (!prevision) {
+      return buscarClima('despejado');
+    }
+    const actual = prevision.actual;
+    return buscarClima(
+      elegirClima({
+        condicion: actual.condicion,
+        temp: actual.temp,
+        vientoKmh: actual.vientoKmh,
+        precipitacionMm: actual.precipitacionMm,
+        esNoche: actual.icono.endsWith('n'),
+      }),
+    );
+  });
+
+  // Sentimiento y frases del clima, en el idioma actual
+  textos = computed(() => this.clima().textos[this.idiomas.idioma()]);
 
   // Carga el tiempo de una ciudad y deja el resultado en las signals
   cargar(ciudad: Ciudad): void {

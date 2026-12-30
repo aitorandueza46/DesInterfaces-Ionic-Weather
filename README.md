@@ -117,7 +117,7 @@ Cada componente tiene sus tres ficheros (`.ts`, `.html` y `.scss`).
 
 ### Recursos de Angular que usamos
 
-Los componentes reciben datos con `input()` y avisan con `output()`; los de abajo no saben de dónde salen los datos, solo las páginas y los servicios. La plantilla coloca el paisaje y los datos con `ng-content`, y en el HTML usamos `@if` y `@for`.
+Cada dato sale siempre de un servicio. Las secciones de la pantalla (paisaje, barra, temperatura grande, métricas, detalles y próximos días) leen con `inject()` lo que necesitan de `PrevisionService` y `AjustesService`. Las piezas que se repiten (temperatura, icono, una hora...) no pueden saber cuál de todas son, así que su sección se lo pasa con `input()`, y avisan con `output()`. La plantilla coloca el paisaje y los datos con `ng-content`, y en el HTML usamos `@if` y `@for`.
 
 Los servicios piden datos con `HttpClient` y devuelven `Observable`, que consumimos con `subscribe({ next, error })`. La petición en curso se guarda en una `Subscription` y se cancela con `unsubscribe()` si se elige otra ciudad. El estado (ciudad, previsión, ajustes) está en signals y lo que se calcula a partir de él (el clima, los textos) en `computed`. El buscador es un Reactive Form con `FormGroup`, `FormControl` y `Validators`, y las tres páginas entran por routing con carga perezosa (`loadComponent`).
 

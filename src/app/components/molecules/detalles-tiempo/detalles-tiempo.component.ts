@@ -1,12 +1,13 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { chevronDown, moonOutline, sunnyOutline } from 'ionicons/icons';
 
-import type { Aire, ClaveContaminante, Tiempo } from '../../../models/tiempo.model';
+import type { ClaveContaminante } from '../../../models/tiempo.model';
 import { FechaPipe } from '../../../pipes/fecha.pipe';
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
+import { PrevisionService } from '../../../services/prevision.service';
 
 type Panel = 'detalles' | 'aire' | '';
 
@@ -36,10 +37,12 @@ const LIMITES: Record<ClaveContaminante, number[]> = {
   styleUrl: './detalles-tiempo.component.scss',
 })
 export class DetallesTiempoComponent {
-  actual = input.required<Tiempo>();
-  amanecer = input<Date | undefined>();
-  atardecer = input<Date | undefined>();
-  aire = input<Aire | undefined>();
+  private previsiones = inject(PrevisionService);
+  // La pagina solo pinta esta seccion cuando ya hay prevision
+  actual = computed(() => this.previsiones.prevision()!.actual);
+  amanecer = computed(() => this.previsiones.prevision()?.amanecer);
+  atardecer = computed(() => this.previsiones.prevision()?.atardecer);
+  aire = computed(() => this.previsiones.prevision()?.aire);
 
   abierto = signal<Panel>('');
 

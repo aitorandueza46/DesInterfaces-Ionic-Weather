@@ -25,6 +25,8 @@ export class AjustesService {
   aspecto = signal<AspectoPokemon>('arte');
   animaciones = signal(true);
   abrirConUbicacion = signal(false);
+  // La ventana de ajustes la abre la barra de arriba y la pinta la pagina
+  ventanaAbierta = signal(false);
   guardados = signal<Ciudad[]>(this.leer(CLAVE_LUGARES, [PAMPLONA]));
 
   constructor() {

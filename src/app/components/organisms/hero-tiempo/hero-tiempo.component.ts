@@ -1,11 +1,11 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { sparkles } from 'ionicons/icons';
 
-import type { Prevision } from '../../../models/tiempo.model';
 import { FechaPipe } from '../../../pipes/fecha.pipe';
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
+import { PrevisionService } from '../../../services/prevision.service';
 import { TemperatureComponent } from '../../atoms/temperature/temperature.component';
 
 @Component({
@@ -15,10 +15,11 @@ import { TemperatureComponent } from '../../atoms/temperature/temperature.compon
   styleUrl: './hero-tiempo.component.scss',
 })
 export class HeroTiempoComponent {
-  prevision = input<Prevision | null>(null);
+  private previsiones = inject(PrevisionService);
+  prevision = this.previsiones.prevision;
   // Sentimiento y frase del clima ("Calma", "Un dia para quedarse dentro...")
-  animo = input('');
-  frase = input('');
+  animo = computed(() => this.previsiones.textos()[1]);
+  frase = computed(() => this.previsiones.textos()[2]);
 
   constructor() {
     addIcons({ sparkles });
