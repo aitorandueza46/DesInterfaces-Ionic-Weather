@@ -1,4 +1,4 @@
-<app-metric icono="navigate-outline" [giro]="giroViento()" [etiqueta]="'viento' | traducir">
+<app-metric icono="navigate-outline" [giro]="tiempo().vientoGrados + 135" [etiqueta]="'viento' | traducir">
   {{ tiempo().vientoKmh | number: '1.0-0' }} km/h {{ direccion() | traducir }}
   @if (tiempo().rafagaKmh) {
     <small> · {{ 'rafagas' | traducir }} {{ tiempo().rafagaKmh | number: '1.0-0' }} km/h</small>
@@ -17,6 +17,6 @@
   </app-metric>
 }
 
-@if (consejo()) {
+@if (tiempo().uv !== undefined) {
   <p class="consejo">{{ consejo() | traducir }}</p>
 }

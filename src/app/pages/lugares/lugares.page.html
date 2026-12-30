@@ -3,22 +3,14 @@
     <app-cabecera-ventana titulo="lugares.titulo" (cerrar)="abierto.set(false)"></app-cabecera-ventana>
     <ion-content>
       <div class="lugares">
-        <app-search-form
-          [deshabilitado]="previsiones.buscando() || previsiones.cargando()"
-          (buscar)="buscar($event)"
-        ></app-search-form>
+        <app-search-form [deshabilitado]="previsiones.cargando()" (buscar)="buscar($event)"></app-search-form>
 
-        <ion-button
-          fill="outline"
-          expand="block"
-          [disabled]="previsiones.buscando() || previsiones.cargando()"
-          (click)="usarMiUbicacion()"
-        >
+        <ion-button fill="outline" expand="block" [disabled]="previsiones.cargando()" (click)="usarMiUbicacion()">
           <ion-icon slot="start" name="locate"></ion-icon>
           {{ 'ubicacion.boton' | traducir }}
         </ion-button>
 
-        @if (previsiones.errorBusqueda(); as error) {
+        @if (previsiones.error(); as error) {
         <app-status-message tipo="error" [texto]="error | traducir"></app-status-message>
         } @if (candidatas().length > 0) {
         <ion-list>

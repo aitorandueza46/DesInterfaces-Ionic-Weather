@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { cloud, cloudy, cloudyNight, moon, partlySunny, rainy, snow, sunny, thunderstorm, water } from 'ionicons/icons';
@@ -29,13 +29,12 @@ export class WeatherIconComponent {
   codigo = input.required<string>();
   tamano = input<'s' | 'm' | 'l'>('m');
 
-  icono = computed(() => {
-    const codigo = this.codigo();
-    const [nombre, clase] = ICONOS[codigo] ?? ICONOS[codigo.slice(0, 2)] ?? ICONOS['50'];
-    return { nombre, clase };
-  });
-
   constructor() {
     addIcons({ cloud, cloudy, cloudyNight, moon, partlySunny, rainy, snow, sunny, thunderstorm, water });
+  }
+
+  // [nombre del icono, color]. De noche algunos tienen el suyo
+  icono(): [string, string] {
+    return ICONOS[this.codigo()] ?? ICONOS[this.codigo().slice(0, 2)];
   }
 }

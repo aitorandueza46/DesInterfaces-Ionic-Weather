@@ -10,11 +10,9 @@
 
   <!-- Datos: hoja inferior en el movil, cristal sobre el paisaje en el ordenador -->
   <section datos class="hoja">
-    @if (previsiones.errorBusqueda()) {
-    <app-status-message tipo="error" [texto]="textoError(previsiones.errorBusqueda())"></app-status-message>
-    } @if (previsiones.error()) {
-    <app-status-message tipo="error" [texto]="textoError(previsiones.error())"></app-status-message>
-    } @if (previsiones.buscando() || previsiones.cargando()) {
+    @if (previsiones.error()) {
+    <app-status-message tipo="error" [texto]="previsiones.error() | traducir"></app-status-message>
+    } @if (previsiones.cargando()) {
     <app-status-message tipo="cargando" [texto]="'cargando' | traducir"></app-status-message>
     } @if (previsiones.prevision(); as prevision) {
     <div class="tarjeta-pokemon">

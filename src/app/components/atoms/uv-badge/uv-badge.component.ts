@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 import { TraducirPipe } from '../../../pipes/traducir.pipe';
 
@@ -28,11 +28,7 @@ export function nivelUv(uv: number): string {
 export class UvBadgeComponent {
   uv = input<number | undefined>();
 
-  nivel = computed(() => {
-    const valor = this.uv();
-    if (valor === undefined) {
-      return 'bajo';
-    }
-    return nivelUv(valor);
-  });
+  nivel(): string {
+    return nivelUv(this.uv() ?? 0);
+  }
 }

@@ -38,7 +38,7 @@
     <ion-item>
       <img slot="start" [src]="dibujo(clima.pokemon.id)" [alt]="clima.pokemon.nombre" />
       <ion-label>
-        <h3>{{ nombreDe(clima.clave) }}</h3>
+        <h3>{{ clima.textos[idiomas.idioma()][0] }}</h3>
         <p>{{ clima.pokemon.nombre }}</p>
       </ion-label>
     </ion-item>

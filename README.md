@@ -8,7 +8,7 @@ convierte en uno de los 30 climas de la app, cada uno con su Pokémon.
 
 - Buscar el tiempo por nombre de ciudad con la Geocoding API (ciudad -> coordenadas). Si hay varias ciudades con el mismo nombre, salen en una lista para elegir una.
 - Tiempo de mi ubicación actual con Capacitor Geolocation; funciona en el navegador y en Android.
-- Hoy: tiempo actual y las próximas horas (hora a hora con One Call 3.0; sin ella, cada 3 horas).
+- Hoy: tiempo actual y las próximas horas (cada 3 horas, que es lo que da la API gratuita).
 - La primera vez abre en Pamplona, que ya viene guardada como favorita.
 - Próximos 4 días (5 con hoy): la predicción va cada 3 horas. En el móvil cada día es un acordeón; en el ordenador, al pinchar un día se abren sus tramos.
 - Datos de cada momento: temperatura, sensación, máxima y mínima, viento (velocidad, dirección y ráfagas), probabilidad y cantidad de lluvia, humedad, icono del cielo e índice UV con consejo de crema.
@@ -40,10 +40,6 @@ npm install
    ionic serve        # o: npm start
    ```
 
-One Call 3.0 hay que contratarla aparte (da 1.000 llamadas gratis al día, pero pide tarjeta):
-<https://openweathermap.org/api/one-call-3>. La app no la necesita: si no está activa sigue
-funcionando con las APIs gratuitas y no lo vuelve a intentar mientras esté abierta.
-
 ### Android
 
 ```bash
@@ -71,11 +67,9 @@ Todo se pide con el `HttpClient` de Angular desde un servicio y devuelve un `Obs
 | [Current weather](https://openweathermap.org/api/current) `/data/2.5/weather`            | Tiempo de ahora, presión, visibilidad, nubes, amanecer y atardecer       | `PrevisionService` |
 | [Air pollution](https://openweathermap.org/api/air-pollution) `/data/2.5/air_pollution`  | Calidad del aire                                                         | `PrevisionService` |
 | [UV Index](https://openweathermap.org/api/uvi) `/data/2.5/uvi` y `/uvi/forecast`         | Índice UV de hoy y de los días siguientes                                | `PrevisionService` |
-| [One Call 3.0](https://openweathermap.org/api/one-call-3) `/data/3.0/onecall`            | Opcional: hora a hora y resumen diario (si hay suscripción)              | `PrevisionService` |
 | [Weather maps](https://openweathermap.org/api/weathermaps) `tile.openweathermap.org`     | Capas del mapa                                                           | `MapaPage`         |
 
-`PrevisionService.obtener` lanza todas las peticiones a la vez con `forkJoin`. Las opcionales pasan por
-`opcional()`, que con `catchError` devuelve `null` si fallan, así que la app sigue sin ese dato en vez de romperse.
+`PrevisionService.cargar` hace una petición por dato y guarda cada respuesta en una signal. `prevision` es un `computed` que las junta cuando llegan.
 
 ## Arquitectura: Atomic Design
 
@@ -119,9 +113,9 @@ Cada componente tiene sus tres ficheros (`.ts`, `.html` y `.scss`).
 
 Cada dato sale siempre de un servicio. Las secciones de la pantalla (paisaje, barra, temperatura grande, métricas, detalles y próximos días) leen con `inject()` lo que necesitan de `PrevisionService` y `AjustesService`. Las piezas que se repiten (temperatura, icono, una hora...) no pueden saber cuál de todas son, así que su sección se lo pasa con `input()`, y avisan con `output()`. La plantilla coloca el paisaje y los datos con `ng-content`, y en el HTML usamos `@if` y `@for`.
 
-Los servicios piden datos con `HttpClient` y devuelven `Observable`, que consumimos con `subscribe({ next, error })`. La petición en curso se guarda en una `Subscription` y se cancela con `unsubscribe()` si se elige otra ciudad. El estado (ciudad, previsión, ajustes) está en signals y lo que se calcula a partir de él (el clima, los textos) en `computed`. El buscador es un Reactive Form con `FormGroup`, `FormControl` y `Validators`, y las tres páginas entran por routing con carga perezosa (`loadComponent`).
+Los servicios piden datos con `HttpClient`, que devuelve un `Observable` que consumimos con `subscribe`. El estado (respuestas, ajustes) está en signals y lo que se calcula a partir de él (la previsión, el clima, los textos) en `computed`. El buscador es un Reactive Form con `FormGroup`, `FormControl` y `Validators`, y las tres páginas entran por routing con carga perezosa (`loadComponent`).
 
-La página del tiempo carga la ciudad en `ngOnInit`, y el mapa crea Leaflet cuando su ventana ya está pintada y lo destruye en `ngOnDestroy`. Hay pipes propios (`traducir` y `fecha`) y usamos `DecimalPipe` de Angular. Los estilos están en SCSS con variables (`_colores.scss`) y mixins (`_mixins.scss`) compartidos. Las respuestas de la API están tipadas con interfaces en `models/tiempo.model.ts`.
+La página del tiempo carga la ciudad en `ngOnInit`, y el mapa crea Leaflet cuando su ventana ya está pintada y lo destruye en `ngOnDestroy`. Hay pipes propios (`traducir` y `fecha`) y usamos `DecimalPipe` de Angular. Los estilos están en SCSS con variables (`_colores.scss`) y mixins (`_mixins.scss`) compartidos. Los datos de la app (ciudad, tiempo y día) están tipados con interfaces en `models/tiempo.model.ts`; las respuestas de la API se leen como `any`.
 
 ### Decisiones
 

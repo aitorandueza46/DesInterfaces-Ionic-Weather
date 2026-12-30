@@ -1,3 +1,5 @@
+import type { Tiempo } from '../models/tiempo.model';
+
 // Un "clima" es el ambiente que se ve en pantalla: cielo, efectos y su Pokemon.
 // No es lo mismo que el tiempo de OpenWeather: hay 30 climas y cada tiempo se convierte en uno.
 
@@ -468,17 +470,9 @@ const POR_CODIGO: Record<number, string> = {
   803: 'nublado',
 };
 
-export interface DatosClima {
-  condicion: number; // id de OpenWeather (800, 501...)
-  temp: number;
-  vientoKmh: number;
-  precipitacionMm: number;
-  esNoche: boolean;
-}
-
 // Cielo despejado: aqui mandan la temperatura y el viento
-function deDespejado(datos: DatosClima): string {
-  if (datos.esNoche) {
+function deDespejado(datos: Tiempo, esNoche: boolean): string {
+  if (esNoche) {
     return 'noche';
   }
   if (datos.temp >= 43) {
@@ -503,19 +497,32 @@ function deDespejado(datos: DatosClima): string {
 }
 
 // Convierte el tiempo de OpenWeather en uno de los 30 climas
-export function elegirClima(datos: DatosClima): string {
+export function elegirClima(datos: Tiempo): string {
   const grupo = Math.floor(datos.condicion / 100);
   const propio = POR_CODIGO[datos.condicion];
+  const esNoche = datos.icono.endsWith('n');
 
+  // Los grupos son las centenas del codigo: 2 tormenta, 3 llovizna, 5 lluvia...
   if (grupo === 2) {
-    const sinAgua = datos.precipitacionMm === 0 && (datos.condicion === 210 || datos.condicion === 211);
-    return propio ?? (sinAgua ? 'tormenta-seca' : 'tormenta');
+    if (propio) {
+      return propio;
+    }
+    if (datos.precipitacionMm === 0 && (datos.condicion === 210 || datos.condicion === 211)) {
+      return 'tormenta-seca';
+    }
+    return 'tormenta';
   }
   if (grupo === 3 || grupo === 5) {
-    if (datos.esNoche) {
+    if (esNoche) {
       return 'noche-lluviosa';
     }
-    return propio ?? (grupo === 3 ? 'llovizna' : 'lluvia');
+    if (propio) {
+      return propio;
+    }
+    if (grupo === 3) {
+      return 'llovizna';
+    }
+    return 'lluvia';
   }
   if (grupo === 6) {
     return propio ?? 'nieve';
@@ -524,10 +531,13 @@ export function elegirClima(datos: DatosClima): string {
     return propio ?? 'neblina';
   }
   if (datos.condicion === 800) {
-    return deDespejado(datos);
+    return deDespejado(datos, esNoche);
   }
-  if (datos.esNoche) {
-    return datos.condicion > 801 ? 'noche-nublada' : 'noche';
+  if (esNoche) {
+    if (datos.condicion > 801) {
+      return 'noche-nublada';
+    }
+    return 'noche';
   }
   if (datos.vientoKmh >= 45) {
     return 'viento';

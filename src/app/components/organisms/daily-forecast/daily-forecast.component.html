@@ -26,7 +26,8 @@
     </article>
   }
 
-  @if (diaAbierto(); as dia) {
+  @if (abierto() !== null) {
+    @let dia = dias()[abierto()!];
     <section class="panel-dia">
       <header>
         <strong>{{ dia.fecha | fecha: 'dia' }}</strong>

@@ -1,5 +1,5 @@
 import type { OnInit } from '@angular/core';
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { IonContent, IonModal } from '@ionic/angular';
 
@@ -56,29 +56,23 @@ export class TiempoPage implements OnInit {
   // El fondo y los colores de la pagina y la tarjeta del Pokemon salen del clima actual
   clima = this.previsiones.clima;
 
-  tipos = computed(() =>
-    this.clima()
+  // "Fuego · Volador"
+  tipos(): string {
+    return this.clima()
       .pokemon.tipos.map((tipo) => this.idiomas.t('tipo.' + tipo))
-      .join(' · '),
-  );
+      .join(' · ');
+  }
 
-  dibujo = computed(() => dibujoDe(this.clima().pokemon.id));
+  dibujo(): string {
+    return dibujoDe(this.clima().pokemon.id);
+  }
 
   // Al abrir: mi ubicacion (si esta en ajustes) o la ultima ciudad vista
   ngOnInit(): void {
     if (this.ajustes.abrirConUbicacion()) {
-      // Si la ubicacion falla, se vuelve a la ultima ciudad
-      this.previsiones.miUbicacion().subscribe({ error: () => this.cargarUltima() });
+      this.previsiones.miUbicacion();
     } else {
-      this.cargarUltima();
+      this.previsiones.cargar(this.ajustes.ultima());
     }
-  }
-
-  private cargarUltima(): void {
-    this.previsiones.cargar(this.ajustes.ultima());
-  }
-
-  textoError(clave: string): string {
-    return this.idiomas.t(clave);
   }
 }

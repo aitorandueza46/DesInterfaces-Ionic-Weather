@@ -1,45 +1,21 @@
 import { Injectable, signal } from '@angular/core';
 
 import type { Idioma } from '../i18n/textos';
-import { IDIOMAS, TEXTOS } from '../i18n/textos';
-
-const CLAVE_GUARDADA = 'idioma';
+import { TEXTOS } from '../i18n/textos';
 
 @Injectable({
   providedIn: 'root',
 })
 export class IdiomaService {
-  idioma = signal<Idioma>(this.idiomaInicial());
+  idioma = signal((localStorage.getItem('idioma') ?? 'es') as Idioma);
 
-  // Devuelve el texto de una clave en el idioma actual.
-  // Los {{valor}} del texto se sustituyen por los parametros.
-  t(clave: string, parametros?: Record<string, string | number>): string {
-    let texto = TEXTOS[this.idioma()][clave];
-    if (!texto) {
-      return clave;
-    }
-    if (parametros) {
-      for (const nombre of Object.keys(parametros)) {
-        texto = texto.replace('{{' + nombre + '}}', String(parametros[nombre]));
-      }
-    }
-    return texto;
+  // El texto de una clave en el idioma actual
+  t(clave: string): string {
+    return TEXTOS[this.idioma()][clave] ?? clave;
   }
 
   cambiar(idioma: Idioma): void {
     this.idioma.set(idioma);
-    localStorage.setItem(CLAVE_GUARDADA, idioma);
-    document.documentElement.lang = idioma;
-  }
-
-  private idiomaInicial(): Idioma {
-    const guardado = localStorage.getItem(CLAVE_GUARDADA) as Idioma | null;
-    if (guardado && IDIOMAS.includes(guardado)) {
-      return guardado;
-    }
-    if (navigator.language.startsWith('en')) {
-      return 'en';
-    }
-    return 'es';
+    localStorage.setItem('idioma', idioma);
   }
 }

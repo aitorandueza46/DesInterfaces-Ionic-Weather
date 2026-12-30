@@ -4,15 +4,15 @@
   <app-temperature class="grande" [valor]="prevision.actual.temp" tamano="l"></app-temperature>
   <div class="descripcion">{{ prevision.actual.descripcion }}</div>
   <div class="extremos">
-    <span>{{ 'sensacion' | traducir }} {{ grados(prevision.actual.sensacion) }}</span>
-    <span>{{ 'max' | traducir }} {{ grados(prevision.dias[0].max) }}</span>
-    <span>{{ 'min' | traducir }} {{ grados(prevision.dias[0].min) }}</span>
+    <span>{{ 'sensacion' | traducir }} {{ prevision.actual.sensacion | number: '1.0-0' }}°</span>
+    <span>{{ 'max' | traducir }} {{ prevision.dias[0].max | number: '1.0-0' }}°</span>
+    <span>{{ 'min' | traducir }} {{ prevision.dias[0].min | number: '1.0-0' }}°</span>
   </div>
 } @else {
   <div class="descripcion">{{ 'app.titulo' | traducir }}</div>
 }
 <div class="animo">
   <ion-icon name="sparkles"></ion-icon>
-  <strong>{{ animo() }}</strong>
-  <span class="frase-pc">· {{ frase() }}</span>
+  <strong>{{ textos()[1] }}</strong>
+  <span class="frase-pc">· {{ textos()[2] }}</span>
 </div>

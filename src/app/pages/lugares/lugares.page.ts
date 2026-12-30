@@ -54,23 +54,15 @@ export class LugaresPage {
 
   buscar(texto: string): void {
     this.candidatas.set([]);
-    this.previsiones.errorBusqueda.set('');
-    this.previsiones.buscando.set(true);
-    this.geocoding.buscar(texto).subscribe({
-      next: (ciudades) => {
-        this.previsiones.buscando.set(false);
-        if (ciudades.length === 0) {
-          this.previsiones.errorBusqueda.set('error.ciudad');
-        } else if (ciudades.length === 1) {
-          this.elegir(ciudades[0]);
-        } else {
-          this.candidatas.set(ciudades);
-        }
-      },
-      error: (error) => {
-        this.previsiones.buscando.set(false);
-        this.previsiones.errorBusqueda.set(this.previsiones.claveDeError(error));
-      },
+    this.previsiones.error.set('');
+    this.geocoding.buscar(texto).subscribe((ciudades) => {
+      if (ciudades.length === 0) {
+        this.previsiones.error.set('error.ciudad');
+      } else if (ciudades.length === 1) {
+        this.elegir(ciudades[0]);
+      } else {
+        this.candidatas.set(ciudades);
+      }
     });
   }
 
@@ -81,9 +73,7 @@ export class LugaresPage {
   }
 
   usarMiUbicacion(): void {
-    this.previsiones.miUbicacion().subscribe({
-      next: () => this.abierto.set(false),
-      error: () => this.candidatas.set([]),
-    });
+    this.previsiones.miUbicacion();
+    this.abierto.set(false);
   }
 }

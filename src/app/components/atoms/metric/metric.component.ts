@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { navigateOutline, rainyOutline, sunnyOutline, waterOutline } from 'ionicons/icons';
@@ -14,14 +14,6 @@ export class MetricComponent {
   etiqueta = input.required<string>();
   // Grados para girar el icono (la flecha del viento)
   giro = input<number | null>(null);
-
-  rotacion = computed(() => {
-    const grados = this.giro();
-    if (grados === null) {
-      return '';
-    }
-    return 'rotate(' + grados + 'deg)';
-  });
 
   constructor() {
     addIcons({ navigateOutline, rainyOutline, sunnyOutline, waterOutline });

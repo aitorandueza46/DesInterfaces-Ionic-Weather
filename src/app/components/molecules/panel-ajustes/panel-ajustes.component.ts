@@ -22,14 +22,6 @@ export class PanelAjustesComponent {
   lista = IDIOMAS;
   dibujo = dibujoDe;
 
-  nombreDe(clave: string): string {
-    const clima = CLIMAS.find((c) => c.clave === clave);
-    if (!clima) {
-      return clave;
-    }
-    return clima.textos[this.idiomas.idioma()][0];
-  }
-
   cambiarIdioma(valor: string | number | undefined): void {
     this.idiomas.cambiar(valor as Idioma);
   }

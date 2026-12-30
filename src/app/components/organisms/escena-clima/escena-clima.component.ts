@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 import { SPRITES, dibujoDe } from '../../../data/climas';
 import { AjustesService } from '../../../services/ajustes.service';
@@ -23,11 +23,11 @@ export class EscenaClimaComponent {
   animaciones = this.ajustes.animaciones;
 
   // "arte" = dibujo oficial; "pixel" = sprite animado de la 5a generacion (solo hasta el 649)
-  dibujo = computed(() => {
+  dibujo(): string {
     const id = this.clima().pokemon.id;
     if (this.aspecto() === 'pixel' && id < 650) {
       return SPRITES + 'versions/generation-v/black-white/animated/' + id + '.gif';
     }
     return dibujoDe(id);
-  });
+  }
 }

@@ -1,4 +1,4 @@
-<ion-modal [isOpen]="abierto()" (didDismiss)="volver()" class="panel panel-mapa">
+<ion-modal [isOpen]="abierto()" (didPresent)="crearMapa()" (didDismiss)="volver()" class="panel panel-mapa">
   <ng-template>
     <app-cabecera-ventana titulo="mapa.titulo" (cerrar)="abierto.set(false)"></app-cabecera-ventana>
     <ion-content [scrollY]="false">

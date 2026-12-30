@@ -18,8 +18,8 @@
       [attr.aria-expanded]="abierto() === 'aire'"
       (click)="alternar('aire')"
     >
-      <span [class]="'punto n' + indiceAire()"></span>
-      {{ 'aire.titulo' | traducir }} · {{ 'aire.nivel.' + indiceAire() | traducir }}
+      <span [class]="'punto n' + aire()!.indice"></span>
+      {{ 'aire.titulo' | traducir }} · {{ 'aire.nivel.' + aire()!.indice | traducir }}
       <ion-icon class="flecha" name="chevron-down"></ion-icon>
     </button>
   }
@@ -28,34 +28,42 @@
 @if (abierto() === 'detalles') {
   <section class="panel">
     <div class="celdas">
-      @for (celda of celdas(); track celda.clave) {
-        <div class="celda">
-          <small>{{ celda.clave | traducir }}</small>
-          <strong>{{ celda.valor }}</strong>
-        </div>
-      }
+      <div class="celda">
+        <small>{{ 'detalles.sensacion' | traducir }}</small>
+        <strong>{{ prevision().actual.sensacion | number: '1.0-0' }}°</strong>
+      </div>
+      <div class="celda">
+        <small>{{ 'detalles.presion' | traducir }}</small>
+        <strong>{{ prevision().actual.presion }} hPa</strong>
+      </div>
+      <div class="celda">
+        <small>{{ 'detalles.visibilidad' | traducir }}</small>
+        <strong>{{ prevision().actual.visibilidadKm | number: '1.0-1' }} km</strong>
+      </div>
+      <div class="celda">
+        <small>{{ 'detalles.nubes' | traducir }}</small>
+        <strong>{{ prevision().actual.nubes }}%</strong>
+      </div>
     </div>
 
-    @if (luz(); as luz) {
-      <div class="luz">
-        <div class="luz-extremos">
-          <span>
-            <ion-icon name="sunny-outline"></ion-icon>
-            <small>{{ 'detalles.amanecer' | traducir }}</small>
-            <strong>{{ amanecer()! | fecha: 'hora' }}</strong>
-          </span>
-          <small class="duracion">{{ luz.duracion }} {{ 'detalles.luz' | traducir }}</small>
-          <span>
-            <small>{{ 'detalles.atardecer' | traducir }}</small>
-            <strong>{{ atardecer()! | fecha: 'hora' }}</strong>
-            <ion-icon name="moon-outline"></ion-icon>
-          </span>
-        </div>
-        <div class="recorrido">
-          <i class="sol" [style.left.%]="luz.fraccion * 100"></i>
-        </div>
+    <div class="luz">
+      <div class="luz-extremos">
+        <span>
+          <ion-icon name="sunny-outline"></ion-icon>
+          <small>{{ 'detalles.amanecer' | traducir }}</small>
+          <strong>{{ prevision().amanecer | fecha: 'hora' }}</strong>
+        </span>
+        <small class="duracion">{{ duracion() }} {{ 'detalles.luz' | traducir }}</small>
+        <span>
+          <small>{{ 'detalles.atardecer' | traducir }}</small>
+          <strong>{{ prevision().atardecer | fecha: 'hora' }}</strong>
+          <ion-icon name="moon-outline"></ion-icon>
+        </span>
       </div>
-    }
+      <div class="recorrido">
+        <i class="sol" [style.left.%]="posicionSol()"></i>
+      </div>
+    </div>
   </section>
 }
 
@@ -64,23 +72,29 @@
     <div class="resumen-aire">
       <div class="escala" [attr.aria-label]="'aire.completo' | traducir">
         @for (nivel of [1, 2, 3, 4, 5]; track nivel) {
-          <i [class]="'tramo n' + nivel" [class.on]="nivel <= indiceAire()"></i>
+          <i [class]="'tramo n' + nivel" [class.on]="nivel <= aire()!.indice"></i>
         }
       </div>
       <div class="texto-aire">
-        <strong>{{ 'aire.nivel.' + indiceAire() | traducir }}</strong>
+        <strong>{{ 'aire.nivel.' + aire()!.indice | traducir }}</strong>
         <small
-          >{{ 'aire.indice' | traducir }} {{ indiceAire() }}/5 · {{ 'aire.consejo.' + indiceAire() | traducir }}</small
+          >{{ 'aire.indice' | traducir }} {{ aire()!.indice }}/5 ·
+          {{ 'aire.consejo.' + aire()!.indice | traducir }}</small
         >
       </div>
     </div>
 
     <div class="contaminantes">
-      @for (c of contaminantes(); track c.nombre) {
+      @for (c of contaminantes; track c.nombre) {
         <div class="contaminante">
           <span class="nombre">{{ c.nombre }}</span>
-          <span class="medidor"><i [class]="'n' + c.nivel" [style.width.%]="c.nivel * 20"></i></span>
-          <span class="valor">{{ c.valor | number: '1.0-1' }} <small>µg/m³</small></span>
+          <span class="medidor">
+            <i
+              [class]="'n' + nivel(aire()!.componentes[c.clave], c.limites)"
+              [style.width.%]="nivel(aire()!.componentes[c.clave], c.limites) * 20"
+            ></i>
+          </span>
+          <span class="valor">{{ aire()!.componentes[c.clave] | number: '1.0-1' }} <small>µg/m³</small></span>
         </div>
       }
     </div>
