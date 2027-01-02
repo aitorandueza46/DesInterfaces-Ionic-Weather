@@ -2,23 +2,25 @@
   <h3 class="solo-movil">{{ idiomas.texto('prevision.titulo') }}</h3>
 
   <div class="tarjetas solo-pc">
-    <!-- slice(1) devuelve los dias sin el primero (hoy) -->
-    @for (dia of prevision.dias.slice(1); track $index) {
-      <button type="button" class="tarjeta-dia" [class.abierta]="abierto() === dia" (click)="alternar(dia)">
-        <ion-icon class="flecha" name="chevron-up"></ion-icon>
-        <div>
-          <strong>{{ idiomas.dia(dia.fecha) }}</strong>
-          <small><ion-icon name="rainy-outline"></ion-icon> {{ dia.probLluvia }}%</small>
-          <span class="extremos">
-            <app-temperature [valor]="dia.max" tamano="m"></app-temperature>
-            <span class="min"><app-temperature [valor]="dia.min" tamano="s"></app-temperature></span>
-          </span>
-        </div>
-        <app-weather-icon [codigo]="dia.icono" tamano="m"></app-weather-icon>
-      </button>
+    <!-- Hoy es la posicion 0 y no lleva tarjeta -->
+    @for (dia of prevision.dias; track $index; let posicion = $index) {
+      @if (posicion > 0) {
+        <button type="button" class="tarjeta-dia" [class.abierta]="abierto() === posicion" (click)="alternar(posicion)">
+          <ion-icon class="flecha" name="chevron-up"></ion-icon>
+          <div>
+            <strong>{{ idiomas.dia(dia.fecha) }}</strong>
+            <small><ion-icon name="rainy-outline"></ion-icon> {{ dia.probLluvia }}%</small>
+            <span class="extremos">
+              <app-temperature [valor]="dia.max" tamano="m"></app-temperature>
+              <span class="min"><app-temperature [valor]="dia.min" tamano="s"></app-temperature></span>
+            </span>
+          </div>
+          <app-weather-icon [codigo]="dia.icono" tamano="m"></app-weather-icon>
+        </button>
+      }
     }
 
-    @if (abierto(); as dia) {
+    @if (prevision.dias[abierto()]; as dia) {
       <section class="panel-dia">
         <header>
           <strong>{{ idiomas.dia(dia.fecha) }}</strong>

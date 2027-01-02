@@ -3,7 +3,6 @@ import { IonAccordion, IonAccordionGroup, IonIcon, IonItem } from '@ionic/angula
 import { addIcons } from 'ionicons';
 import { chevronUp, rainyOutline } from 'ionicons/icons';
 
-import type { Dia } from '../../../models/tiempo.model';
 import { IdiomaService } from '../../../services/idioma.service';
 import { PrevisionService } from '../../../services/prevision.service';
 import { TemperatureComponent } from '../../atoms/temperature/temperature.component';
@@ -30,18 +29,18 @@ export class DailyForecastComponent {
   idiomas = inject(IdiomaService);
   previsiones = inject(PrevisionService);
 
-  // Ordenador: el dia cuyas horas estan desplegadas (null = ninguno)
-  abierto = signal<Dia | null>(null);
+  // Ordenador: posicion del dia con las horas desplegadas (-1 = ninguno)
+  abierto = signal(-1);
 
   constructor() {
     addIcons({ chevronUp, rainyOutline });
   }
 
-  alternar(dia: Dia): void {
-    if (this.abierto() === dia) {
-      this.abierto.set(null);
+  alternar(posicion: number): void {
+    if (this.abierto() === posicion) {
+      this.abierto.set(-1);
     } else {
-      this.abierto.set(dia);
+      this.abierto.set(posicion);
     }
   }
 }
