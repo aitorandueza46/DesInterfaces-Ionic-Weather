@@ -119,6 +119,18 @@
     display: contents;
   }
 
+  // Cargando o error: una etiqueta centrada debajo de la barra
+  .aviso {
+    position: absolute;
+    z-index: 11;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--hoja);
+  }
+
   .tarjeta-pokemon,
   .solo-movil {
     display: none;

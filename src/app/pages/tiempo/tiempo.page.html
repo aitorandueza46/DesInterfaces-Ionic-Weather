@@ -20,9 +20,9 @@
   <!-- Datos: hoja inferior en el movil, cristal sobre el paisaje en el ordenador -->
   <section datos class="hoja">
     @if (previsiones.error()) {
-    <app-status-message tipo="error" [texto]="idiomas.texto(previsiones.error())"></app-status-message>
+    <app-status-message class="aviso" tipo="error" [texto]="idiomas.texto(previsiones.error())"></app-status-message>
     } @if (previsiones.cargando()) {
-    <app-status-message tipo="cargando" [texto]="idiomas.texto('cargando')"></app-status-message>
+    <app-status-message class="aviso" tipo="cargando" [texto]="idiomas.texto('cargando')"></app-status-message>
     } @if (previsiones.prevision(); as prevision) {
     <div class="tarjeta-pokemon">
       <img [src]="dibujo()" [alt]="clima().pokemon" />
