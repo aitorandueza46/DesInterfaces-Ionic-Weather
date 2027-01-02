@@ -148,12 +148,14 @@ El diseño previo está en [`docs/diseno/`](docs/diseno):
 
 ## Commits
 
-Formato [Conventional Commits](https://www.conventionalcommits.org/): `tipo: descripción corta`
+Formato [Conventional Commits](https://www.conventionalcommits.org/): `tipo: descripción corta` y debajo, si hace falta, qué se ha cambiado y por qué.
 
 | Tipo       | Uso                                         |
 | ---------- | ------------------------------------------- |
 | `feat`     | Funcionalidad nueva                         |
 | `fix`      | Arreglo de un fallo                         |
 | `refactor` | Cambio de código que no cambia lo que se ve |
+| `style`    | Formato del código                          |
+| `test`     | Pruebas                                     |
 | `docs`     | Documentación                               |
 | `chore`    | Configuración y dependencias                |
