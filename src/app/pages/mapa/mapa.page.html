@@ -3,11 +3,11 @@
     <app-cabecera-ventana titulo="mapa.titulo" (cerrar)="abierto.set(false)"></app-cabecera-ventana>
     <ion-content [scrollY]="false">
       <div class="caja">
-        <div #mapa class="mapa"></div>
+        <div id="mapa" class="mapa"></div>
         <div class="capas">
           @for (capa of capas; track capa.id) {
           <button type="button" [class.activa]="capa.id === capaActiva" (click)="cambiarCapa(capa.id)">
-            {{ capa.clave | traducir }}
+            {{ idiomas.texto(capa.clave) }}
           </button>
           }
         </div>

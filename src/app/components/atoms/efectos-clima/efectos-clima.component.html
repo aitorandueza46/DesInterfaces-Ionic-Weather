@@ -1,3 +1,4 @@
-@for (e of elementos(); track $index) {
-  <i [class]="e.clase" [style]="e.estilo"></i>
+<!-- Un <i> por elemento: [class] le pone la forma y [style] la posicion calculada en el .ts -->
+@for (elemento of elementos(); track $index) {
+  <i [class]="elemento.clase" [style]="elemento.estilo"></i>
 }

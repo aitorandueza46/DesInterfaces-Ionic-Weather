@@ -4,8 +4,7 @@ import { addIcons } from 'ionicons';
 import { chevronUp, rainyOutline } from 'ionicons/icons';
 
 import type { Dia } from '../../../models/tiempo.model';
-import { FechaPipe } from '../../../pipes/fecha.pipe';
-import { TraducirPipe } from '../../../pipes/traducir.pipe';
+import { IdiomaService } from '../../../services/idioma.service';
 import { PrevisionService } from '../../../services/prevision.service';
 import { TemperatureComponent } from '../../atoms/temperature/temperature.component';
 import { UvBadgeComponent } from '../../atoms/uv-badge/uv-badge.component';
@@ -19,8 +18,6 @@ import { HourlyForecastComponent } from '../hourly-forecast/hourly-forecast.comp
     IonAccordion,
     IonItem,
     IonIcon,
-    FechaPipe,
-    TraducirPipe,
     TemperatureComponent,
     UvBadgeComponent,
     WeatherIconComponent,
@@ -30,25 +27,21 @@ import { HourlyForecastComponent } from '../hourly-forecast/hourly-forecast.comp
   styleUrl: './daily-forecast.component.scss',
 })
 export class DailyForecastComponent {
-  private previsiones = inject(PrevisionService);
-
-  // La pagina solo pinta esta seccion cuando ya hay prevision
-  dias(): Dia[] {
-    return this.previsiones.prevision()!.dias;
-  }
+  idiomas = inject(IdiomaService);
+  previsiones = inject(PrevisionService);
 
   // Ordenador: el dia cuyas horas estan desplegadas (null = ninguno)
-  abierto = signal<number | null>(null);
+  abierto = signal<Dia | null>(null);
 
   constructor() {
     addIcons({ chevronUp, rainyOutline });
   }
 
-  alternar(posicion: number): void {
-    if (this.abierto() === posicion) {
+  alternar(dia: Dia): void {
+    if (this.abierto() === dia) {
       this.abierto.set(null);
     } else {
-      this.abierto.set(posicion);
+      this.abierto.set(dia);
     }
   }
 }

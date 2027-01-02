@@ -1,19 +1,19 @@
-<!-- number: '1.0-0' devuelve el numero sin decimales -->
 @if (prevision(); as prevision) {
-  <div class="reloj">{{ prevision.actual.fecha | fecha: 'hora' }}</div>
-  <div class="fecha">{{ prevision.actual.fecha | fecha: 'dia' }}</div>
+  <div class="reloj">{{ idiomas.hora(prevision.actual.fecha) }}</div>
+  <div class="fecha">{{ idiomas.dia(prevision.actual.fecha) }}</div>
   <app-temperature class="grande" [valor]="prevision.actual.temp" tamano="l"></app-temperature>
   <div class="descripcion">{{ prevision.actual.descripcion }}</div>
   <div class="extremos">
-    <span>{{ 'sensacion' | traducir }} {{ prevision.actual.sensacion | number: '1.0-0' }}°</span>
-    <span>{{ 'max' | traducir }} {{ prevision.dias[0].max | number: '1.0-0' }}°</span>
-    <span>{{ 'min' | traducir }} {{ prevision.dias[0].min | number: '1.0-0' }}°</span>
+    <span>{{ idiomas.texto('sensacion') }} {{ prevision.actual.sensacion }}°</span>
+    <span>{{ idiomas.texto('max') }} {{ prevision.dias[0].max }}°</span>
+    <span>{{ idiomas.texto('min') }} {{ prevision.dias[0].min }}°</span>
   </div>
 } @else {
-  <div class="descripcion">{{ 'app.titulo' | traducir }}</div>
+  <div class="descripcion">{{ idiomas.texto('app.titulo') }}</div>
 }
-<div class="animo">
+<!-- El Pokemon del clima (en el movil sale en su tarjeta, mas abajo) -->
+<div class="pokemon-nombre">
   <ion-icon name="sparkles"></ion-icon>
-  <strong>{{ textos()[1] }}</strong>
-  <span class="frase-pc">· {{ textos()[2] }}</span>
+  <strong>{{ clima().pokemon }}</strong>
+  <span>· {{ clima().tipo[idiomas.idioma()] }}</span>
 </div>

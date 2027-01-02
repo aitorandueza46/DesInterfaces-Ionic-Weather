@@ -1,16 +1,21 @@
 import type { Routes } from '@angular/router';
 
-// Tres pantallas: el tiempo, buscar ciudad y el mapa (las dos ultimas se abren como ventanas sobre la primera)
+import { LugaresPage } from './pages/lugares/lugares.page';
+import { MapaPage } from './pages/mapa/mapa.page';
+import { TiempoPage } from './pages/tiempo/tiempo.page';
+
+// Tres pantallas: el tiempo, buscar ciudad y el mapa
 export const routes: Routes = [
   {
-    // import() carga la pagina solo cuando se entra y then devuelve su clase
     path: 'tiempo',
-    loadComponent: () => import('./pages/tiempo/tiempo.page').then((m) => m.TiempoPage),
+    component: TiempoPage,
+    // Rutas hijas (/tiempo/buscar y /tiempo/mapa): se abren como ventanas encima del tiempo
     children: [
-      { path: 'buscar', loadComponent: () => import('./pages/lugares/lugares.page').then((m) => m.LugaresPage) },
-      { path: 'mapa', loadComponent: () => import('./pages/mapa/mapa.page').then((m) => m.MapaPage) },
+      { path: 'buscar', component: LugaresPage },
+      { path: 'mapa', component: MapaPage },
     ],
   },
+  // Sin nada en la direccion, o con una que no existe (**), vamos al tiempo
   { path: '', redirectTo: 'tiempo', pathMatch: 'full' },
   { path: '**', redirectTo: 'tiempo' },
 ];

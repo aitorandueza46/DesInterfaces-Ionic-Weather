@@ -1,8 +1,7 @@
-<!-- number: '1.0-0' devuelve el numero sin decimales -->
 <small class="hora">
-  {{ tiempo().fecha | fecha: 'hora' }}
+  {{ idiomas.hora(tiempo().fecha) }}
   @if (cambioDia()) {
-    <em>{{ tiempo().fecha | fecha: 'diaCorto' }}</em>
+    <em>{{ idiomas.diaCorto(tiempo().fecha) }}</em>
   }
 </small>
 <app-weather-icon [codigo]="tiempo().icono" tamano="m"></app-weather-icon>
@@ -14,6 +13,6 @@
 @if (!compacto()) {
   <small class="dato">
     <ion-icon name="speedometer-outline"></ion-icon>
-    {{ tiempo().vientoKmh | number: '1.0-0' }} km/h
+    {{ tiempo().vientoKmh }} km/h
   </small>
 }

@@ -8,6 +8,7 @@ import { alertCircleOutline, informationCircleOutline } from 'ionicons/icons';
   imports: [IonIcon, IonSpinner],
   templateUrl: './status-message.component.html',
   styleUrl: './status-message.component.scss',
+  // host: pone en la etiqueta <app-status-message> la clase cargando, error o info
   host: { '[class]': 'tipo()' },
 })
 export class StatusMessageComponent {

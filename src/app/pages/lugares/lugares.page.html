@@ -7,14 +7,14 @@
 
         <ion-button fill="outline" expand="block" [disabled]="previsiones.cargando()" (click)="usarMiUbicacion()">
           <ion-icon slot="start" name="locate"></ion-icon>
-          {{ 'ubicacion.boton' | traducir }}
+          {{ idiomas.texto('ubicacion.boton') }}
         </ion-button>
 
         @if (previsiones.error(); as error) {
-        <app-status-message tipo="error" [texto]="error | traducir"></app-status-message>
+        <app-status-message tipo="error" [texto]="idiomas.texto(error)"></app-status-message>
         } @if (candidatas().length > 0) {
         <ion-list>
-          <ion-list-header>{{ 'resultados.titulo' | traducir }}</ion-list-header>
+          <ion-list-header>{{ idiomas.texto('resultados.titulo') }}</ion-list-header>
           @for (ciudad of candidatas(); track $index) {
           <ion-item button (click)="elegir(ciudad)">
             <ion-icon slot="start" name="location-outline"></ion-icon>
@@ -28,7 +28,7 @@
         }
 
         <ion-list>
-          <ion-list-header>{{ 'lugares.guardados' | traducir }}</ion-list-header>
+          <ion-list-header>{{ idiomas.texto('lugares.guardados') }}</ion-list-header>
           @for (ciudad of ajustes.guardados(); track $index) {
           <ion-item>
             <ion-label class="sitio" (click)="elegir(ciudad)">
@@ -40,7 +40,7 @@
             </ion-button>
           </ion-item>
           } @empty {
-          <app-status-message tipo="info" [texto]="'lugares.vacio' | traducir"></app-status-message>
+          <app-status-message tipo="info" [texto]="idiomas.texto('lugares.vacio')"></app-status-message>
           }
         </ion-list>
       </div>

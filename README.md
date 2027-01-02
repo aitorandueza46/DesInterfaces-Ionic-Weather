@@ -61,16 +61,16 @@ npm run lint           # ESLint + Prettier
 
 ## APIs de OpenWeather usadas
 
-Todo se pide con el `HttpClient` de Angular desde un servicio y devuelve un `Observable`.
+Todo se pide con el `HttpClient` de Angular desde un servicio.
 
-| API                                                                                      | Para qué                                                                 | Servicio           |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------ |
-| [Geocoding](https://openweathermap.org/api/geocoding-api) `/geo/1.0/direct` y `/reverse` | Ciudad -> coordenadas y coordenadas -> nombre                            | `GeocodingService` |
-| [5 day / 3 hour forecast](https://openweathermap.org/api/forecast5) `/data/2.5/forecast` | Tramos de 3 horas de hoy y de los días siguientes (la única obligatoria) | `PrevisionService` |
-| [Current weather](https://openweathermap.org/api/current) `/data/2.5/weather`            | Tiempo de ahora, presión, visibilidad, nubes, amanecer y atardecer       | `PrevisionService` |
-| [Air pollution](https://openweathermap.org/api/air-pollution) `/data/2.5/air_pollution`  | Calidad del aire                                                         | `PrevisionService` |
-| [UV Index](https://openweathermap.org/api/uvi) `/data/2.5/uvi` y `/uvi/forecast`         | Índice UV de hoy y de los días siguientes                                | `PrevisionService` |
-| [Weather maps](https://openweathermap.org/api/weathermaps) `tile.openweathermap.org`     | Capas del mapa                                                           | `MapaPage`         |
+| API                                                                                      | Para qué                                                           | Servicio           |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------ |
+| [Geocoding](https://openweathermap.org/api/geocoding-api) `/geo/1.0/direct` y `/reverse` | Ciudad -> coordenadas y coordenadas -> nombre                      | `GeocodingService` |
+| [5 day / 3 hour forecast](https://openweathermap.org/api/forecast5) `/data/2.5/forecast` | Tramos de 3 horas de hoy y de los días siguientes                  | `PrevisionService` |
+| [Current weather](https://openweathermap.org/api/current) `/data/2.5/weather`            | Tiempo de ahora, presión, visibilidad, nubes, amanecer y atardecer | `PrevisionService` |
+| [Air pollution](https://openweathermap.org/api/air-pollution) `/data/2.5/air_pollution`  | Calidad del aire                                                   | `PrevisionService` |
+| [UV Index](https://openweathermap.org/api/uvi) `/data/2.5/uvi` y `/uvi/forecast`         | Índice UV de hoy y de los días siguientes                          | `PrevisionService` |
+| [Weather maps](https://openweathermap.org/api/weathermaps) `tile.openweathermap.org`     | Capas del mapa                                                     | `MapaPage`         |
 
 `PrevisionService.cargar` hace una petición por dato y guarda cada respuesta en una signal. `prevision` es un `computed` que las junta cuando llegan.
 
@@ -86,7 +86,6 @@ src/app/
 │   └── templates/    weather-template (estructura de la pantalla, sin datos)
 ├── pages/            tiempo · lugares · mapa
 ├── services/         geocoding · prevision · idioma · ajustes
-├── pipes/            traducir · fecha
 ├── data/             los 30 climas y la regla que elige cuál toca
 ├── i18n/             textos en cada idioma
 └── models/           interfaces de TypeScript
@@ -116,14 +115,14 @@ Cada componente tiene sus tres ficheros (`.ts`, `.html` y `.scss`).
 
 Cada dato sale siempre de un servicio. Las secciones de la pantalla (paisaje, barra, temperatura grande, métricas, detalles y próximos días) leen con `inject()` lo que necesitan de `PrevisionService` y `AjustesService`. Las piezas que se repiten (temperatura, icono, una hora...) no pueden saber cuál de todas son, así que su sección se lo pasa con `input()`, y avisan con `output()`. La plantilla coloca el paisaje y los datos con `ng-content`, y en el HTML usamos `@if` y `@for`.
 
-Los servicios piden datos con `HttpClient`, que devuelve un `Observable` que consumimos con `subscribe`. El estado (respuestas, ajustes) está en signals y lo que se calcula a partir de él (la previsión, el clima, los textos) en `computed`. El buscador es un Reactive Form con `FormGroup`, `FormControl` y `Validators`, y las tres páginas entran por routing con carga perezosa (`loadComponent`).
+Los servicios piden datos con `HttpClient`, que devuelve un `Observable` que consumimos con `subscribe`. El estado (respuestas, ajustes) está en signals y lo que se calcula a partir de él (la previsión, el clima) en `computed`. El buscador es un Reactive Form con `FormGroup`, `FormControl` y `Validators`, y las tres páginas entran por routing (`app.routes.ts`).
 
-La página del tiempo carga la ciudad en `ngOnInit`, y el mapa crea Leaflet cuando su ventana ya está pintada y lo destruye en `ngOnDestroy`. Hay pipes propios (`traducir` y `fecha`) y usamos `DecimalPipe` de Angular. Los estilos están en SCSS con variables (`_colores.scss`) y mixins (`_mixins.scss`) compartidos. Los datos de la app (ciudad, tiempo y día) están tipados con interfaces en `models/tiempo.model.ts`; las respuestas de la API se leen como `any`.
+La página del tiempo carga la ciudad en `ngOnInit`, y el mapa crea Leaflet cuando su ventana ya está pintada y lo destruye en `ngOnDestroy`. Los textos y las fechas se piden con métodos de `IdiomaService` (`idiomas.texto('viento')`, `idiomas.hora(fecha)`). Los estilos están en SCSS con variables (`_colores.scss`) y mixins (`_mixins.scss`) compartidos. Los datos de la app (ciudad, tiempo y día) están tipados con interfaces en `models/tiempo.model.ts`; las respuestas de la API se leen como `any`.
 
 ### Decisiones
 
-- Las fechas se guardan ya en hora local de la ciudad (aplicando el desfase que da la API) y se enseñan con el `FechaPipe`.
-- Los textos son propios (`IdiomaService` + `TraducirPipe`) en vez de una librería. Solo hay dos idiomas y así se lee mejor; para añadir uno se copia un bloque en `i18n/textos.ts`.
+- Las fechas se guardan ya en hora local de la ciudad (aplicando el desfase que da la API) y se enseñan con los métodos de `IdiomaService`.
+- Los textos son propios (`IdiomaService`) en vez de una librería. Solo hay dos idiomas y así se lee mejor; para añadir uno se copia un bloque en `i18n/textos.ts`.
 - Iconos con ionicons (se pintan sin internet y se les puede cambiar el color).
 - Buscar y el mapa tienen su ruta, pero se ven como ventanas (`ion-modal`) para no perder de vista el tiempo.
 - Solo se separa en componente lo que se repite o tiene lógica propia; lo que era un trozo de HTML usado una vez está en su página.
@@ -131,7 +130,7 @@ La página del tiempo carga la ciudad en `ngOnInit`, y el mapa crea Leaflet cuan
 
 ## Pokémon y climas
 
-Cada tiempo de OpenWeather se traduce a uno de los 30 climas (`src/app/data/climas.ts`). Cada clima tiene su Pokémon, su cielo, sus efectos animados y un sentimiento. La regla que elige el clima está en el mismo fichero (`elegirClima`: mira el id de la condición, la temperatura, el viento y si es de noche).
+Cada tiempo de OpenWeather se traduce a uno de los 30 climas (`src/app/data/climas.ts`). Cada clima tiene su Pokémon, su cielo y sus efectos animados. El código de los efectos (`efectos-clima`) está hecho con IA. La regla que elige el clima está en el mismo fichero (`elegirClima`: mira el id de la condición, la temperatura, el viento y si es de noche).
 
 - En móvil el paisaje va arriba y la hoja de datos debajo.
 - En ordenador hay un solo fondo con la hora y la temperatura en grande, las próximas horas a la derecha y los días siguientes abajo. En pantallas grandes todo escala con la pantalla.

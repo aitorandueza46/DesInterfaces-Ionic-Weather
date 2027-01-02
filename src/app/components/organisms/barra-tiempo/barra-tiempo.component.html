@@ -1,17 +1,22 @@
 <button class="chip lugar" type="button" (click)="abrir('buscar')">
   <ion-icon name="location"></ion-icon>
-  {{ ciudad()?.nombre ?? ('lugares.elegir' | traducir) }}
+  {{ nombreCiudad() }}
   <ion-icon name="chevron-down"></ion-icon>
 </button>
-@if (ciudad()) {
-  <button class="chip redondo" type="button" [attr.aria-label]="'lugares.guardar' | traducir" (click)="guardar()">
-    <ion-icon [name]="iconoEstrella()"></ion-icon>
+@if (ciudad(); as ciudad) {
+  <button
+    class="chip redondo"
+    type="button"
+    [title]="idiomas.texto('lugares.guardar')"
+    (click)="ajustes.alternar(ciudad)"
+  >
+    <ion-icon [name]="iconoEstrella(ciudad)"></ion-icon>
   </button>
 }
 <span class="hueco"></span>
-<button class="chip redondo" type="button" [attr.aria-label]="'mapa.titulo' | traducir" (click)="abrir('mapa')">
+<button class="chip redondo" type="button" [title]="idiomas.texto('mapa.titulo')" (click)="abrir('mapa')">
   <ion-icon name="map"></ion-icon>
 </button>
-<button class="chip redondo" type="button" [attr.aria-label]="'ajustes.titulo' | traducir" (click)="abrirAjustes()">
+<button class="chip redondo" type="button" [title]="idiomas.texto('ajustes.titulo')" (click)="abrirAjustes()">
   <ion-icon name="settings-sharp"></ion-icon>
 </button>

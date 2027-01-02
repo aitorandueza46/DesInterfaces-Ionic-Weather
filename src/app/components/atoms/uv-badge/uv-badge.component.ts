@@ -1,7 +1,6 @@
-import { DecimalPipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, input, inject } from '@angular/core';
 
-import { TraducirPipe } from '../../../pipes/traducir.pipe';
+import { IdiomaService } from '../../../services/idioma.service';
 
 export function nivelUv(uv: number): string {
   if (uv < 3) {
@@ -21,14 +20,19 @@ export function nivelUv(uv: number): string {
 
 @Component({
   selector: 'app-uv-badge',
-  imports: [DecimalPipe, TraducirPipe],
   templateUrl: './uv-badge.component.html',
   styleUrl: './uv-badge.component.scss',
 })
 export class UvBadgeComponent {
+  idiomas = inject(IdiomaService);
   uv = input<number | undefined>();
 
   nivel(): string {
     return nivelUv(this.uv() ?? 0);
+  }
+
+  // El indice sin decimales
+  numero(): number {
+    return Math.round(this.uv() ?? 0);
   }
 }

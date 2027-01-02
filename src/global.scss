@@ -50,6 +50,7 @@ ion-modal.panel-mapa {
   --alto-mapa: calc(min(720px, 92vh) - 56px);
 }
 
+// @media: estos estilos solo valen en pantallas estrechas (movil)
 @media (max-width: 767px) {
   ion-modal.panel {
     --width: 100%;

@@ -1,18 +1,18 @@
 <form [formGroup]="formulario" (ngSubmit)="enviar()">
   <ion-input
     formControlName="ciudad"
-    [label]="'buscar.etiqueta' | traducir"
+    [label]="idiomas.texto('buscar.etiqueta')"
     labelPlacement="floating"
     fill="outline"
-    [placeholder]="'buscar.placeholder' | traducir"
+    [placeholder]="idiomas.texto('buscar.placeholder')"
     autocomplete="off"
     enterkeyhint="search"
   ></ion-input>
   <ion-button type="submit" [disabled]="deshabilitado()">
     <ion-icon slot="start" name="search"></ion-icon>
-    {{ 'buscar.boton' | traducir }}
+    {{ idiomas.texto('buscar.boton') }}
   </ion-button>
 </form>
-@if (mostrarError) {
-  <p class="error">{{ textoError() | traducir }}</p>
+@if (ciudad.invalid && ciudad.touched) {
+  <p class="error">{{ idiomas.texto('buscar.error.corto') }}</p>
 }

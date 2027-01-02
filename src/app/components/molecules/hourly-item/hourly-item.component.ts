@@ -1,22 +1,22 @@
-import { DecimalPipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, input, inject } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { rainyOutline, speedometerOutline } from 'ionicons/icons';
 
 import type { Tiempo } from '../../../models/tiempo.model';
-import { FechaPipe } from '../../../pipes/fecha.pipe';
+import { IdiomaService } from '../../../services/idioma.service';
 import { TemperatureComponent } from '../../atoms/temperature/temperature.component';
 import { WeatherIconComponent } from '../../atoms/weather-icon/weather-icon.component';
 
 @Component({
   selector: 'app-hourly-item',
-  imports: [DecimalPipe, IonIcon, FechaPipe, TemperatureComponent, WeatherIconComponent],
+  imports: [IonIcon, TemperatureComponent, WeatherIconComponent],
   templateUrl: './hourly-item.component.html',
   styleUrl: './hourly-item.component.scss',
   host: { '[class.lista]': 'lista()', '[class.compacto]': 'compacto()' },
 })
 export class HourlyItemComponent {
+  idiomas = inject(IdiomaService);
   tiempo = input.required<Tiempo>();
   // En modo lista cada hora es una fila (ordenador)
   lista = input(false);

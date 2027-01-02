@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { Geolocation } from '@capacitor/geolocation';
 
 import { environment } from '../../environments/environment';
 import { buscarClima, elegirClima } from '../data/climas';
@@ -20,6 +21,7 @@ export interface Prevision {
   atardecer: Date;
 }
 
+// @Injectable: es un servicio. providedIn 'root': una sola copia para toda la app
 @Injectable({
   providedIn: 'root',
 })
@@ -29,7 +31,7 @@ export class PrevisionService {
   private geocoding = inject(GeocodingService);
   private ajustes = inject(AjustesService);
 
-  // Lo que responde cada peticion
+  // Lo que responde cada peticion. any: sin tipo concreto, porque la forma la decide la API
   private actual = signal<any>(null);
   private tramos = signal<any>(null); // { ciudad, lista }
   private datosAire = signal<any>(null);
@@ -51,8 +53,11 @@ export class PrevisionService {
     const tramos: Tiempo[] = respuesta.lista.map((item: any) => this.aTiempo(item, desfase));
     const ahora = this.aTiempo(actual, desfase);
     ahora.probLluvia = tramos[0].probLluvia;
-    // ?. devuelve undefined (en vez de fallar) si todavia no ha llegado el dato
-    ahora.uv = this.uvHoy()?.value;
+    // El indice UV llega en otra peticion, puede que todavia no este
+    const uvHoy = this.uvHoy();
+    if (uvHoy) {
+      ahora.uv = uvHoy.value;
+    }
 
     return {
       ciudad: respuesta.ciudad,
@@ -65,27 +70,31 @@ export class PrevisionService {
     };
   });
 
-  // ?? devuelve lo de la derecha cuando lo de la izquierda no existe
-  ciudad = computed(() => this.prevision()?.ciudad ?? null);
-
-  aire = computed(() => {
-    const dato = this.datosAire()?.list[0];
-    if (!dato) {
+  ciudad = computed(() => {
+    const prevision = this.prevision();
+    if (!prevision) {
       return null;
     }
+    return prevision.ciudad;
+  });
+
+  aire = computed(() => {
+    const respuesta = this.datosAire();
+    if (!respuesta) {
+      return null;
+    }
+    const dato = respuesta.list[0];
     return { indice: dato.main.aqi, componentes: dato.components };
   });
 
   // Uno de los 30 climas segun el tiempo de ahora (sin datos, despejado)
   clima = computed(() => {
-    const actual = this.prevision()?.actual;
-    if (!actual) {
+    const prevision = this.prevision();
+    if (!prevision) {
       return buscarClima('despejado');
     }
-    return buscarClima(elegirClima(actual));
+    return buscarClima(elegirClima(prevision.actual));
   });
-
-  textos = computed(() => this.clima().textos[this.idiomas.idioma()]);
 
   // Pide todo lo de una ciudad
   cargar(ciudad: Ciudad): void {
@@ -101,6 +110,7 @@ export class PrevisionService {
       lang: this.idiomas.idioma(),
     };
 
+    // subscribe lanza la peticion: next recibe la respuesta y error se ejecuta si falla
     this.http.get(URL + 'weather', { params: conIdioma }).subscribe({
       next: (resp) => this.actual.set(resp),
       error: () => this.fallo('error.clave'),
@@ -121,14 +131,29 @@ export class PrevisionService {
   // Carga el tiempo de donde esta el movil; si no se puede, el de la ultima ciudad
   miUbicacion(): void {
     this.cargando.set(true);
-    this.geocoding
-      .miUbicacion()
-      // then se ejecuta cuando ya tenemos la ciudad y catch si ha fallado
-      .then((ciudad) => this.cargar(ciudad))
-      .catch(() => {
-        this.cargar(this.ajustes.ultima());
-        this.error.set('error.ubicacion');
-      });
+    // El GPS tarda: then se ejecuta cuando responde y catch si falla o no hay permiso
+    Geolocation.getCurrentPosition()
+      .then((posicion) => this.cargarCoordenadas(posicion.coords.latitude, posicion.coords.longitude))
+      .catch(() => this.sinUbicacion());
+  }
+
+  // Pregunta que ciudad hay en esas coordenadas y carga su tiempo
+  private cargarCoordenadas(lat: number, lon: number): void {
+    this.geocoding.porCoordenadas(lat, lon).subscribe({
+      next: (lista) => {
+        const ciudad = this.geocoding.aCiudad(lista[0]);
+        // Nos quedamos con las coordenadas exactas del movil
+        ciudad.lat = lat;
+        ciudad.lon = lon;
+        this.cargar(ciudad);
+      },
+      error: () => this.sinUbicacion(),
+    });
+  }
+
+  private sinUbicacion(): void {
+    this.cargar(this.ajustes.ultima());
+    this.error.set('error.ubicacion');
   }
 
   private fallo(clave: string): void {
@@ -142,25 +167,34 @@ export class PrevisionService {
     return new Date((segundos + desfase) * 1000);
   }
 
-  // Sirve para el tiempo actual y para cada tramo, que vienen casi igual
+  // Sirve para el tiempo actual y para cada tramo, que vienen casi igual.
+  // Math.round devuelve el numero sin decimales (2.6 -> 3)
   private aTiempo(dato: any, desfase: number): Tiempo {
+    // Lluvia y nieve solo vienen si las hay: por 1 hora (ahora) o por 3 (tramos)
+    let lluvia = 0;
+    if (dato.rain) {
+      lluvia = dato.rain['1h'] ?? dato.rain['3h'] ?? 0;
+    }
+    let nieve = 0;
+    if (dato.snow) {
+      nieve = dato.snow['1h'] ?? dato.snow['3h'] ?? 0;
+    }
+
     return {
       fecha: this.fecha(dato.dt, desfase),
-      temp: dato.main.temp,
-      sensacion: dato.main.feels_like,
+      temp: Math.round(dato.main.temp),
+      sensacion: Math.round(dato.main.feels_like),
       humedad: dato.main.humidity,
       presion: dato.main.pressure,
-      vientoKmh: dato.wind.speed * 3.6,
-      // Math.round devuelve el numero redondeado. ?? 0 pone 0 si la API no manda el dato
-      rafagaKmh: (dato.wind.gust ?? 0) * 3.6,
+      vientoKmh: Math.round(dato.wind.speed * 3.6), // de m/s a km/h
+      rafagaKmh: Math.round((dato.wind.gust ?? 0) * 3.6),
       vientoGrados: dato.wind.deg,
-      probLluvia: Math.round((dato.pop ?? 0) * 100),
-      // Lluvia mas nieve: en el tiempo actual viene por 1 hora y en los tramos por 3
-      precipitacionMm: (dato.rain?.['1h'] ?? dato.rain?.['3h'] ?? 0) + (dato.snow?.['1h'] ?? dato.snow?.['3h'] ?? 0),
+      probLluvia: Math.round((dato.pop ?? 0) * 100), // de 0-1 a 0-100
+      precipitacionMm: Math.round((lluvia + nieve) * 10) / 10, // con un decimal
       icono: dato.weather[0].icon,
       condicion: dato.weather[0].id,
       descripcion: dato.weather[0].description,
-      visibilidadKm: dato.visibility / 1000,
+      visibilidadKm: Math.round(dato.visibility / 100) / 10, // de metros a km, con un decimal
       nubes: dato.clouds.all,
     };
   }

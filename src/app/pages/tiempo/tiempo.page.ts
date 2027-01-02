@@ -15,7 +15,6 @@ import { HeroTiempoComponent } from '../../components/organisms/hero-tiempo/hero
 import { HourlyForecastComponent } from '../../components/organisms/hourly-forecast/hourly-forecast.component';
 import { WeatherTemplateComponent } from '../../components/templates/weather-template/weather-template.component';
 import { dibujoDe } from '../../data/climas';
-import { TraducirPipe } from '../../pipes/traducir.pipe';
 import { AjustesService } from '../../services/ajustes.service';
 import { IdiomaService } from '../../services/idioma.service';
 import { PrevisionService } from '../../services/prevision.service';
@@ -37,36 +36,26 @@ import { PrevisionService } from '../../services/prevision.service';
     CabeceraVentanaComponent,
     PanelAjustesComponent,
     StatusMessageComponent,
-    TraducirPipe,
   ],
   templateUrl: './tiempo.page.html',
   styleUrl: './tiempo.page.scss',
-  host: {
-    // join devuelve los 3 colores separados por comas, para el degradado
-    '[style.--cielo]': '"linear-gradient(" + clima().cielo.join(",") + ")"',
-    '[style.--acento]': 'clima().acento',
-    '[style.--hoja]': 'clima().fondoHoja',
-    '[style.--texto]': 'clima().textoHoja',
-  },
 })
 export class TiempoPage implements OnInit {
-  private idiomas = inject(IdiomaService);
+  idiomas = inject(IdiomaService);
   previsiones = inject(PrevisionService);
   ajustes = inject(AjustesService);
 
   // El fondo y los colores de la pagina y la tarjeta del Pokemon salen del clima actual
   clima = this.previsiones.clima;
 
-  // "Fuego · Volador"
-  tipos(): string {
-    // map devuelve los tipos traducidos y join los une en un solo texto
-    return this.clima()
-      .pokemon.tipos.map((tipo) => this.idiomas.t('tipo.' + tipo))
-      .join(' · ');
+  // Los 3 colores del cielo forman el degradado de arriba a abajo
+  fondo(): string {
+    const cielo = this.clima().cielo;
+    return 'linear-gradient(' + cielo[0] + ', ' + cielo[1] + ', ' + cielo[2] + ')';
   }
 
   dibujo(): string {
-    return dibujoDe(this.clima().pokemon.id);
+    return dibujoDe(this.clima().numero);
   }
 
   // Al abrir: mi ubicacion (si esta en ajustes) o la ultima ciudad vista

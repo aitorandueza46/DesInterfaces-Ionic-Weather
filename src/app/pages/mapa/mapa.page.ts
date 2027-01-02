@@ -1,13 +1,13 @@
-import type { ElementRef, OnDestroy } from '@angular/core';
-import { Component, inject, signal, viewChild } from '@angular/core';
+import type { OnDestroy } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonContent, IonModal } from '@ionic/angular';
 import * as L from 'leaflet';
 
 import { environment } from '../../../environments/environment';
 import { CabeceraVentanaComponent } from '../../components/molecules/cabecera-ventana/cabecera-ventana.component';
-import { TraducirPipe } from '../../pipes/traducir.pipe';
 import { AjustesService } from '../../services/ajustes.service';
+import { IdiomaService } from '../../services/idioma.service';
 import { PrevisionService } from '../../services/prevision.service';
 
 // Capas del mapa de OpenWeather
@@ -22,11 +22,12 @@ const CAPAS = [
 // El mapa del tiempo con capas. Se ve como una ventana sobre la pantalla del tiempo
 @Component({
   selector: 'app-mapa',
-  imports: [IonModal, IonContent, CabeceraVentanaComponent, TraducirPipe],
+  imports: [IonModal, IonContent, CabeceraVentanaComponent],
   templateUrl: './mapa.page.html',
   styleUrl: './mapa.page.scss',
 })
 export class MapaPage implements OnDestroy {
+  idiomas = inject(IdiomaService);
   abierto = signal(true);
   capas = CAPAS;
   capaActiva = CAPAS[0].id;
@@ -34,34 +35,45 @@ export class MapaPage implements OnDestroy {
   private previsiones = inject(PrevisionService);
   private router = inject(Router);
   private ajustes = inject(AjustesService);
-  // viewChild devuelve el elemento del HTML marcado con #mapa
-  private contenedor = viewChild<ElementRef<HTMLDivElement>>('mapa');
-  private mapa?: L.Map;
-  private capaTiempo?: L.TileLayer;
+  // any: los objetos de la libreria Leaflet (su nombre corto es L)
+  private mapa: any;
+  private capaTiempo: any;
 
   // Se llama cuando la ventana ya esta abierta (antes el mapa no tiene tamano)
   crearMapa(): void {
+    // La ciudad que se esta viendo; si todavia no hay, la ultima guardada
     const ciudad = this.previsiones.ciudad() ?? this.ajustes.ultima();
-    const centro: L.LatLngTuple = [ciudad.lat, ciudad.lon];
-    // Funciones de Leaflet: L.map crea el mapa, setView lo centra y addTo le anade cosas
-    this.mapa = L.map(this.contenedor()!.nativeElement, { zoomControl: false }).setView(centro, 7);
+
+    // 1. Crea el mapa dentro del <div id="mapa">, centrado en la ciudad y con zoom 7
+    this.mapa = L.map('mapa', { zoomControl: false }).setView([ciudad.lat, ciudad.lon], 7);
+
+    // 2. Los botones + y - arriba a la derecha
     L.control.zoom({ position: 'topright' }).addTo(this.mapa);
+
+    // 3. El dibujo del mapa son cuadrados de OpenStreetMap.
+    //    Leaflet cambia {z} por el zoom y {x} {y} por la posicion de cada cuadrado
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '© OpenStreetMap',
       maxZoom: 12,
     }).addTo(this.mapa);
-    L.circleMarker(centro, { radius: 8, color: '#fff', weight: 3, fillColor: '#2f6bff', fillOpacity: 1 }).addTo(
-      this.mapa,
-    );
+
+    // 4. Un circulo azul que marca la ciudad
+    const marca = { radius: 8, color: '#fff', weight: 3, fillColor: '#2f6bff', fillOpacity: 1 };
+    L.circleMarker([ciudad.lat, ciudad.lon], marca).addTo(this.mapa);
+
+    // 5. Encima, la capa del tiempo
     this.cambiarCapa(this.capaActiva);
   }
 
   cambiarCapa(id: string): void {
     this.capaActiva = id;
-    // remove quita la capa anterior (?. no hace nada si no habia)
-    this.capaTiempo?.remove();
+    // Quita la capa anterior, si habia
+    if (this.capaTiempo) {
+      this.capaTiempo.remove();
+    }
+    // Otros cuadrados, de OpenWeather, semitransparentes para que se vea el mapa debajo
     const url = environment.tilesUrl + '/map/' + id + '/{z}/{x}/{y}.png?appid=' + environment.apiKey;
-    this.capaTiempo = L.tileLayer(url, { opacity: 0.7, maxZoom: 12 }).addTo(this.mapa!);
+    this.capaTiempo = L.tileLayer(url, { opacity: 0.7, maxZoom: 12 }).addTo(this.mapa);
   }
 
   // Al cerrarse la ventana se vuelve a la pantalla del tiempo
@@ -69,7 +81,10 @@ export class MapaPage implements OnDestroy {
     this.router.navigateByUrl('/tiempo');
   }
 
+  // Al salir se borra el mapa para liberar memoria
   ngOnDestroy(): void {
-    this.mapa?.remove();
+    if (this.mapa) {
+      this.mapa.remove();
+    }
   }
 }

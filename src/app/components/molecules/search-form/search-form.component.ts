@@ -1,43 +1,40 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { IonButton, IonIcon, IonInput } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { search } from 'ionicons/icons';
 
-import { TraducirPipe } from '../../../pipes/traducir.pipe';
+import { IdiomaService } from '../../../services/idioma.service';
 
 @Component({
   selector: 'app-search-form',
-  imports: [ReactiveFormsModule, IonInput, IonButton, IonIcon, TraducirPipe],
+  imports: [ReactiveFormsModule, IonInput, IonButton, IonIcon],
   templateUrl: './search-form.component.html',
   styleUrl: './search-form.component.scss',
 })
 export class SearchFormComponent {
+  idiomas = inject(IdiomaService);
   deshabilitado = input(false);
   buscar = output<string>();
 
-  ciudad = new FormControl('', [Validators.required, Validators.minLength(2)]);
-  formulario = new FormGroup({ ciudad: this.ciudad });
-  mostrarError = false;
+  formulario = new FormGroup({
+    ciudad: new FormControl('', [Validators.required, Validators.minLength(2)]),
+  });
 
   constructor() {
     addIcons({ search });
   }
 
-  textoError(): string {
-    // hasError devuelve true si el campo falla esa validacion
-    if (this.ciudad.hasError('required')) {
-      return 'buscar.error.vacio';
-    }
-    return 'buscar.error.corto';
+  get ciudad(): FormControl<string | null> {
+    return this.formulario.controls.ciudad;
   }
 
   enviar(): void {
-    this.mostrarError = this.ciudad.invalid;
-    if (this.ciudad.invalid) {
+    if (this.formulario.invalid) {
+      this.formulario.markAllAsTouched();
       return;
     }
-    // emit avisa al padre; trim devuelve el texto sin espacios al principio ni al final
-    this.buscar.emit(this.ciudad.value!.trim());
+    // emit avisa al padre. trim devuelve el texto sin espacios al principio ni al final
+    this.buscar.emit(String(this.ciudad.value).trim());
   }
 }

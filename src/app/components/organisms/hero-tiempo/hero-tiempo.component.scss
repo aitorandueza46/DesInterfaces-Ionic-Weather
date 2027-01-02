@@ -10,7 +10,7 @@
 
 .reloj,
 .fecha,
-.frase-pc {
+.pokemon-nombre {
   display: none;
 }
 
@@ -39,9 +39,9 @@
   opacity: 0.9;
 }
 
-.animo {
+.pokemon-nombre {
   @include fila(6px);
-  display: inline-flex;
+  display: none;
   margin-top: 10px;
   padding: 4px 12px;
   border-radius: 20px;
@@ -51,7 +51,7 @@
   text-shadow: none;
 }
 
-// Ordenador: reloj y fecha grandes
+// @media: estos estilos solo valen en pantallas de 1000px o mas (ordenador)
 @media (min-width: 1000px) {
   .reloj {
     display: block;
@@ -79,10 +79,6 @@
     font-weight: 600;
   }
 
-  .frase-pc {
-    display: inline;
-  }
-
   .extremos {
     max-width: none;
     gap: 2px 18px;
@@ -90,7 +86,8 @@
     font-size: 1rem;
   }
 
-  .animo {
+  .pokemon-nombre {
+    display: inline-flex;
     font-size: 0.95rem;
     margin: 10px 0 0;
   }

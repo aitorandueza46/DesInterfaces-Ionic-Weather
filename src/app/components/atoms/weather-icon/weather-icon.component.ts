@@ -4,7 +4,7 @@ import { addIcons } from 'ionicons';
 import { cloud, cloudy, cloudyNight, moon, partlySunny, rainy, snow, sunny, thunderstorm, water } from 'ionicons/icons';
 
 // Primeras cifras del icono de OpenWeather -> [ionicon, color]
-const ICONOS: Record<string, [string, string]> = {
+const ICONOS: any = {
   '01': ['sunny', 'sol'],
   '01n': ['moon', 'nube'],
   '02': ['partly-sunny', 'sol'],
@@ -34,7 +34,7 @@ export class WeatherIconComponent {
   }
 
   // [nombre del icono, color]. De noche algunos tienen el suyo
-  icono(): [string, string] {
+  icono(): string[] {
     // slice(0, 2) devuelve las dos primeras letras: '10d' -> '10'
     return ICONOS[this.codigo()] ?? ICONOS[this.codigo().slice(0, 2)];
   }

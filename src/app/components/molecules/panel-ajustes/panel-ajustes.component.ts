@@ -2,16 +2,13 @@ import { Component, inject } from '@angular/core';
 import { IonItem, IonLabel, IonList, IonListHeader, IonSegment, IonSegmentButton, IonToggle } from '@ionic/angular';
 
 import { CLIMAS, dibujoDe } from '../../../data/climas';
-import type { Idioma } from '../../../i18n/textos';
 import { IDIOMAS } from '../../../i18n/textos';
-import { TraducirPipe } from '../../../pipes/traducir.pipe';
-import type { AspectoPokemon } from '../../../services/ajustes.service';
 import { AjustesService } from '../../../services/ajustes.service';
 import { IdiomaService } from '../../../services/idioma.service';
 
 @Component({
   selector: 'app-panel-ajustes',
-  imports: [IonList, IonListHeader, IonItem, IonLabel, IonSegment, IonSegmentButton, IonToggle, TraducirPipe],
+  imports: [IonList, IonListHeader, IonItem, IonLabel, IonSegment, IonSegmentButton, IonToggle],
   templateUrl: './panel-ajustes.component.html',
   styleUrl: './panel-ajustes.component.scss',
 })
@@ -22,11 +19,11 @@ export class PanelAjustesComponent {
   lista = IDIOMAS;
   dibujo = dibujoDe;
 
-  cambiarIdioma(valor: string | number | undefined): void {
-    this.idiomas.cambiar(valor as Idioma);
+  cambiarIdioma(valor: any): void {
+    this.idiomas.cambiar(valor);
   }
 
-  cambiarAspecto(valor: string | number | undefined): void {
-    this.ajustes.cambiarAspecto(valor as AspectoPokemon);
+  cambiarAspecto(valor: any): void {
+    this.ajustes.cambiarAspecto(valor);
   }
 }

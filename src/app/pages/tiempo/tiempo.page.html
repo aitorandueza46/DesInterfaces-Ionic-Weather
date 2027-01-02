@@ -1,7 +1,16 @@
-<app-weather-template>
+<!-- Las variables CSS (--acento...) cambian con el clima y las usan los estilos -->
+<app-weather-template
+  [style.--acento]="clima().acento"
+  [style.--hoja]="clima().fondoHoja"
+  [style.--texto]="clima().textoHoja"
+>
   <!-- Paisaje + barra superior + temperatura -->
   <section escena class="escena">
-    <app-escena-clima></app-escena-clima>
+    <app-escena-clima
+      [style.background]="fondo()"
+      [style.--colina-1]="clima().colinas[0]"
+      [style.--colina-2]="clima().colinas[1]"
+    ></app-escena-clima>
 
     <app-barra-tiempo class="barra"></app-barra-tiempo>
 
@@ -11,16 +20,15 @@
   <!-- Datos: hoja inferior en el movil, cristal sobre el paisaje en el ordenador -->
   <section datos class="hoja">
     @if (previsiones.error()) {
-    <app-status-message tipo="error" [texto]="previsiones.error() | traducir"></app-status-message>
+    <app-status-message tipo="error" [texto]="idiomas.texto(previsiones.error())"></app-status-message>
     } @if (previsiones.cargando()) {
-    <app-status-message tipo="cargando" [texto]="'cargando' | traducir"></app-status-message>
+    <app-status-message tipo="cargando" [texto]="idiomas.texto('cargando')"></app-status-message>
     } @if (previsiones.prevision(); as prevision) {
     <div class="tarjeta-pokemon">
-      <img [src]="dibujo()" [alt]="clima().pokemon.nombre" />
+      <img [src]="dibujo()" [alt]="clima().pokemon" />
       <div>
-        <strong>{{ clima().pokemon.nombre }}</strong>
-        <small>{{ tipos() }}</small>
-        <small>{{ previsiones.textos()[2] }}</small>
+        <strong>{{ clima().pokemon }}</strong>
+        <small>{{ clima().tipo[idiomas.idioma()] }}</small>
       </div>
     </div>
 
@@ -28,7 +36,7 @@
     <app-detalles-tiempo class="detalles"></app-detalles-tiempo>
 
     <div class="horas">
-      <h3>{{ 'prevision.proximas' | traducir }}</h3>
+      <h3>{{ idiomas.texto('prevision.proximas') }}</h3>
       <app-hourly-forecast class="solo-movil" [tramos]="prevision.proximas"></app-hourly-forecast>
       <app-hourly-forecast class="solo-pc" [lista]="true" [tramos]="prevision.proximas"></app-hourly-forecast>
     </div>

@@ -8,9 +8,9 @@ import { StatusMessageComponent } from '../../components/atoms/status-message/st
 import { CabeceraVentanaComponent } from '../../components/molecules/cabecera-ventana/cabecera-ventana.component';
 import { SearchFormComponent } from '../../components/molecules/search-form/search-form.component';
 import type { Ciudad } from '../../models/tiempo.model';
-import { TraducirPipe } from '../../pipes/traducir.pipe';
 import { AjustesService } from '../../services/ajustes.service';
 import { GeocodingService } from '../../services/geocoding.service';
+import { IdiomaService } from '../../services/idioma.service';
 import { PrevisionService } from '../../services/prevision.service';
 
 // Buscar ciudades: por nombre, con mi ubicacion o entre las guardadas. Se ve como una ventana
@@ -25,7 +25,6 @@ import { PrevisionService } from '../../services/prevision.service';
     IonLabel,
     IonButton,
     IonIcon,
-    TraducirPipe,
     CabeceraVentanaComponent,
     SearchFormComponent,
     StatusMessageComponent,
@@ -34,6 +33,7 @@ import { PrevisionService } from '../../services/prevision.service';
   styleUrl: './lugares.page.scss',
 })
 export class LugaresPage {
+  idiomas = inject(IdiomaService);
   abierto = signal(true);
   // Ciudades parecidas entre las que elegir (si la busqueda da mas de una)
   candidatas = signal<Ciudad[]>([]);
@@ -55,7 +55,12 @@ export class LugaresPage {
   buscar(texto: string): void {
     this.candidatas.set([]);
     this.previsiones.error.set('');
-    this.geocoding.buscar(texto).subscribe((ciudades) => {
+    this.geocoding.buscar(texto).subscribe((respuesta) => {
+      const ciudades: Ciudad[] = [];
+      for (const dato of respuesta) {
+        ciudades.push(this.geocoding.aCiudad(dato));
+      }
+
       if (ciudades.length === 0) {
         this.previsiones.error.set('error.ciudad');
       } else if (ciudades.length === 1) {

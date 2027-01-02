@@ -1,6 +1,6 @@
 <ion-list>
   <ion-item>
-    <ion-label>{{ 'ajustes.idioma' | traducir }}</ion-label>
+    <ion-label>{{ idiomas.texto('ajustes.idioma') }}</ion-label>
     <ion-segment class="idioma" [value]="idiomas.idioma()" (ionChange)="cambiarIdioma($event.detail.value)">
       @for (idioma of lista; track idioma) {
         <ion-segment-button [value]="idioma">
@@ -11,16 +11,16 @@
   </ion-item>
 
   <ion-item>
-    <ion-label>{{ 'ajustes.aspecto' | traducir }}</ion-label>
+    <ion-label>{{ idiomas.texto('ajustes.aspecto') }}</ion-label>
     <ion-segment class="corto" [value]="ajustes.aspecto()" (ionChange)="cambiarAspecto($event.detail.value)">
-      <ion-segment-button value="arte">{{ 'ajustes.arte' | traducir }}</ion-segment-button>
-      <ion-segment-button value="pixel">{{ 'ajustes.pixel' | traducir }}</ion-segment-button>
+      <ion-segment-button value="arte">{{ idiomas.texto('ajustes.arte') }}</ion-segment-button>
+      <ion-segment-button value="pixel">{{ idiomas.texto('ajustes.pixel') }}</ion-segment-button>
     </ion-segment>
   </ion-item>
 
   <ion-item>
     <ion-toggle [checked]="ajustes.animaciones()" (ionChange)="ajustes.cambiarAnimaciones($event.detail.checked)">
-      {{ 'ajustes.animaciones' | traducir }}
+      {{ idiomas.texto('ajustes.animaciones') }}
     </ion-toggle>
   </ion-item>
 
@@ -29,17 +29,17 @@
       [checked]="ajustes.abrirConUbicacion()"
       (ionChange)="ajustes.cambiarAbrirConUbicacion($event.detail.checked)"
     >
-      {{ 'ajustes.ubicacion' | traducir }}
+      {{ idiomas.texto('ajustes.ubicacion') }}
     </ion-toggle>
   </ion-item>
 
-  <ion-list-header>{{ 'ajustes.climas' | traducir }} ({{ climas.length }})</ion-list-header>
+  <ion-list-header>{{ idiomas.texto('ajustes.climas') }} ({{ climas.length }})</ion-list-header>
   @for (clima of climas; track clima.clave) {
     <ion-item>
-      <img slot="start" [src]="dibujo(clima.pokemon.id)" [alt]="clima.pokemon.nombre" />
+      <img slot="start" [src]="dibujo(clima.numero)" [alt]="clima.pokemon" />
       <ion-label>
-        <h3>{{ clima.textos[idiomas.idioma()][0] }}</h3>
-        <p>{{ clima.pokemon.nombre }}</p>
+        <h3>{{ clima.nombre[idiomas.idioma()] }}</h3>
+        <p>{{ clima.pokemon }}</p>
       </ion-label>
     </ion-item>
   }

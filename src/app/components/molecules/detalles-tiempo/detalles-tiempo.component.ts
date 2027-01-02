@@ -1,11 +1,9 @@
-import { DecimalPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { chevronDown, moonOutline, sunnyOutline } from 'ionicons/icons';
 
-import { FechaPipe } from '../../../pipes/fecha.pipe';
-import { TraducirPipe } from '../../../pipes/traducir.pipe';
+import { IdiomaService } from '../../../services/idioma.service';
 import type { Prevision } from '../../../services/prevision.service';
 import { PrevisionService } from '../../../services/prevision.service';
 
@@ -23,12 +21,13 @@ const CONTAMINANTES = [
 
 @Component({
   selector: 'app-detalles-tiempo',
-  imports: [DecimalPipe, IonIcon, FechaPipe, TraducirPipe],
+  imports: [IonIcon],
   templateUrl: './detalles-tiempo.component.html',
   styleUrl: './detalles-tiempo.component.scss',
 })
 export class DetallesTiempoComponent {
-  private previsiones = inject(PrevisionService);
+  idiomas = inject(IdiomaService);
+  previsiones = inject(PrevisionService);
   aire = this.previsiones.aire;
   abierto = signal<Panel>('');
   contaminantes = CONTAMINANTES;
@@ -37,17 +36,17 @@ export class DetallesTiempoComponent {
     addIcons({ chevronDown, moonOutline, sunnyOutline });
   }
 
-  // La pagina solo pinta esta seccion cuando ya hay prevision
-  prevision(): Prevision {
-    return this.previsiones.prevision()!;
-  }
-
   alternar(panel: Panel): void {
     if (this.abierto() === panel) {
       this.abierto.set('');
     } else {
       this.abierto.set(panel);
     }
+  }
+
+  // Los microgramos con un decimal
+  redondear(valor: number): number {
+    return Math.round(valor * 10) / 10;
   }
 
   // De 1 (bueno) a 5 (muy malo): uno mas por cada limite superado
@@ -62,16 +61,17 @@ export class DetallesTiempoComponent {
   }
 
   // Cuanto dura el dia: "8 h 37 min"
-  duracion(): string {
+  duracion(prevision: Prevision): string {
     // getTime devuelve la fecha en milisegundos; 60000 son un minuto
-    const minutos = Math.round((this.prevision().atardecer.getTime() - this.prevision().amanecer.getTime()) / 60000);
+    const minutos = Math.round((prevision.atardecer.getTime() - prevision.amanecer.getTime()) / 60000);
     return Math.floor(minutos / 60) + ' h ' + (minutos % 60) + ' min';
   }
 
   // Donde esta el sol ahora, de 0 a 100
-  posicionSol(): number {
-    const { actual, amanecer, atardecer } = this.prevision();
-    const parte = (actual.fecha.getTime() - amanecer.getTime()) / (atardecer.getTime() - amanecer.getTime());
+  posicionSol(prevision: Prevision): number {
+    const pasado = prevision.actual.fecha.getTime() - prevision.amanecer.getTime();
+    const total = prevision.atardecer.getTime() - prevision.amanecer.getTime();
+    const parte = pasado / total;
     if (parte < 0) {
       return 0; // de noche, antes de amanecer
     }

@@ -1,7 +1,7 @@
-<app-efectos-clima [efectos]="clima().efectos" [activo]="animaciones()"></app-efectos-clima>
+<app-efectos-clima [efectos]="clima().efectos" [class.quieto]="!ajustes.animaciones()"></app-efectos-clima>
 <i class="colina izquierda"></i>
 <i class="colina derecha"></i>
 <i class="colina centro"></i>
-<div class="pokemon" [class.quieto]="!animaciones()" [class.es-pixel]="aspecto() === 'pixel'">
-  <img [src]="dibujo()" [alt]="clima().pokemon.nombre" [class]="aspecto()" />
+<div class="pokemon" [class.quieto]="!ajustes.animaciones()" [class.es-pixel]="ajustes.aspecto() === 'pixel'">
+  <img [src]="dibujo()" [alt]="clima().pokemon" [class]="ajustes.aspecto()" />
 </div>

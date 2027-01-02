@@ -12,7 +12,6 @@
   position: relative;
   height: 520px;
   overflow: hidden;
-  background: var(--cielo);
 }
 
 .barra {
@@ -86,6 +85,7 @@
 }
 
 // ---------- ordenador: todo sobre un solo fondo ----------
+// @media: solo en pantallas de 1000px o mas
 @media (min-width: 1000px) {
   .escena {
     position: absolute;
@@ -177,6 +177,7 @@
   }
 }
 
+// Pantallas muy grandes: todo se ve mas grande
 @media (min-width: 1700px) and (min-height: 900px) {
   :host {
     --escala: 1.25;

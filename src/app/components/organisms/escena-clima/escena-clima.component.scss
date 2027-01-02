@@ -1,3 +1,5 @@
+// absolute: se coloca encima de lo de detras. inset 0: ocupa todo el hueco.
+// z-index: el numero mas alto queda delante
 :host {
   position: absolute;
   inset: 0;
@@ -80,6 +82,7 @@
   animation: sombra 4.5s ease-in-out infinite;
 }
 
+// Movimiento: sube y baja
 @keyframes flotar {
   50% {
     transform: translateY(-9px);

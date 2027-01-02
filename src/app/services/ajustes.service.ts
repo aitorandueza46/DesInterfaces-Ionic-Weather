@@ -2,12 +2,11 @@ import { Injectable, signal } from '@angular/core';
 
 import type { Ciudad } from '../models/tiempo.model';
 
-export type AspectoPokemon = 'arte' | 'pixel';
-
 // La primera vez la app abre en Pamplona, que ya viene guardada como favorita
 const PAMPLONA: Ciudad = { nombre: 'Pamplona', pais: 'ES', region: 'Navarre', lat: 42.8182, lon: -1.6432 };
 
-// Ajustes, favoritos y ultima ciudad. Todo se guarda en el dispositivo
+// Ajustes, favoritos y ultima ciudad. Todo se guarda en el dispositivo.
+// @Injectable: es un servicio. providedIn 'root': una sola copia para toda la app
 @Injectable({
   providedIn: 'root',
 })
@@ -15,14 +14,14 @@ export class AjustesService {
   // ?? devuelve lo de la derecha si todavia no hay nada guardado
   private guardado = this.leer('ajustes') ?? {};
 
-  aspecto = signal<AspectoPokemon>(this.guardado.aspecto ?? 'arte');
+  aspecto = signal<string>(this.guardado.aspecto ?? 'arte'); // 'arte' o 'pixel'
   animaciones = signal<boolean>(this.guardado.animaciones ?? true);
   abrirConUbicacion = signal<boolean>(this.guardado.abrirConUbicacion ?? false);
   guardados = signal<Ciudad[]>(this.leer('lugares') ?? [PAMPLONA]);
   // La ventana de ajustes la abre la barra de arriba y la pinta la pagina
   ventanaAbierta = signal(false);
 
-  cambiarAspecto(valor: AspectoPokemon): void {
+  cambiarAspecto(valor: string): void {
     this.aspecto.set(valor);
     this.guardar();
   }
@@ -38,21 +37,28 @@ export class AjustesService {
   }
 
   esGuardado(ciudad: Ciudad): boolean {
-    // some devuelve true si alguna ciudad de la lista cumple la condicion
-    return this.guardados().some((c) => this.mismoSitio(c, ciudad));
+    for (const otra of this.guardados()) {
+      if (this.mismoSitio(otra, ciudad)) {
+        return true;
+      }
+    }
+    return false;
   }
 
-  // Si esta guardado lo quita; si no, lo guarda
+  // Si esta guardada la quita; si no, la guarda
   alternar(ciudad: Ciudad): void {
-    if (this.esGuardado(ciudad)) {
-      // filter devuelve la lista sin esa ciudad
-      this.guardados.update((lista) => lista.filter((c) => !this.mismoSitio(c, ciudad)));
-    } else {
-      // Devuelve una lista nueva: las que habia (...lista) y la ciudad
-      this.guardados.update((lista) => [...lista, ciudad]);
+    const lista: Ciudad[] = [];
+    for (const otra of this.guardados()) {
+      if (!this.mismoSitio(otra, ciudad)) {
+        lista.push(otra);
+      }
     }
-    // localStorage solo guarda texto: JSON.stringify devuelve el objeto como texto
-    localStorage.setItem('lugares', JSON.stringify(this.guardados()));
+    if (!this.esGuardado(ciudad)) {
+      lista.push(ciudad);
+    }
+    this.guardados.set(lista);
+    // localStorage solo guarda texto: JSON.stringify convierte el objeto en texto
+    localStorage.setItem('lugares', JSON.stringify(lista));
   }
 
   recordarUltima(ciudad: Ciudad): void {
@@ -76,8 +82,13 @@ export class AjustesService {
     localStorage.setItem('ajustes', JSON.stringify(datos));
   }
 
+  // Devuelve lo guardado con esa clave, o null si no hay nada
   private leer(clave: string): any {
-    // JSON.parse devuelve el objeto a partir del texto guardado (o null si no hay)
-    return JSON.parse(localStorage.getItem(clave) ?? 'null');
+    const texto = localStorage.getItem(clave);
+    if (texto === null) {
+      return null;
+    }
+    // JSON.parse hace lo contrario que stringify: del texto saca el objeto
+    return JSON.parse(texto);
   }
 }
