@@ -47,21 +47,25 @@ export class PrevisionService {
       return null;
     }
     const desfase: number = actual.timezone;
+    // map devuelve otra lista: cada tramo de la API convertido a Tiempo
     const tramos: Tiempo[] = respuesta.lista.map((item: any) => this.aTiempo(item, desfase));
     const ahora = this.aTiempo(actual, desfase);
     ahora.probLluvia = tramos[0].probLluvia;
+    // ?. devuelve undefined (en vez de fallar) si todavia no ha llegado el dato
     ahora.uv = this.uvHoy()?.value;
 
     return {
       ciudad: respuesta.ciudad,
       actual: ahora,
       dias: this.porDias(ahora, tramos, desfase),
+      // slice(0, 8) devuelve los 8 primeros (24 horas)
       proximas: tramos.slice(0, 8),
       amanecer: this.fecha(actual.sys.sunrise, desfase),
       atardecer: this.fecha(actual.sys.sunset, desfase),
     };
   });
 
+  // ?? devuelve lo de la derecha cuando lo de la izquierda no existe
   ciudad = computed(() => this.prevision()?.ciudad ?? null);
 
   aire = computed(() => {
@@ -89,7 +93,13 @@ export class PrevisionService {
     this.cargando.set(true);
     this.error.set('');
     const params = { lat: ciudad.lat, lon: ciudad.lon, appid: environment.apiKey };
-    const conIdioma = { ...params, units: 'metric', lang: this.idiomas.idioma() };
+    const conIdioma = {
+      lat: ciudad.lat,
+      lon: ciudad.lon,
+      appid: environment.apiKey,
+      units: 'metric',
+      lang: this.idiomas.idioma(),
+    };
 
     this.http.get(URL + 'weather', { params: conIdioma }).subscribe({
       next: (resp) => this.actual.set(resp),
@@ -102,7 +112,9 @@ export class PrevisionService {
     this.http.get(URL + 'air_pollution', { params }).subscribe((resp) => this.datosAire.set(resp));
     this.http.get(URL + 'uvi', { params }).subscribe((resp) => this.uvHoy.set(resp));
     this.http
-      .get<any[]>(URL + 'uvi/forecast', { params: { ...params, cnt: 5 } })
+      .get<any[]>(URL + 'uvi/forecast', {
+        params: { lat: ciudad.lat, lon: ciudad.lon, appid: environment.apiKey, cnt: 5 },
+      })
       .subscribe((resp) => this.uvDias.set(resp));
   }
 
@@ -111,6 +123,7 @@ export class PrevisionService {
     this.cargando.set(true);
     this.geocoding
       .miUbicacion()
+      // then se ejecuta cuando ya tenemos la ciudad y catch si ha fallado
       .then((ciudad) => this.cargar(ciudad))
       .catch(() => {
         this.cargar(this.ajustes.ultima());
@@ -125,6 +138,7 @@ export class PrevisionService {
 
   // La API da segundos; se suma el desfase para tener la hora de la ciudad
   private fecha(segundos: number, desfase: number): Date {
+    // Devuelve una fecha. Date la quiere en milisegundos, por eso * 1000
     return new Date((segundos + desfase) * 1000);
   }
 
@@ -137,6 +151,7 @@ export class PrevisionService {
       humedad: dato.main.humidity,
       presion: dato.main.pressure,
       vientoKmh: dato.wind.speed * 3.6,
+      // Math.round devuelve el numero redondeado. ?? 0 pone 0 si la API no manda el dato
       rafagaKmh: (dato.wind.gust ?? 0) * 3.6,
       vientoGrados: dato.wind.deg,
       probLluvia: Math.round((dato.pop ?? 0) * 100),
@@ -150,46 +165,67 @@ export class PrevisionService {
     };
   }
 
-  // "2026-12-30", para saber de que dia es cada tramo
-  private diaDe(fecha: Date): string {
-    return fecha.toISOString().slice(0, 10);
-  }
-
   // Hoy y los 4 dias siguientes
   private porDias(ahora: Tiempo, tramos: Tiempo[], desfase: number): Dia[] {
-    const fechas: string[] = [];
-    for (const tiempo of [ahora, ...tramos]) {
-      if (!fechas.includes(this.diaDe(tiempo.fecha))) {
-        fechas.push(this.diaDe(tiempo.fecha));
+    // Los dias se distinguen por su numero del mes: getUTCDate() devuelve 30, 31, 1...
+    const numeros = [ahora.fecha.getUTCDate()];
+    for (const tramo of tramos) {
+      const numero = tramo.fecha.getUTCDate();
+      // includes devuelve true si el numero ya esta en la lista
+      if (!numeros.includes(numero) && numeros.length < 5) {
+        numeros.push(numero);
       }
     }
 
-    return fechas.slice(0, 5).map((fecha, i) => {
-      let suyos = tramos.filter((t) => this.diaDe(t.fecha) === fecha);
+    const dias: Dia[] = [];
+    for (const numero of numeros) {
+      // filter devuelve una lista con solo los tramos de ese dia
+      let suyos = tramos.filter((tramo) => tramo.fecha.getUTCDate() === numero);
       if (suyos.length === 0) {
         suyos = [ahora];
       }
-      const temperaturas = suyos.map((t) => t.temp);
-      const lluvias = suyos.map((t) => t.probLluvia);
-      // El icono y la descripcion del dia son los de la mitad del dia
-      const medio = suyos[Math.floor(suyos.length / 2)];
 
-      // Hoy (el primero) usa el indice UV de ahora y el resto el de su prevision
-      let uv = ahora.uv;
-      if (i > 0) {
-        uv = this.uvDias().find((u) => this.diaDe(this.fecha(u.date, desfase)) === fecha)?.value;
+      let min = suyos[0].temp;
+      let max = suyos[0].temp;
+      let probLluvia = 0;
+      for (const tramo of suyos) {
+        if (tramo.temp < min) {
+          min = tramo.temp;
+        }
+        if (tramo.temp > max) {
+          max = tramo.temp;
+        }
+        if (tramo.probLluvia > probLluvia) {
+          probLluvia = tramo.probLluvia;
+        }
       }
 
-      return {
-        fecha: new Date(fecha),
-        min: Math.min(...temperaturas),
-        max: Math.max(...temperaturas),
-        probLluvia: Math.max(...lluvias),
+      // Hoy usa el indice UV de ahora y el resto de dias el de su prevision
+      let uv = ahora.uv;
+      if (numero !== ahora.fecha.getUTCDate()) {
+        uv = undefined;
+        for (const dato of this.uvDias()) {
+          if (this.fecha(dato.date, desfase).getUTCDate() === numero) {
+            uv = dato.value;
+          }
+        }
+      }
+
+      // El icono y la descripcion del dia son los de la mitad del dia.
+      // Math.floor devuelve el numero sin decimales (2.5 -> 2)
+      const medio = suyos[Math.floor(suyos.length / 2)];
+
+      dias.push({
+        fecha: suyos[0].fecha,
+        min,
+        max,
+        probLluvia,
         icono: medio.icono,
         descripcion: medio.descripcion,
         uv,
         tramos: suyos,
-      };
-    });
+      });
+    }
+    return dias;
   }
 }

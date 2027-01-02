@@ -12,6 +12,7 @@ const PAMPLONA: Ciudad = { nombre: 'Pamplona', pais: 'ES', region: 'Navarre', la
   providedIn: 'root',
 })
 export class AjustesService {
+  // ?? devuelve lo de la derecha si todavia no hay nada guardado
   private guardado = this.leer('ajustes') ?? {};
 
   aspecto = signal<AspectoPokemon>(this.guardado.aspecto ?? 'arte');
@@ -37,16 +38,20 @@ export class AjustesService {
   }
 
   esGuardado(ciudad: Ciudad): boolean {
+    // some devuelve true si alguna ciudad de la lista cumple la condicion
     return this.guardados().some((c) => this.mismoSitio(c, ciudad));
   }
 
   // Si esta guardado lo quita; si no, lo guarda
   alternar(ciudad: Ciudad): void {
     if (this.esGuardado(ciudad)) {
+      // filter devuelve la lista sin esa ciudad
       this.guardados.update((lista) => lista.filter((c) => !this.mismoSitio(c, ciudad)));
     } else {
+      // Devuelve una lista nueva: las que habia (...lista) y la ciudad
       this.guardados.update((lista) => [...lista, ciudad]);
     }
+    // localStorage solo guarda texto: JSON.stringify devuelve el objeto como texto
     localStorage.setItem('lugares', JSON.stringify(this.guardados()));
   }
 
@@ -72,6 +77,7 @@ export class AjustesService {
   }
 
   private leer(clave: string): any {
+    // JSON.parse devuelve el objeto a partir del texto guardado (o null si no hay)
     return JSON.parse(localStorage.getItem(clave) ?? 'null');
   }
 }

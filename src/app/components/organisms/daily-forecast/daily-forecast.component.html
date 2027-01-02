@@ -1,7 +1,8 @@
 <h3 class="solo-movil">{{ 'prevision.titulo' | traducir }}</h3>
 
 <div class="tarjetas solo-pc">
-  @for (dia of dias().slice(1); track dia.fecha.getTime(); let posicion = $index) {
+  <!-- slice(1) devuelve los dias sin el primero (hoy) -->
+  @for (dia of dias().slice(1); track $index; let posicion = $index) {
     <article
       class="tarjeta-dia"
       role="button"
@@ -26,6 +27,7 @@
     </article>
   }
 
+  <!-- @let guarda en una variable el dia abierto; preventDefault (arriba) evita que el espacio baje la pagina -->
   @if (abierto() !== null) {
     @let dia = dias()[abierto()!];
     <section class="panel-dia">
@@ -43,7 +45,7 @@
 </div>
 
 <ion-accordion-group class="solo-movil" [value]="'0'">
-  @for (dia of dias(); track dia.fecha.getTime(); let posicion = $index) {
+  @for (dia of dias(); track $index; let posicion = $index) {
     <ion-accordion [value]="'' + posicion">
       <ion-item slot="header">
         <div class="cabecera">

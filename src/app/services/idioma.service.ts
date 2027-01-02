@@ -7,6 +7,7 @@ import { TEXTOS } from '../i18n/textos';
   providedIn: 'root',
 })
 export class IdiomaService {
+  // getItem devuelve el idioma guardado, o null la primera vez
   idioma = signal((localStorage.getItem('idioma') ?? 'es') as Idioma);
 
   // El texto de una clave en el idioma actual

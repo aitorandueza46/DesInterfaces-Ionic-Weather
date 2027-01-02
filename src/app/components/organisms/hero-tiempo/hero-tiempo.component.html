@@ -1,3 +1,4 @@
+<!-- number: '1.0-0' devuelve el numero sin decimales -->
 @if (prevision(); as prevision) {
   <div class="reloj">{{ prevision.actual.fecha | fecha: 'hora' }}</div>
   <div class="fecha">{{ prevision.actual.fecha | fecha: 'dia' }}</div>

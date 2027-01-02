@@ -20,6 +20,7 @@ export class HourlyForecastComponent {
       return false;
     }
     const lista = this.tramos();
+    // getUTCDate devuelve el numero del dia del mes
     return lista[posicion].fecha.getUTCDate() !== lista[posicion - 1].fecha.getUTCDate();
   }
 }

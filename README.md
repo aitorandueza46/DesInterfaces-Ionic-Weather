@@ -8,7 +8,7 @@ convierte en uno de los 30 climas de la app, cada uno con su Pokémon.
 
 - Buscar el tiempo por nombre de ciudad con la Geocoding API (ciudad -> coordenadas). Si hay varias ciudades con el mismo nombre, salen en una lista para elegir una.
 - Tiempo de mi ubicación actual con Capacitor Geolocation; funciona en el navegador y en Android.
-- Hoy: tiempo actual y las próximas horas (cada 3 horas, que es lo que da la API gratuita).
+- Hoy: tiempo actual y las próximas horas, cada 3 horas (ver la nota de abajo).
 - La primera vez abre en Pamplona, que ya viene guardada como favorita.
 - Próximos 4 días (5 con hoy): la predicción va cada 3 horas. En el móvil cada día es un acordeón; en el ordenador, al pinchar un día se abren sus tramos.
 - Datos de cada momento: temperatura, sensación, máxima y mínima, viento (velocidad, dirección y ráfagas), probabilidad y cantidad de lluvia, humedad, icono del cielo e índice UV con consejo de crema.
@@ -16,6 +16,9 @@ convierte en uno de los 30 climas de la app, cada uno con su Pokémon.
 - Lugares guardados y ajustes (idioma, aspecto del Pokémon, animaciones, arrancar con mi ubicación).
 - Español e inglés, recordando la elección. Es un extra.
 - Mapa del tiempo con capas de nubes, lluvia, temperatura, viento y presión sobre Leaflet. También es un extra.
+
+> **Nota sobre las horas:** el enunciado pide el tiempo de hoy cada hora, pero la app lo muestra cada
+> 3 horas porque la predicción hora a hora de OpenWeather es de pago. Solo usamos las APIs gratuitas.
 
 ## Cómo se ejecuta
 

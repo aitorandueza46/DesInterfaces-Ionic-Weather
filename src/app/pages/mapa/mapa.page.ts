@@ -34,6 +34,7 @@ export class MapaPage implements OnDestroy {
   private previsiones = inject(PrevisionService);
   private router = inject(Router);
   private ajustes = inject(AjustesService);
+  // viewChild devuelve el elemento del HTML marcado con #mapa
   private contenedor = viewChild<ElementRef<HTMLDivElement>>('mapa');
   private mapa?: L.Map;
   private capaTiempo?: L.TileLayer;
@@ -42,6 +43,7 @@ export class MapaPage implements OnDestroy {
   crearMapa(): void {
     const ciudad = this.previsiones.ciudad() ?? this.ajustes.ultima();
     const centro: L.LatLngTuple = [ciudad.lat, ciudad.lon];
+    // Funciones de Leaflet: L.map crea el mapa, setView lo centra y addTo le anade cosas
     this.mapa = L.map(this.contenedor()!.nativeElement, { zoomControl: false }).setView(centro, 7);
     L.control.zoom({ position: 'topright' }).addTo(this.mapa);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -56,6 +58,7 @@ export class MapaPage implements OnDestroy {
 
   cambiarCapa(id: string): void {
     this.capaActiva = id;
+    // remove quita la capa anterior (?. no hace nada si no habia)
     this.capaTiempo?.remove();
     const url = environment.tilesUrl + '/map/' + id + '/{z}/{x}/{y}.png?appid=' + environment.apiKey;
     this.capaTiempo = L.tileLayer(url, { opacity: 0.7, maxZoom: 12 }).addTo(this.mapa!);

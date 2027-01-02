@@ -35,6 +35,7 @@ export class WeatherIconComponent {
 
   // [nombre del icono, color]. De noche algunos tienen el suyo
   icono(): [string, string] {
+    // slice(0, 2) devuelve las dos primeras letras: '10d' -> '10'
     return ICONOS[this.codigo()] ?? ICONOS[this.codigo().slice(0, 2)];
   }
 }

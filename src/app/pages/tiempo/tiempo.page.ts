@@ -42,6 +42,7 @@ import { PrevisionService } from '../../services/prevision.service';
   templateUrl: './tiempo.page.html',
   styleUrl: './tiempo.page.scss',
   host: {
+    // join devuelve los 3 colores separados por comas, para el degradado
     '[style.--cielo]': '"linear-gradient(" + clima().cielo.join(",") + ")"',
     '[style.--acento]': 'clima().acento',
     '[style.--hoja]': 'clima().fondoHoja',
@@ -58,6 +59,7 @@ export class TiempoPage implements OnInit {
 
   // "Fuego · Volador"
   tipos(): string {
+    // map devuelve los tipos traducidos y join los une en un solo texto
     return this.clima()
       .pokemon.tipos.map((tipo) => this.idiomas.t('tipo.' + tipo))
       .join(' · ');

@@ -11,6 +11,7 @@ import { EfectosClimaComponent } from '../../atoms/efectos-clima/efectos-clima.c
   templateUrl: './escena-clima.component.html',
   styleUrl: './escena-clima.component.scss',
   host: {
+    // join devuelve los 3 colores separados por comas, para el degradado
     '[style.background]': '"linear-gradient(" + clima().cielo.join(",") + ")"',
     '[style.--colina-1]': 'clima().colinas[0]',
     '[style.--colina-2]': 'clima().colinas[1]',

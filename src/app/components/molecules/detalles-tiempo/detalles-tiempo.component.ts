@@ -52,11 +52,18 @@ export class DetallesTiempoComponent {
 
   // De 1 (bueno) a 5 (muy malo): uno mas por cada limite superado
   nivel(valor: number, limites: number[]): number {
-    return 1 + limites.filter((limite) => valor >= limite).length;
+    let nivel = 1;
+    for (const limite of limites) {
+      if (valor >= limite) {
+        nivel++;
+      }
+    }
+    return nivel;
   }
 
   // Cuanto dura el dia: "8 h 37 min"
   duracion(): string {
+    // getTime devuelve la fecha en milisegundos; 60000 son un minuto
     const minutos = Math.round((this.prevision().atardecer.getTime() - this.prevision().amanecer.getTime()) / 60000);
     return Math.floor(minutos / 60) + ' h ' + (minutos % 60) + ' min';
   }
@@ -65,6 +72,12 @@ export class DetallesTiempoComponent {
   posicionSol(): number {
     const { actual, amanecer, atardecer } = this.prevision();
     const parte = (actual.fecha.getTime() - amanecer.getTime()) / (atardecer.getTime() - amanecer.getTime());
-    return Math.min(100, Math.max(0, parte * 100));
+    if (parte < 0) {
+      return 0; // de noche, antes de amanecer
+    }
+    if (parte > 1) {
+      return 100; // ya ha anochecido
+    }
+    return parte * 100;
   }
 }

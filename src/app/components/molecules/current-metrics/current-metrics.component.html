@@ -1,3 +1,4 @@
+<!-- number: '1.0-0' devuelve el numero sin decimales -->
 <app-metric icono="navigate-outline" [giro]="tiempo().vientoGrados + 135" [etiqueta]="'viento' | traducir">
   {{ tiempo().vientoKmh | number: '1.0-0' }} km/h {{ direccion() | traducir }}
   @if (tiempo().rafagaKmh) {

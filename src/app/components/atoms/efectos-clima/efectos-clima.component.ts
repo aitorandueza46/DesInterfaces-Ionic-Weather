@@ -29,6 +29,7 @@ export class EfectosClimaComponent {
   private construir(texto: string): Elemento[] {
     this.semilla = 7;
     const lista: Elemento[] = [];
+    // split corta el texto y devuelve los trozos: 'a|b' -> ['a', 'b']
     for (const efecto of texto.split('|')) {
       const [nombre, parametros = ''] = efecto.split(':');
       this.anadir(lista, nombre, parametros.split(','));
@@ -43,6 +44,7 @@ export class EfectosClimaComponent {
 
   // El parametro numero i del efecto, o el valor por defecto
   private numero(args: string[], i: number, porDefecto: number): number {
+    // Number devuelve el texto convertido a numero
     return Number(args[i] || porDefecto);
   }
 

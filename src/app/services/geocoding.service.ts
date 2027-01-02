@@ -18,17 +18,25 @@ export class GeocodingService {
   // "Pamplona" -> hasta 5 ciudades con sus coordenadas
   buscar(texto: string): Observable<Ciudad[]> {
     const params = { q: texto, limit: 5, appid: environment.apiKey };
+    // pipe + map transforman la respuesta: devuelve la lista convertida a Ciudad
     return this.http.get<any[]>(URL + 'direct', { params }).pipe(map((lista) => lista.map((l) => this.aCiudad(l))));
   }
 
   // La ciudad donde esta el movil
+  // async devuelve una promesa; await espera a que llegue el resultado
   async miUbicacion(): Promise<Ciudad> {
     const posicion = await Geolocation.getCurrentPosition();
+
     const lat = posicion.coords.latitude;
     const lon = posicion.coords.longitude;
     const params = { lat, lon, appid: environment.apiKey };
+    // firstValueFrom convierte la peticion en una promesa para poder usar await
     const lista = await firstValueFrom(this.http.get<any[]>(URL + 'reverse', { params }));
-    return { ...this.aCiudad(lista[0]), lat, lon };
+    const ciudad = this.aCiudad(lista[0]);
+    // Nos quedamos con las coordenadas exactas del movil
+    ciudad.lat = lat;
+    ciudad.lon = lon;
+    return ciudad;
   }
 
   private aCiudad(l: any): Ciudad {

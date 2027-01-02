@@ -44,6 +44,7 @@ export interface Clima {
 // Los 30 climas de la app, cada uno con su Pokemon, su cielo, sus efectos y el sentimiento que transmite.
 // Formato de "efectos": nombre:parametros separados por coma, y varios separados por "|".
 
+// ...tipos recoge uno o dos tipos y los devuelve juntos en una lista
 function pk(id: number, nombre: string, ...tipos: TipoPokemon[]): PokemonClima {
   return { id, nombre, tipos };
 }
@@ -427,6 +428,7 @@ export const CLIMAS: Clima[] = [
 ];
 
 export function buscarClima(clave: string): Clima {
+  // find devuelve el primer clima con esa clave
   return CLIMAS.find((c) => c.clave === clave) ?? CLIMAS[0];
 }
 
@@ -498,8 +500,10 @@ function deDespejado(datos: Tiempo, esNoche: boolean): string {
 
 // Convierte el tiempo de OpenWeather en uno de los 30 climas
 export function elegirClima(datos: Tiempo): string {
+  // Math.floor quita los decimales: 501 / 100 devuelve 5
   const grupo = Math.floor(datos.condicion / 100);
   const propio = POR_CODIGO[datos.condicion];
+  // endsWith devuelve true si el icono acaba en n (de night)
   const esNoche = datos.icono.endsWith('n');
 
   // Los grupos son las centenas del codigo: 2 tormenta, 3 llovizna, 5 lluvia...

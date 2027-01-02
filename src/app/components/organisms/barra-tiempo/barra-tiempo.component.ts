@@ -37,6 +37,7 @@ export class BarraTiempoComponent {
   }
 
   abrir(pantalla: string): void {
+    // navigateByUrl cambia de ruta
     this.router.navigateByUrl('/tiempo/' + pantalla);
   }
 

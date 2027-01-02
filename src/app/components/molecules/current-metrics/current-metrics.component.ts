@@ -24,6 +24,7 @@ export class CurrentMetricsComponent {
   }
 
   direccion(): string {
+    // Cada punto cardinal son 45 grados. % 8 devuelve el resto, para que 360 sea otra vez N
     return 'dir.' + PUNTOS[Math.round(this.tiempo().vientoGrados / 45) % 8];
   }
 

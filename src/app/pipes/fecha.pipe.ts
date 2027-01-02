@@ -16,6 +16,8 @@ export class FechaPipe implements PipeTransform {
 
   transform(fecha: Date, formato: FormatoFecha): string {
     const idioma = this.idiomas.idioma();
+    // toLocaleTimeString y toLocaleDateString devuelven la fecha como texto en ese idioma.
+    // timeZone: 'UTC' evita que le sume la hora del movil (ya va sumada la de la ciudad)
     if (formato === 'hora') {
       return fecha.toLocaleTimeString(idioma, { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hour12: false });
     }

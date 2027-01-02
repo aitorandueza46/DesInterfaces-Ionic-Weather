@@ -25,6 +25,7 @@ export class SearchFormComponent {
   }
 
   textoError(): string {
+    // hasError devuelve true si el campo falla esa validacion
     if (this.ciudad.hasError('required')) {
       return 'buscar.error.vacio';
     }
@@ -36,6 +37,7 @@ export class SearchFormComponent {
     if (this.ciudad.invalid) {
       return;
     }
+    // emit avisa al padre; trim devuelve el texto sin espacios al principio ni al final
     this.buscar.emit(this.ciudad.value!.trim());
   }
 }
