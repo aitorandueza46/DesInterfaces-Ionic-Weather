@@ -193,7 +193,8 @@ export class PrevisionService {
   // Hoy y los 4 dias siguientes
   private porDias(ahora: Tiempo, tramos: Tiempo[], desfase: number): Dia[] {
     // Los dias se distinguen por su numero del mes: getUTCDate() devuelve 30, 31, 1...
-    const numeros = [ahora.fecha.getUTCDate()];
+    const hoy = ahora.fecha.getUTCDate();
+    const numeros = [hoy];
     for (const tramo of tramos) {
       const numero = tramo.fecha.getUTCDate();
       // includes devuelve true si el numero ya esta en la lista
@@ -213,22 +214,20 @@ export class PrevisionService {
       let min = suyos[0].temp;
       let max = suyos[0].temp;
       let probLluvia = 0;
+      // Math.min devuelve el numero menor de los dos y Math.max el mayor
       for (const tramo of suyos) {
-        if (tramo.temp < min) {
-          min = tramo.temp;
-        }
-        if (tramo.temp > max) {
-          max = tramo.temp;
-        }
-        if (tramo.probLluvia > probLluvia) {
-          probLluvia = tramo.probLluvia;
-        }
+        min = Math.min(min, tramo.temp);
+        max = Math.max(max, tramo.temp);
+        probLluvia = Math.max(probLluvia, tramo.probLluvia);
       }
 
-      // Hoy usa el indice UV de ahora y el resto de dias el de su prevision
-      let uv = ahora.uv;
-      if (numero !== ahora.fecha.getUTCDate()) {
-        uv = undefined;
+      let uv: number | undefined;
+      if (numero === hoy) {
+        // Hoy cuenta tambien lo que hace ahora mismo
+        min = Math.min(min, ahora.temp);
+        max = Math.max(max, ahora.temp);
+        uv = ahora.uv;
+      } else {
         for (const dato of this.uvDias()) {
           if (this.fecha(dato.date, desfase).getUTCDate() === numero) {
             uv = dato.value;
