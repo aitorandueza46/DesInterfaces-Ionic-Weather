@@ -3,8 +3,8 @@ import { IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { chevronDown, moonOutline, sunnyOutline } from 'ionicons/icons';
 
+import type { Prevision } from '../../../models/tiempo.model';
 import { IdiomaService } from '../../../services/idioma.service';
-import type { Prevision } from '../../../services/prevision.service';
 import { PrevisionService } from '../../../services/prevision.service';
 
 type Panel = 'detalles' | 'aire' | '';

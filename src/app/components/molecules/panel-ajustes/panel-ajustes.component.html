@@ -2,7 +2,7 @@
   <ion-item>
     <ion-label>{{ idiomas.texto('ajustes.idioma') }}</ion-label>
     <ion-segment class="idioma" [value]="idiomas.idioma()" (ionChange)="cambiarIdioma($event.detail.value)">
-      @for (idioma of lista; track idioma) {
+      @for (idioma of idiomasDisponibles; track idioma) {
         <ion-segment-button [value]="idioma">
           <ion-label>{{ idioma.toUpperCase() }}</ion-label>
         </ion-segment-button>

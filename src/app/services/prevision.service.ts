@@ -4,22 +4,13 @@ import { Geolocation } from '@capacitor/geolocation';
 
 import { environment } from '../../environments/environment';
 import { buscarClima, elegirClima } from '../data/climas';
-import type { Ciudad, Dia, Tiempo } from '../models/tiempo.model';
+import type { Ciudad, Dia, Prevision, Tiempo } from '../models/tiempo.model';
 
 import { AjustesService } from './ajustes.service';
 import { GeocodingService } from './geocoding.service';
 import { IdiomaService } from './idioma.service';
 
 const URL = environment.apiUrl + '/data/2.5/';
-
-export interface Prevision {
-  ciudad: Ciudad;
-  actual: Tiempo;
-  dias: Dia[];
-  proximas: Tiempo[];
-  amanecer: Date;
-  atardecer: Date;
-}
 
 // @Injectable: es un servicio. providedIn 'root': una sola copia para toda la app
 @Injectable({

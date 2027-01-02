@@ -16,7 +16,7 @@ export class PanelAjustesComponent {
   ajustes = inject(AjustesService);
   idiomas = inject(IdiomaService);
   climas = CLIMAS;
-  lista = IDIOMAS;
+  idiomasDisponibles = IDIOMAS;
   dibujo = dibujoDe;
 
   cambiarIdioma(valor: any): void {

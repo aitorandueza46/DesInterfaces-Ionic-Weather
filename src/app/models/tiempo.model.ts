@@ -38,3 +38,13 @@ export interface Dia {
   uv?: number;
   tramos: Tiempo[];
 }
+
+// Todo lo que pinta la pantalla del tiempo
+export interface Prevision {
+  ciudad: Ciudad;
+  actual: Tiempo;
+  dias: Dia[];
+  proximas: Tiempo[];
+  amanecer: Date;
+  atardecer: Date;
+}

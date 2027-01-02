@@ -20,9 +20,6 @@
     <app-metric icono="sunny-outline" [etiqueta]="idiomas.texto('uv')">
       <app-uv-badge [uv]="prevision.actual.uv"></app-uv-badge>
     </app-metric>
-  }
-
-  @if (prevision.actual.uv !== undefined) {
     <p class="consejo">{{ idiomas.texto(consejo(prevision.actual.uv)) }}</p>
   }
 }
