@@ -29,3 +29,8 @@ Habrá que cuidar que se lean bien los climas oscuros y que la letra no compita 
 
 El catálogo empieza con nueve climas de muestra para enseñar el abanico de colores y luego
 se amplía a los treinta que usa la app. Cada clima tendrá su Pokémon, su cielo y sus efectos.
+
+## En la app terminada
+
+En el ordenador las próximas horas quedaron a la derecha, los días siguientes abajo y los lugares
+en una ventana que se abre desde arriba. Las capturas están en `app/`.
