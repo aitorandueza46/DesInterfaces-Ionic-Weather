@@ -104,11 +104,14 @@ export class PrevisionService {
     // subscribe lanza la peticion: next recibe la respuesta y error se ejecuta si falla
     this.http.get(URL + 'weather', { params: conIdioma }).subscribe({
       next: (resp) => this.actual.set(resp),
-      error: () => this.fallo('error.clave'),
+      error: () => this.fallo(),
     });
-    this.http.get<any>(URL + 'forecast', { params: conIdioma }).subscribe((resp) => {
-      this.tramos.set({ ciudad, lista: resp.list });
-      this.cargando.set(false);
+    this.http.get<any>(URL + 'forecast', { params: conIdioma }).subscribe({
+      next: (resp) => {
+        this.tramos.set({ ciudad, lista: resp.list });
+        this.cargando.set(false);
+      },
+      error: () => this.fallo(),
     });
     this.http.get(URL + 'air_pollution', { params }).subscribe((resp) => this.datosAire.set(resp));
     this.http.get(URL + 'uvi', { params }).subscribe((resp) => this.uvHoy.set(resp));
@@ -132,6 +135,11 @@ export class PrevisionService {
   private cargarCoordenadas(lat: number, lon: number): void {
     this.geocoding.porCoordenadas(lat, lon).subscribe({
       next: (lista) => {
+        // En medio del mar no hay ninguna ciudad
+        if (lista.length === 0) {
+          this.sinUbicacion();
+          return;
+        }
         const ciudad = this.geocoding.aCiudad(lista[0]);
         // Nos quedamos con las coordenadas exactas del movil
         ciudad.lat = lat;
@@ -147,9 +155,9 @@ export class PrevisionService {
     this.error.set('error.ubicacion');
   }
 
-  private fallo(clave: string): void {
+  private fallo(): void {
     this.cargando.set(false);
-    this.error.set(clave);
+    this.error.set('error.api');
   }
 
   // La API da segundos; se suma el desfase para tener la hora de la ciudad

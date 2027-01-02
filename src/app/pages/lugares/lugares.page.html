@@ -10,7 +10,7 @@
           {{ idiomas.texto('ubicacion.boton') }}
         </ion-button>
 
-        @if (previsiones.error(); as error) {
+        @if (error(); as error) {
         <app-status-message tipo="error" [texto]="idiomas.texto(error)"></app-status-message>
         } @if (candidatas().length > 0) {
         <ion-list>

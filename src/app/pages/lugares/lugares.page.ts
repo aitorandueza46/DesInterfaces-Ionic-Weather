@@ -37,6 +37,8 @@ export class LugaresPage {
   abierto = signal(true);
   // Ciudades parecidas entre las que elegir (si la busqueda da mas de una)
   candidatas = signal<Ciudad[]>([]);
+  // Clave del texto de error de la busqueda ('' = ninguno)
+  error = signal('');
 
   previsiones = inject(PrevisionService);
   ajustes = inject(AjustesService);
@@ -54,21 +56,27 @@ export class LugaresPage {
 
   buscar(texto: string): void {
     this.candidatas.set([]);
-    this.previsiones.error.set('');
-    this.geocoding.buscar(texto).subscribe((respuesta) => {
-      const ciudades: Ciudad[] = [];
-      for (const dato of respuesta) {
-        ciudades.push(this.geocoding.aCiudad(dato));
-      }
-
-      if (ciudades.length === 0) {
-        this.previsiones.error.set('error.ciudad');
-      } else if (ciudades.length === 1) {
-        this.elegir(ciudades[0]);
-      } else {
-        this.candidatas.set(ciudades);
-      }
+    this.error.set('');
+    this.geocoding.buscar(texto).subscribe({
+      next: (respuesta) => this.mostrar(respuesta),
+      error: () => this.error.set('error.api'),
     });
+  }
+
+  // Con una sola ciudad la abre; con varias las ensena para elegir
+  private mostrar(respuesta: any[]): void {
+    const ciudades: Ciudad[] = [];
+    for (const dato of respuesta) {
+      ciudades.push(this.geocoding.aCiudad(dato));
+    }
+
+    if (ciudades.length === 0) {
+      this.error.set('error.ciudad');
+    } else if (ciudades.length === 1) {
+      this.elegir(ciudades[0]);
+    } else {
+      this.candidatas.set(ciudades);
+    }
   }
 
   elegir(ciudad: Ciudad): void {
